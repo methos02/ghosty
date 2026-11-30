@@ -36,7 +36,7 @@ class ModerationControllerShowUserTest extends TestCase
         $this->assertNotNull($route);
 
         $this->assertEqualsCanonicalizing(
-            ['api', 'auth:sanctum', 'can:moderate,App\Models\Report'],
+            ['api', 'auth:sanctum', 'can:moderate,App\Models\Report', 'can:viewReports,user'],
             $route->gatherMiddleware()
         );
     }
@@ -53,6 +53,24 @@ class ModerationControllerShowUserTest extends TestCase
     {
         $this->actingAs(User::factory()->create())
             ->getJson($this->route($this->reportedUser))
+            ->assertForbidden();
+    }
+
+    #[Test]
+    public function refuses_a_moderator_on_their_own_case(): void
+    {
+        $moderator = User::factory()->moderator()->create();
+
+        $this->actingAs($moderator)
+            ->getJson($this->route($moderator))
+            ->assertForbidden();
+    }
+
+    #[Test]
+    public function refuses_a_moderator_on_the_case_of_another_moderator(): void
+    {
+        $this->actingAs(User::factory()->moderator()->create())
+            ->getJson($this->route(User::factory()->moderator()->create()))
             ->assertForbidden();
     }
 

@@ -50,7 +50,7 @@ class NovelControllerStoreTest extends TestCase
         $route = Route::getRoutes()->getByAction(NovelController::class.'@store');
         $this->assertNotNull($route);
 
-        $this->assertEqualsCanonicalizing(['api', 'auth:sanctum'], $route->gatherMiddleware());
+        $this->assertEqualsCanonicalizing(['api', 'auth:sanctum', 'throttle:novel'], $route->gatherMiddleware());
     }
 
     #[Test]

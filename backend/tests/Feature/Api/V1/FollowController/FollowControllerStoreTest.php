@@ -18,7 +18,7 @@ class FollowControllerStoreTest extends TestCase
         $this->assertNotNull($route);
 
         $this->assertEqualsCanonicalizing(
-            ['api', 'auth:sanctum', 'can:follow,chapter'],
+            ['api', 'auth:sanctum', 'throttle:follow', 'can:follow,chapter'],
             $route->gatherMiddleware()
         );
     }

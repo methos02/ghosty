@@ -29,6 +29,10 @@ class ReportController extends Controller
      */
     public function storeForChapter(StoreReportRequest $request, Chapter $chapter): JsonResponse
     {
+        if (! $chapter->isPublished()) {
+            abort(404);
+        }
+
         return $this->store($request, $chapter);
     }
 

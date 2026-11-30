@@ -18,7 +18,7 @@ class FollowControllerDestroyTest extends TestCase
         $route = Route::getRoutes()->getByAction(FollowController::class.'@destroy');
         $this->assertNotNull($route);
 
-        $this->assertEqualsCanonicalizing(['api', 'auth:sanctum'], $route->gatherMiddleware());
+        $this->assertEqualsCanonicalizing(['api', 'auth:sanctum', 'throttle:follow'], $route->gatherMiddleware());
     }
 
     #[Test]

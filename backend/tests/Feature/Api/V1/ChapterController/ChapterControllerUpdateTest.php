@@ -6,6 +6,7 @@ use App\Http\Controllers\Api\V1\ChapterController;
 use App\Http\Requests\UpdateChapterRequest;
 use App\Models\Chapter;
 use App\Models\User;
+use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Route;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
@@ -61,7 +62,7 @@ class ChapterControllerUpdateTest extends TestCase
         $this->assertNotNull($route);
 
         $this->assertEqualsCanonicalizing(
-            ['api', 'auth:sanctum', 'can:update,chapter'],
+            ['api', 'auth:sanctum', 'throttle:chapter-write', 'can:update,chapter'],
             $route->gatherMiddleware()
         );
     }
@@ -213,6 +214,27 @@ class ChapterControllerUpdateTest extends TestCase
             ->assertOk();
 
         $this->assertSame('Tout autre chose', $draft->refresh()->title);
+    }
+
+    #[Test]
+    public function refuses_a_draft_content_longer_than_the_maximum(): void
+    {
+        Config::set('ghosty.chapters.content_max_length', 20);
+        $draft = Chapter::factory()->draft()->create(['author_id' => $this->author->id]);
+
+        $this->actingAs($this->author)
+            ->putJson("/api/v1/chapters/{$draft->id}", $this->getDatas(['content' => str_repeat('a', 21)]))
+            ->assertJsonValidationErrors(['content' => 'Le texte du chapitre ne peut pas dépasser 20 caractères']);
+    }
+
+    #[Test]
+    public function refuses_a_correction_longer_than_the_maximum(): void
+    {
+        Config::set('ghosty.chapters.content_max_length', 20);
+
+        $this->actingAs($this->author)
+            ->putJson($this->route(), $this->getDatas())
+            ->assertJsonValidationErrors(['content' => 'Le texte du chapitre ne peut pas dépasser 20 caractères']);
     }
 
     #[Test]

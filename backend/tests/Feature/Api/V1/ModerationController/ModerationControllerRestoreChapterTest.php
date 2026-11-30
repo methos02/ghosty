@@ -63,6 +63,26 @@ class ModerationControllerRestoreChapterTest extends TestCase
     }
 
     #[Test]
+    public function refuses_a_moderator_restoring_their_own_chapter(): void
+    {
+        $hidden = Chapter::factory()->continuing($this->root)->hidden()->create(['author_id' => $this->moderator->id]);
+
+        $this->actingAs($this->moderator)
+            ->postJson($this->route($hidden))
+            ->assertForbidden();
+    }
+
+    #[Test]
+    public function refuses_a_moderator_restoring_the_chapter_of_an_admin(): void
+    {
+        $hidden = Chapter::factory()->continuing($this->root)->hidden()->create(['author_id' => User::factory()->admin()->create()->id]);
+
+        $this->actingAs($this->moderator)
+            ->postJson($this->route($hidden))
+            ->assertForbidden();
+    }
+
+    #[Test]
     public function restores_a_hidden_chapter_and_its_counters(): void
     {
         $hidden = Chapter::factory()->continuing($this->root)->hidden()->create();

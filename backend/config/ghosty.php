@@ -6,6 +6,8 @@ return [
         'title_min_length' => 3,
         'title_max_length' => 150,
         'summary_max_length' => 500,
+        'content_max_length' => 100000,
+        'writes_per_minute' => 10,
 
         /* @see memory-bank/decisions/ADR-11-chapitre-publie-non-reecrivable.md */
         'correction' => [
@@ -24,8 +26,13 @@ return [
         'per_minute' => 5,
     ],
 
+    'novels' => [
+        'creations_per_hour' => 10,
+    ],
+
     'reports' => [
         'description_max_length' => 1000,
+        'per_hour' => 20,
     ],
 
     /* @see memory-bank/decisions/ADR-15-traitement-de-la-moderation.md */
@@ -43,17 +50,20 @@ return [
         'min_height' => 450,
         'max_width' => 6000,
         'max_height' => 4000,
+        'uploads_per_hour' => 10,
     ],
 
     /* @see memory-bank/decisions/ADR-10-notifications-in-app-agregees.md */
     'notifications' => [
         'per_page' => 20,
+        'reads_per_minute' => 60,
     ],
 
     /* @see memory-bank/decisions/ADR-12-suivi-de-branche-et-parcours-de-lecture.md */
     'reading' => [
         'per_page' => 20,
         'reads_per_minute' => 30,
+        'follows_per_minute' => 20,
     ],
 
     /* @see memory-bank/decisions/ADR-13-commentaires.md */

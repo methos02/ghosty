@@ -31,7 +31,7 @@ class NotificationControllerMarkAsReadTest extends TestCase
         $route = Route::getRoutes()->getByAction(NotificationController::class.'@markAsRead');
         $this->assertNotNull($route);
 
-        $this->assertEqualsCanonicalizing(['api', 'auth:sanctum'], $route->gatherMiddleware());
+        $this->assertEqualsCanonicalizing(['api', 'auth:sanctum', 'throttle:notification-read'], $route->gatherMiddleware());
     }
 
     #[Test]

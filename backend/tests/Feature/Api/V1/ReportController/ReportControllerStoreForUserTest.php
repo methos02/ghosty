@@ -48,7 +48,7 @@ class ReportControllerStoreForUserTest extends TestCase
         $route = Route::getRoutes()->getByAction(ReportController::class.'@storeForUser');
         $this->assertNotNull($route);
 
-        $this->assertEqualsCanonicalizing(['api', 'auth:sanctum', 'can:view,user'], $route->gatherMiddleware());
+        $this->assertEqualsCanonicalizing(['api', 'auth:sanctum', 'throttle:report', 'can:view,user'], $route->gatherMiddleware());
     }
 
     #[Test]

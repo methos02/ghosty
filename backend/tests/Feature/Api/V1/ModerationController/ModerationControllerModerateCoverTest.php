@@ -83,6 +83,28 @@ class ModerationControllerModerateCoverTest extends TestCase
     }
 
     #[Test]
+    public function refuses_a_moderator_deciding_on_their_own_cover(): void
+    {
+        $own = NovelCover::factory()->on($this->novel)->by($this->moderator)->create();
+        Report::factory()->on($own)->create();
+
+        $this->actingAs($this->moderator)
+            ->postJson($this->route($own), $this->getDatas())
+            ->assertForbidden();
+    }
+
+    #[Test]
+    public function refuses_a_moderator_deciding_on_the_cover_of_an_admin(): void
+    {
+        $byAdmin = NovelCover::factory()->on($this->novel)->by(User::factory()->admin()->create())->create();
+        Report::factory()->on($byAdmin)->create();
+
+        $this->actingAs($this->moderator)
+            ->postJson($this->route($byAdmin), $this->getDatas())
+            ->assertForbidden();
+    }
+
+    #[Test]
     public function refuses_a_cover_without_pending_report(): void
     {
         $unreported = NovelCover::factory()->on($this->novel)->create();

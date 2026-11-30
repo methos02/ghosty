@@ -9,6 +9,7 @@ use App\Models\User;
 use App\Repositories\ChapterRepository;
 use App\Repositories\ChapterVersionRepository;
 use App\Repositories\NovelRepository;
+use App\Repositories\ReportRepository;
 use App\Repositories\UserRepository;
 use App\Services\Notifications\ChapterContinuedNotificationService;
 use App\Services\Notifications\FollowedBranchExtendedNotificationService;
@@ -25,6 +26,7 @@ class ChapterService
         private readonly NovelRepository $novelsR,
         private readonly ChapterVersionRepository $chapterVersionsR,
         private readonly UserRepository $usersR,
+        private readonly ReportRepository $reportsR,
         private readonly ChapterContinuedNotificationService $chapterContinuedNotificationService,
         private readonly FollowedBranchExtendedNotificationService $followedBranchExtendedNotificationService
     ) {}
@@ -94,11 +96,13 @@ class ChapterService
         DB::transaction(function () use ($chapter) {
             if (! $chapter->isRoot()) {
                 $this->trimMainBranchAt($chapter);
+                $this->reportsR->deleteAllOnReportable($chapter);
                 $this->chaptersR->delete($chapter);
 
                 return;
             }
 
+            $this->reportsR->deleteAllOnChaptersOfNovel($chapter->novel_id);
             $this->chaptersR->deleteByNovel($chapter->novel_id);
             $this->novelsR->deleteById($chapter->novel_id);
         });

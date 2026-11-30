@@ -60,6 +60,16 @@ class ModerationControllerRestoreCommentTest extends TestCase
     }
 
     #[Test]
+    public function refuses_a_moderator_restoring_their_own_comment(): void
+    {
+        $hidden = Comment::factory()->on($this->chapter)->by($this->moderator)->hidden()->create();
+
+        $this->actingAs($this->moderator)
+            ->postJson($this->route($hidden))
+            ->assertForbidden();
+    }
+
+    #[Test]
     public function restores_a_hidden_comment_and_its_counters(): void
     {
         $parent = Comment::factory()->on($this->chapter)->create();

@@ -75,6 +75,7 @@ return [
         ],
         'content' => [
             'required' => 'Le texte du chapitre est obligatoire',
+            'max' => 'Le texte du chapitre ne peut pas dépasser :max caractères',
         ],
         'summary' => [
             'required' => 'Le résumé du chapitre est obligatoire',

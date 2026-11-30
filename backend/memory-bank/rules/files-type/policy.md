@@ -7,7 +7,7 @@ paths:
 # Policy Rules
 
 - MUST name each public method after the Gate ability it answers (`viewAny`, `view`, `create`, `update`, `publish`, `delete`) and return `bool`, or a `Response` when the denial must not be a 403 (@see global/method-naming.md).
-- MUST deny a sanctioned user on every ability that writes or moderates, with the predicate matching the action: `isWriteBanned()` (novels, chapters), `isCommentBanned()` (comments), `isBanned()` otherwise (likes included); moderation abilities use `canModerate()`. Read abilities (`view`) do not check sanctions (@see decisions/ADR-15-traitement-de-la-moderation.md).
+- MUST deny a sanctioned user on every ability that writes or moderates, with the predicate matching the action: `isWriteBanned()` (novels, chapters), `isCommentBanned()` (comments), `isBanned()` otherwise (likes included); the moderation area uses `canAccessModeration()`, and every ability that judges a content or a user uses `canModerate($responsible)` with the target's `reportedUser()`, never `canAccessModeration()` alone. Read abilities (`view`) do not check sanctions (@see decisions/ADR-15-traitement-de-la-moderation.md).
 - MUST test ownership by comparing `$user->id` with the model's `author_id`; factor a repeated check into a private method (`isOwnWork`).
 - MUST use early returns, with no `else`.
 - A resource whose existence must stay hidden (a draft read by someone else) MUST deny with `Response::denyAsNotFound()`, so the route answers 404, never 403.

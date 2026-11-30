@@ -11,6 +11,6 @@ class ReportPolicy
 {
     public function moderate(User $user): bool
     {
-        return $user->canModerate();
+        return $user->canAccessModeration();
     }
 }

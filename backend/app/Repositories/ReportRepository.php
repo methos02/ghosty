@@ -38,12 +38,33 @@ class ReportRepository
         ]);
     }
 
+    public function deleteAllOnReportable(Reportable $reportable): void
+    {
+        Report::query()
+            ->where('reportable_type', $reportable->getMorphClass())
+            ->where('reportable_id', $reportable->getKey())
+            ->delete();
+    }
+
+    public function deleteAllOnChaptersOfNovel(int $novelId): void
+    {
+        Report::query()
+            ->where('reportable_type', (new Chapter)->getMorphClass())
+            ->whereIn(
+                'reportable_id',
+                Chapter::query()
+                    ->select('id')
+                    ->where('novel_id', $novelId)
+            )
+            ->delete();
+    }
+
     /**
      * @see memory-bank/decisions/ADR-15-traitement-de-la-moderation.md
      *
      * @return LengthAwarePaginator<int, Report>
      */
-    public function paginateReportedContents(ReportFilterDTO $filters, int $perPage): LengthAwarePaginator
+    public function paginateReportedContents(ReportFilterDTO $filters, User $moderator, int $perPage): LengthAwarePaginator
     {
         $reportedContents = Report::query()
             ->select(['reportable_type', 'reportable_id'])
@@ -51,6 +72,11 @@ class ReportRepository
             ->selectRaw('group_concat(distinct reason) as reasons')
             ->selectRaw('min(created_at) as first_reported_at')
             ->with('reportable')
+            ->whereHasMorph(
+                'reportable',
+                [Chapter::class, Comment::class, NovelCover::class, User::class],
+                fn (Builder $reportable, string $type) => $this->whereModeratableResponsible($reportable, $type, $moderator)
+            )
             ->where('status', $filters->status ?? ReportStatus::Pending)
             ->when($filters->reason !== null, fn (Builder $query) => $query->where('reason', $filters->reason))
             ->groupBy('reportable_type', 'reportable_id')
@@ -65,6 +91,38 @@ class ReportRepository
         ]);
 
         return $reportedContents;
+    }
+
+    /**
+     * @param  Builder<Chapter|Comment|NovelCover|User>  $reportable
+     */
+    private function whereModeratableResponsible(Builder $reportable, string $type, User $moderator): void
+    {
+        if ($type === User::class) {
+            $this->whereModeratableUser($reportable, $moderator);
+
+            return;
+        }
+
+        $reportable->whereHas('author', fn (Builder $author) => $this->whereModeratableUser($author, $moderator));
+    }
+
+    /**
+     * @see App\Models\User::canModerate()
+     *
+     * @param  Builder<Chapter|Comment|NovelCover|User>  $users
+     */
+    private function whereModeratableUser(Builder $users, User $moderator): void
+    {
+        $users->whereKeyNot($moderator->id);
+
+        if ($moderator->isAdmin()) {
+            return;
+        }
+
+        $users
+            ->whereJsonDoesntContain('roles', User::ROLE_MODERATOR)
+            ->whereJsonDoesntContain('roles', User::ROLE_ADMIN);
     }
 
     /**

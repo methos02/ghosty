@@ -37,7 +37,7 @@ class ModerationControllerShowCommentTest extends TestCase
         $this->assertNotNull($route);
 
         $this->assertEqualsCanonicalizing(
-            ['api', 'auth:sanctum', 'can:moderate,App\Models\Report'],
+            ['api', 'auth:sanctum', 'can:moderate,App\Models\Report', 'can:viewReports,comment'],
             $route->gatherMiddleware()
         );
     }
@@ -54,6 +54,16 @@ class ModerationControllerShowCommentTest extends TestCase
     {
         $this->actingAs(User::factory()->create())
             ->getJson("/api/v1/moderation/comments/{$this->comment->id}")
+            ->assertForbidden();
+    }
+
+    #[Test]
+    public function refuses_the_moderator_who_wrote_the_comment(): void
+    {
+        $ownComment = Comment::factory()->by($this->moderator)->create();
+
+        $this->actingAs($this->moderator)
+            ->getJson("/api/v1/moderation/comments/{$ownComment->id}")
             ->assertForbidden();
     }
 

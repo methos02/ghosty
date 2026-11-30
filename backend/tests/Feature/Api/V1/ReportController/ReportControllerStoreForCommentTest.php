@@ -43,7 +43,7 @@ class ReportControllerStoreForCommentTest extends TestCase
         $route = Route::getRoutes()->getByAction(ReportController::class.'@storeForComment');
         $this->assertNotNull($route);
 
-        $this->assertEqualsCanonicalizing(['api', 'auth:sanctum'], $route->gatherMiddleware());
+        $this->assertEqualsCanonicalizing(['api', 'auth:sanctum', 'throttle:report'], $route->gatherMiddleware());
     }
 
     #[Test]

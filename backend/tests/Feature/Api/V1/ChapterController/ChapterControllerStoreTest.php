@@ -9,6 +9,7 @@ use App\Models\Chapter;
 use App\Models\Novel;
 use App\Models\Sanction;
 use App\Models\User;
+use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Route;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
@@ -52,7 +53,7 @@ class ChapterControllerStoreTest extends TestCase
         $route = Route::getRoutes()->getByAction(ChapterController::class.'@store');
         $this->assertNotNull($route);
 
-        $this->assertEqualsCanonicalizing(['api', 'auth:sanctum'], $route->gatherMiddleware());
+        $this->assertEqualsCanonicalizing(['api', 'auth:sanctum', 'throttle:chapter-write'], $route->gatherMiddleware());
     }
 
     #[Test]
@@ -193,6 +194,16 @@ class ChapterControllerStoreTest extends TestCase
         $this->actingAs(User::factory()->create())
             ->postJson($this->route(), $this->getDatas(['parent_id' => null]))
             ->assertJsonValidationErrors(['parent_id']);
+    }
+
+    #[Test]
+    public function refuses_a_content_longer_than_the_maximum(): void
+    {
+        Config::set('ghosty.chapters.content_max_length', 20);
+
+        $this->actingAs(User::factory()->create())
+            ->postJson($this->route(), $this->getDatas(['content' => str_repeat('a', 21)]))
+            ->assertJsonValidationErrors(['content' => 'Le texte du chapitre ne peut pas dépasser 20 caractères']);
     }
 
     #[Test]

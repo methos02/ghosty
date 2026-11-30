@@ -37,7 +37,7 @@ class ModerationControllerShowChapterTest extends TestCase
         $this->assertNotNull($route);
 
         $this->assertEqualsCanonicalizing(
-            ['api', 'auth:sanctum', 'can:moderate,App\Models\Report'],
+            ['api', 'auth:sanctum', 'can:moderate,App\Models\Report', 'can:viewReports,chapter'],
             $route->gatherMiddleware()
         );
     }
@@ -54,6 +54,16 @@ class ModerationControllerShowChapterTest extends TestCase
     {
         $this->actingAs(User::factory()->create())
             ->getJson("/api/v1/moderation/chapters/{$this->leaf->id}")
+            ->assertForbidden();
+    }
+
+    #[Test]
+    public function refuses_the_moderator_who_wrote_the_chapter(): void
+    {
+        $ownChapter = Chapter::factory()->continuing($this->root)->create(['author_id' => $this->moderator->id]);
+
+        $this->actingAs($this->moderator)
+            ->getJson("/api/v1/moderation/chapters/{$ownChapter->id}")
             ->assertForbidden();
     }
 

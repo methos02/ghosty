@@ -41,6 +41,7 @@ final class UpdateChapterRequest extends FormRequest
             'title.required' => __('validation.chapter.title.required'),
             'title.min' => __('validation.chapter.title.min'),
             'content.required' => __('validation.chapter.content.required'),
+            'content.max' => __('validation.chapter.content.max'),
             'summary.required' => __('validation.chapter.summary.required'),
             'summary.max' => __('validation.chapter.summary.max'),
         ];
@@ -56,7 +57,7 @@ final class UpdateChapterRequest extends FormRequest
 
         return [
             'title' => ['required', 'string', "min:{$titleMin}", "max:{$titleMax}"],
-            'content' => ['required', 'string'],
+            'content' => ['required', 'string', 'max:'.Config::integer('ghosty.chapters.content_max_length')],
             'summary' => ['required', 'string', 'max:'.Config::integer('ghosty.chapters.summary_max_length')],
         ];
     }
@@ -66,10 +67,14 @@ final class UpdateChapterRequest extends FormRequest
      */
     private function correctionRules(Chapter $published): array
     {
+        $titleMax = Config::integer('ghosty.chapters.title_max_length');
+        $contentMax = Config::integer('ghosty.chapters.content_max_length');
+        $summaryMax = Config::integer('ghosty.chapters.summary_max_length');
+
         return [
-            'title' => ['required', 'string', new LimitedTextChange($published->title)],
-            'content' => ['required', 'string', new LimitedTextChange($published->content)],
-            'summary' => ['required', 'string', new LimitedTextChange($published->summary ?? '')],
+            'title' => ['bail', 'required', 'string', "max:{$titleMax}", new LimitedTextChange($published->title)],
+            'content' => ['bail', 'required', 'string', "max:{$contentMax}", new LimitedTextChange($published->content)],
+            'summary' => ['bail', 'required', 'string', "max:{$summaryMax}", new LimitedTextChange($published->summary ?? '')],
         ];
     }
 }

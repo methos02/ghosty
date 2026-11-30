@@ -36,7 +36,7 @@ class ModerationControllerShowCoverTest extends TestCase
         $this->assertNotNull($route);
 
         $this->assertEqualsCanonicalizing(
-            ['api', 'auth:sanctum', 'can:moderate,App\Models\Report'],
+            ['api', 'auth:sanctum', 'can:moderate,App\Models\Report', 'can:viewReports,cover'],
             $route->gatherMiddleware()
         );
     }
@@ -81,6 +81,17 @@ class ModerationControllerShowCoverTest extends TestCase
     {
         $this->actingAs(User::factory()->create())
             ->getJson($this->route($this->cover))
+            ->assertForbidden();
+    }
+
+    #[Test]
+    public function refuses_the_moderator_who_proposed_the_cover(): void
+    {
+        $moderator = User::factory()->moderator()->create();
+        $ownCover = NovelCover::factory()->by($moderator)->create();
+
+        $this->actingAs($moderator)
+            ->getJson($this->route($ownCover))
             ->assertForbidden();
     }
 }

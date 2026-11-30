@@ -54,7 +54,7 @@ class CoverControllerReplaceImageTest extends TestCase
         $route = Route::getRoutes()->getByAction(CoverController::class.'@replaceImage');
         $this->assertNotNull($route);
 
-        $this->assertEqualsCanonicalizing(['api', 'auth:sanctum', 'can:update,cover'], $route->gatherMiddleware());
+        $this->assertEqualsCanonicalizing(['api', 'auth:sanctum', 'throttle:cover-upload', 'can:update,cover'], $route->gatherMiddleware());
     }
 
     #[Test]

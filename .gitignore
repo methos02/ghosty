@@ -1,2 +1,5 @@
 nul
 node_modules/
+
+.deployed-version
+.deploy-state/

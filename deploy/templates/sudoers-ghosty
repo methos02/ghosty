@@ -1,0 +1,1 @@
+ghosty ALL=(root) NOPASSWD: /usr/bin/systemctl restart ghosty-ssr, /usr/bin/systemctl reload php8.3-fpm

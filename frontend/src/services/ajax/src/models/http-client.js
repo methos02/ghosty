@@ -1,6 +1,7 @@
 import { Request } from '@/services/ajax/src/models/request.js'
 import { requestInterceptor } from '@/services/ajax/src/models/request-interceptor.js'
 import { responseErrorInterceptor } from '@/services/ajax/src/models/response-error-interceptor.js'
+import { releaseFunctions } from '@/services/release/src/release-functions.js'
 
 const deleteRequest = async requestId => {
   const url = Request.get('url', requestId)
@@ -159,6 +160,8 @@ const executeFetch = async (url, method, config) => {
 }
 
 const handleFetchResponse = async (fetchResponse, preparedRequest) => {
+  releaseFunctions.watchHeaders(fetchResponse.headers)
+
   const response = await internals.normalizeResponse(
     fetchResponse,
     preparedRequest.config.responseType,

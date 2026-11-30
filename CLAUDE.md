@@ -26,7 +26,7 @@ Ces fichiers contiennent des règles architecturales et conventions spécifiques
 - **Type**: Application web collaborative
 - **Stack Frontend**: Vue 3 (Composition API) + Vuemann 4.2.0
 - **Stack Backend**: Laravel 13 (à développer)
-- **Hébergement**: O2Switch (mutualisé)
+- **Hébergement**: VPS unique, voir [deploy/README.md](deploy/README.md)
 
 ## Structure du Projet
 

@@ -14,6 +14,7 @@ use App\Models\User;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Model;
 
 class ReportRepository
 {
@@ -94,7 +95,7 @@ class ReportRepository
     }
 
     /**
-     * @param  Builder<Chapter|Comment|NovelCover|User>  $reportable
+     * @param  Builder<Model>  $reportable
      */
     private function whereModeratableResponsible(Builder $reportable, string $type, User $moderator): void
     {
@@ -110,7 +111,7 @@ class ReportRepository
     /**
      * @see App\Models\User::canModerate()
      *
-     * @param  Builder<Chapter|Comment|NovelCover|User>  $users
+     * @param  Builder<Model>  $users
      */
     private function whereModeratableUser(Builder $users, User $moderator): void
     {

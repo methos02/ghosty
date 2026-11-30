@@ -2,6 +2,7 @@ import path from 'node:path'
 import fs from 'node:fs'
 import { locales } from '../../../config/locale-config.js'
 import { localeHelper } from '../../../../src/core/helpers/locale-helper.js'
+import { releaseHelper } from '../../../../src/core/helpers/release-helper.js'
 import { log } from '../../shortcuts/log-shortcut.js'
 
 export const compileLocales = projectDirectory => {
@@ -112,9 +113,7 @@ const collectTranslations = (projectDirectory, locale) => {
 }
 
 const writeTranslationFile = (projectDirectory, locale, translations) => {
-  const packageJsonPath = path.resolve(projectDirectory, 'package.json')
-  const packageJson = JSON.parse(fs.readFileSync(packageJsonPath, 'utf8'))
-  const version_format = packageJson.version.replaceAll('.', '_')
+  const version_format = releaseHelper.version(projectDirectory).replaceAll('.', '_')
 
   const compilePath = `./public/locales/app-translate-${locale}-${version_format}.json`
   const directoryPath = path.dirname(compilePath)

@@ -7,6 +7,7 @@ import { storeRegistry } from '@/ssr/store-registry.js'
 import { localePlugin } from '@/services/locale/src/locale-plugin.js'
 import { routerPlugin, ROUTER_KEY } from '@/services/router/src/router-plugin.js'
 import { flashPlugin } from '@/services/flash/src/flash-plugin.js'
+import { releasePlugin } from '@/services/release/src/release-plugin.js'
 import { setClientAuthStore } from '@/services/auth/src/auth-store.js'
 
 export const createApp = async ({ ssr = false, initialState } = {}) => {
@@ -29,6 +30,7 @@ export const createApp = async ({ ssr = false, initialState } = {}) => {
 
   app.use(await localePlugin())
   app.use(flashPlugin())
+  app.use(releasePlugin())
 
   return {
     app,

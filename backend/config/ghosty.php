@@ -96,4 +96,9 @@ return [
         'inactive_after_days' => 30,
     ],
 
+    /* @see memory-bank/decisions/ADR-22-hebergement-sur-un-vps-unique.md */
+    'release' => [
+        'version_file' => env('GHOSTY_RELEASE_VERSION_FILE', base_path('../.deployed-version')),
+    ],
+
 ];

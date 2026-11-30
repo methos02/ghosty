@@ -1,0 +1,20 @@
+[Unit]
+Description=Ghosty SSR
+After=network.target
+
+[Service]
+Type=simple
+User=ghosty
+Group=ghosty
+WorkingDirectory=/var/www/ghosty/frontend
+Environment=NODE_ENV=production
+Environment=PORT=3000
+ExecStart=/usr/bin/node --env-file-if-exists=.env server.js --prod
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=full
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

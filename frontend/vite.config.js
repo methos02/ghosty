@@ -3,13 +3,12 @@ import vue from '@vitejs/plugin-vue'
 import path from 'node:path'
 import { localeVite } from './src/services/locale/src/locale-vite.js'
 import { fileURLToPath } from 'node:url'
-import { readFileSync } from 'node:fs'
+import { releaseHelper } from './src/core/helpers/release-helper.js'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
 
-const packageJson = JSON.parse(readFileSync('./package.json', 'utf8'))
-const appVersion = packageJson.version
+const appVersion = releaseHelper.version(__dirname)
 
 const hmrPort = Number(process.env.HMR_PORT) || Number(process.env.PORT) + 1 || 24_678
 

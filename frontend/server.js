@@ -6,6 +6,7 @@ import { transformHtmlTemplate } from '@unhead/vue/server'
 import { log } from './src/services/shortcuts/log-shortcut.js'
 import { STATUS } from './src/constants/ajax-constants.js'
 import { stateScript } from './src/ssr/engine/state-script.js'
+import { releaseHelper } from './src/core/helpers/release-helper.js'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
@@ -27,12 +28,17 @@ const SECURITY_HEADERS = {
   'Content-Security-Policy': "frame-ancestors 'none'; base-uri 'self'; object-src 'none'",
 }
 
+const RELEASE_HEADERS = {
+  'X-App-Version': releaseHelper.version(__dirname),
+}
+
 const PRODUCTION_SECURITY_HEADERS = {
   'Strict-Transport-Security': 'max-age=31536000',
 }
 
 const applySecurityHeaders = (req, response, next) => {
   response.set(SECURITY_HEADERS)
+  response.set(RELEASE_HEADERS)
 
   if (isProduction) {
     response.set(PRODUCTION_SECURITY_HEADERS)

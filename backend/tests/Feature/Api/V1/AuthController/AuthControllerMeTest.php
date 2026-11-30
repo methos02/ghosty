@@ -61,6 +61,30 @@ class AuthControllerMeTest extends TestCase
     }
 
     #[Test]
+    public function accepts_a_token_cookie_within_its_lifetime(): void
+    {
+        $token = User::factory()->create()->createToken('auth-token');
+        $token->accessToken->forceFill(['created_at' => now()->subDays(29)])->save();
+
+        $this->withCredentials()
+            ->withUnencryptedCookie('ghosty_token', $token->plainTextToken)
+            ->getJson($this->route)
+            ->assertOk();
+    }
+
+    #[Test]
+    public function rejects_a_token_cookie_older_than_its_lifetime(): void
+    {
+        $token = User::factory()->create()->createToken('auth-token');
+        $token->accessToken->forceFill(['created_at' => now()->subDays(31)])->save();
+
+        $this->withCredentials()
+            ->withUnencryptedCookie('ghosty_token', $token->plainTextToken)
+            ->getJson($this->route)
+            ->assertUnauthorized();
+    }
+
+    #[Test]
     public function returns_authenticated_user(): void
     {
         $user = User::factory()->create(['username' => 'JohnDoe', 'slug' => 'joh123', 'email' => 'john@example.com']);

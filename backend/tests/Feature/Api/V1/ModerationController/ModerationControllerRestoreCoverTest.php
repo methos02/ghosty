@@ -86,4 +86,14 @@ class ModerationControllerRestoreCoverTest extends TestCase
             ->postJson($this->route(NovelCover::factory()->hidden()->create()))
             ->assertForbidden();
     }
+
+    #[Test]
+    public function refuses_a_moderator_restoring_their_own_cover(): void
+    {
+        $hidden = NovelCover::factory()->by($this->moderator)->hidden()->create();
+
+        $this->actingAs($this->moderator)
+            ->postJson($this->route($hidden))
+            ->assertForbidden();
+    }
 }

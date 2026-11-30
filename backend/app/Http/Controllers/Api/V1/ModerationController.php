@@ -49,8 +49,12 @@ class ModerationController extends Controller
 
     public function index(ReportFilterRequest $request): JsonResponse
     {
+        /** @var User $moderator */
+        $moderator = $request->user();
+
         $reportedContents = $this->reportsR->paginateReportedContents(
             ReportFilterDTO::fromRequest($request),
+            $moderator,
             Config::integer('ghosty.moderation.per_page')
         );
 

@@ -107,6 +107,10 @@ class LimitedTextChange implements ValidationRule
                 );
             }
 
+            if (min($current) > $allowance) {
+                return true;
+            }
+
             $previous = $current;
         }
 

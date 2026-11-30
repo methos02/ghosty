@@ -31,7 +31,8 @@ class AppServiceProvider extends ServiceProvider
         $this->resolveAccessTokenFromCookie();
         $this->defineAuthRateLimiters();
         $this->defineContentRateLimiters();
-        $this->defineReadingRateLimiter();
+        $this->defineReadingRateLimiters();
+        $this->defineNotificationRateLimiter();
         $this->defineAccountRateLimiters();
     }
 
@@ -90,6 +91,42 @@ class AppServiceProvider extends ServiceProvider
 
             return Limit::perMinute($perMinute)->by((string) $request->user()?->id);
         });
+
+        RateLimiter::for('novel', function (Request $request): Limit {
+            $perHour = Config::integer('ghosty.novels.creations_per_hour');
+
+            return Limit::perHour($perHour)->by((string) $request->user()?->id);
+        });
+
+        RateLimiter::for('chapter-write', function (Request $request): Limit {
+            $perMinute = Config::integer('ghosty.chapters.writes_per_minute');
+
+            return Limit::perMinute($perMinute)->by((string) $request->user()?->id);
+        });
+
+        RateLimiter::for('report', function (Request $request): Limit {
+            $perHour = Config::integer('ghosty.reports.per_hour');
+
+            return Limit::perHour($perHour)->by((string) $request->user()?->id);
+        });
+
+        RateLimiter::for('cover-upload', function (Request $request): Limit {
+            $perHour = Config::integer('ghosty.covers.uploads_per_hour');
+
+            return Limit::perHour($perHour)->by((string) $request->user()?->id);
+        });
+    }
+
+    /**
+     * @see backend/memory-bank/decisions/ADR-10-notifications-in-app-agregees.md
+     */
+    private function defineNotificationRateLimiter(): void
+    {
+        RateLimiter::for('notification-read', function (Request $request): Limit {
+            $perMinute = Config::integer('ghosty.notifications.reads_per_minute');
+
+            return Limit::perMinute($perMinute)->by((string) $request->user()?->id);
+        });
     }
 
     /**
@@ -113,12 +150,18 @@ class AppServiceProvider extends ServiceProvider
     /**
      * @see backend/memory-bank/decisions/ADR-12-suivi-de-branche-et-parcours-de-lecture.md
      */
-    private function defineReadingRateLimiter(): void
+    private function defineReadingRateLimiters(): void
     {
         RateLimiter::for('chapter-read', function (Request $request): Limit {
             $perMinute = Config::integer('ghosty.reading.reads_per_minute');
 
             return Limit::perMinute($perMinute)->by($request->ip() ?? '');
+        });
+
+        RateLimiter::for('follow', function (Request $request): Limit {
+            $perMinute = Config::integer('ghosty.reading.follows_per_minute');
+
+            return Limit::perMinute($perMinute)->by((string) $request->user()?->id);
         });
     }
 }

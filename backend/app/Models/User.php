@@ -173,9 +173,25 @@ class User extends Authenticatable implements Reportable
         return $this;
     }
 
-    public function canModerate(): bool
+    public function canAccessModeration(): bool
     {
         return ($this->isModerator() || $this->isAdmin()) && ! $this->isBanned();
+    }
+
+    /**
+     * @see memory-bank/decisions/ADR-15-traitement-de-la-moderation.md
+     */
+    public function canModerate(User $responsible): bool
+    {
+        if (! $this->canAccessModeration() || $this->id === $responsible->id) {
+            return false;
+        }
+
+        if ($this->isAdmin()) {
+            return true;
+        }
+
+        return ! $responsible->isModerator() && ! $responsible->isAdmin();
     }
 
     /**

@@ -41,11 +41,16 @@ class NovelCoverPolicy
 
     public function moderate(User $user, NovelCover $cover): bool
     {
-        return $user->canModerate() && $cover->isPublished();
+        return $cover->isPublished() && $user->canModerate($cover->reportedUser());
+    }
+
+    public function viewReports(User $user, NovelCover $cover): bool
+    {
+        return $user->canModerate($cover->reportedUser());
     }
 
     public function restore(User $user, NovelCover $cover): bool
     {
-        return $user->canModerate() && $cover->isHidden();
+        return $cover->isHidden() && $user->canModerate($cover->reportedUser());
     }
 }

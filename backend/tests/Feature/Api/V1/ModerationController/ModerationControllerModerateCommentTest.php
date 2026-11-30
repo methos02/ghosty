@@ -82,6 +82,28 @@ class ModerationControllerModerateCommentTest extends TestCase
     }
 
     #[Test]
+    public function refuses_a_moderator_deciding_on_their_own_comment(): void
+    {
+        $own = Comment::factory()->on($this->chapter)->by($this->moderator)->create();
+        Report::factory()->on($own)->create();
+
+        $this->actingAs($this->moderator)
+            ->postJson($this->route($own), $this->getDatas())
+            ->assertForbidden();
+    }
+
+    #[Test]
+    public function refuses_a_moderator_deciding_on_the_comment_of_another_moderator(): void
+    {
+        $byModerator = Comment::factory()->on($this->chapter)->by(User::factory()->moderator()->create())->create();
+        Report::factory()->on($byModerator)->create();
+
+        $this->actingAs($this->moderator)
+            ->postJson($this->route($byModerator), $this->getDatas())
+            ->assertForbidden();
+    }
+
+    #[Test]
     public function refuses_a_comment_without_pending_report(): void
     {
         $unreported = Comment::factory()->on($this->chapter)->create();

@@ -95,6 +95,20 @@ class LimitedTextChangeTest extends TestCase
     }
 
     #[Test]
+    public function refuses_a_rewrite_of_a_chapter_at_the_maximum_length_without_scanning_it_all(): void
+    {
+        $published = implode(' ', $this->sentence(15000));
+        $corrected = implode(' ', $this->sentence(15000, 'autre'));
+
+        $start = microtime(true);
+        $failed = $this->fails($published, $corrected);
+        $elapsed = microtime(true) - $start;
+
+        $this->assertTrue($failed);
+        $this->assertLessThan(1, $elapsed, 'la distance doit s\'arreter des que la ligne depasse la tolerance');
+    }
+
+    #[Test]
     public function keeps_counting_changes_sitting_at_both_ends(): void
     {
         Config::set('ghosty.chapters.correction.min_changed_words', 1);

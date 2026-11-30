@@ -24,7 +24,12 @@ class UserPolicy
 
     public function moderate(User $user, User $reportedUser): bool
     {
-        return $user->canModerate() && $user->id !== $reportedUser->id;
+        return $user->canModerate($reportedUser);
+    }
+
+    public function viewReports(User $user, User $reportedUser): bool
+    {
+        return $user->canModerate($reportedUser);
     }
 
     /**

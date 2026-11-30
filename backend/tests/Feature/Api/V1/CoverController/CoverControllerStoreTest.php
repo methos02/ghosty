@@ -54,7 +54,7 @@ class CoverControllerStoreTest extends TestCase
         $this->assertNotNull($route);
 
         $this->assertEqualsCanonicalizing(
-            ['api', 'auth:sanctum', 'can:create,App\Models\NovelCover,novel'],
+            ['api', 'auth:sanctum', 'throttle:cover-upload', 'can:create,App\Models\NovelCover,novel'],
             $route->gatherMiddleware()
         );
     }

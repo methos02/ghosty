@@ -9,6 +9,8 @@ use App\Http\Requests\StoreReportRequest;
 use App\Models\Chapter;
 use App\Models\Report;
 use App\Models\User;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Route;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
@@ -42,7 +44,7 @@ class ReportControllerStoreForChapterTest extends TestCase
         $route = Route::getRoutes()->getByAction(ReportController::class.'@storeForChapter');
         $this->assertNotNull($route);
 
-        $this->assertEqualsCanonicalizing(['api', 'auth:sanctum'], $route->gatherMiddleware());
+        $this->assertEqualsCanonicalizing(['api', 'auth:sanctum', 'throttle:report', 'can:view,chapter'], $route->gatherMiddleware());
     }
 
     #[Test]
@@ -116,6 +118,54 @@ class ReportControllerStoreForChapterTest extends TestCase
             ->assertForbidden();
 
         $this->assertDatabaseCount('reports', 0);
+    }
+
+    #[Test]
+    public function answers_not_found_for_the_draft_of_someone_else(): void
+    {
+        $draft = Chapter::factory()->draft()->create();
+
+        $this->actingAs($this->reporter)
+            ->postJson("/api/v1/chapters/{$draft->id}/report", $this->getDatas())
+            ->assertNotFound();
+
+        $this->assertDatabaseCount('reports', 0);
+    }
+
+    #[Test]
+    public function answers_not_found_for_a_chapter_hidden_by_moderation(): void
+    {
+        $hidden = Chapter::factory()->continuing($this->chapter)->hidden()->create();
+
+        $this->actingAs($this->reporter)
+            ->postJson("/api/v1/chapters/{$hidden->id}/report", $this->getDatas())
+            ->assertNotFound();
+    }
+
+    #[Test]
+    public function answers_not_found_for_the_author_reporting_their_own_draft(): void
+    {
+        $ownDraft = Chapter::factory()->draft()->create(['author_id' => $this->reporter->id]);
+
+        $this->actingAs($this->reporter)
+            ->postJson("/api/v1/chapters/{$ownDraft->id}/report", $this->getDatas())
+            ->assertNotFound();
+    }
+
+    #[Test]
+    public function throttles_the_reports_of_a_user(): void
+    {
+        Cache::flush();
+        Config::set('ghosty.reports.per_hour', 1);
+        $otherChapter = Chapter::factory()->create();
+
+        $this->actingAs($this->reporter)
+            ->postJson("/api/v1/chapters/{$this->chapter->id}/report", $this->getDatas())
+            ->assertCreated();
+
+        $this->actingAs($this->reporter)
+            ->postJson("/api/v1/chapters/{$otherChapter->id}/report", $this->getDatas())
+            ->assertTooManyRequests();
     }
 
     #[Test]

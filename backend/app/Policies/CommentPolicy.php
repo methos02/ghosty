@@ -34,7 +34,15 @@ class CommentPolicy
      */
     public function moderate(User $user, Comment $comment): bool
     {
-        return $user->canModerate() && $comment->isVisible();
+        return $comment->isVisible() && $user->canModerate($comment->reportedUser());
+    }
+
+    /**
+     * @see memory-bank/decisions/ADR-15-traitement-de-la-moderation.md
+     */
+    public function viewReports(User $user, Comment $comment): bool
+    {
+        return $user->canModerate($comment->reportedUser());
     }
 
     /**
@@ -42,7 +50,7 @@ class CommentPolicy
      */
     public function restore(User $user, Comment $comment): bool
     {
-        return $user->canModerate() && $comment->isHidden();
+        return $comment->isHidden() && $user->canModerate($comment->reportedUser());
     }
 
     public function delete(User $user, Comment $comment): bool

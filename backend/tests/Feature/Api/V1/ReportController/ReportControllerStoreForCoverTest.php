@@ -49,7 +49,7 @@ class ReportControllerStoreForCoverTest extends TestCase
         $route = Route::getRoutes()->getByAction(ReportController::class.'@storeForCover');
         $this->assertNotNull($route);
 
-        $this->assertEqualsCanonicalizing(['api', 'auth:sanctum', 'can:view,cover'], $route->gatherMiddleware());
+        $this->assertEqualsCanonicalizing(['api', 'auth:sanctum', 'throttle:report', 'can:view,cover'], $route->gatherMiddleware());
     }
 
     #[Test]

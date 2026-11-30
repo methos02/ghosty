@@ -23,7 +23,7 @@ final class StoreChapterRequest extends FormRequest
         return [
             'parent_id' => 'required|integer|exists:chapters,id',
             'title' => "required|string|min:{$titleMin}|max:{$titleMax}",
-            'content' => 'required|string',
+            'content' => 'required|string|max:'.Config::integer('ghosty.chapters.content_max_length'),
             'summary' => 'required|string|max:'.Config::integer('ghosty.chapters.summary_max_length'),
             'is_draft' => 'sometimes|boolean',
         ];
@@ -40,6 +40,7 @@ final class StoreChapterRequest extends FormRequest
             'title.required' => __('validation.chapter.title.required'),
             'title.min' => __('validation.chapter.title.min'),
             'content.required' => __('validation.chapter.content.required'),
+            'content.max' => __('validation.chapter.content.max'),
             'summary.required' => __('validation.chapter.summary.required'),
             'summary.max' => __('validation.chapter.summary.max'),
         ];

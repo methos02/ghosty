@@ -207,12 +207,12 @@ MySQL Database
 
 **Fichier** : `includes/conf.php`
 ```php
-define('DB_PASSWORD', 'vPrPMLde6ccAEs');  // ⚠️ CRITIQUE
+define('DB_PASSWORD', '<redacted>');  // ⚠️ CRITIQUE
 ```
 
 **Fichier** : `class/Mail.php`
 ```php
-$this->mail = new Mailin("https://api.sendinblue.com/v2.0", "79wnzc3VCZJaxtQR");
+$this->mail = new Mailin("<redacted>", "<redacted>");
 ```
 
 **Impact** : Compromission totale si code accessible
@@ -1414,11 +1414,11 @@ APP_DEBUG=false
 APP_URL=https://www.ghosty.fr
 
 DB_CONNECTION=mysql
-DB_HOST=ghostyfrplprod.mysql.db
+DB_HOST=<redacted>
 DB_PORT=3306
-DB_DATABASE=ghostyfrplprod
-DB_USERNAME=ghostyfrplprod
-DB_PASSWORD=vPrPMLde6ccAEs  # ⚠️ À changer + stocker en .env
+DB_DATABASE=<redacted>
+DB_USERNAME=<redacted>
+DB_PASSWORD=<redacted>  # ⚠️ À changer + stocker en .env
 
 # Sessions & Cache sur fichiers (pas Redis)
 SESSION_DRIVER=file

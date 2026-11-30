@@ -91,6 +91,39 @@ class ModerationControllerModerateChapterTest extends TestCase
     }
 
     #[Test]
+    public function refuses_a_moderator_deciding_on_their_own_chapter(): void
+    {
+        $own = Chapter::factory()->continuing($this->root)->create(['author_id' => $this->moderator->id]);
+        Report::factory()->on($own)->create();
+
+        $this->actingAs($this->moderator)
+            ->postJson($this->route($own), ['resolution' => ReportResolution::Dismissed->value])
+            ->assertForbidden();
+    }
+
+    #[Test]
+    public function refuses_a_moderator_deciding_on_the_chapter_of_an_admin(): void
+    {
+        $byAdmin = Chapter::factory()->continuing($this->root)->create(['author_id' => User::factory()->admin()->create()->id]);
+        Report::factory()->on($byAdmin)->create();
+
+        $this->actingAs($this->moderator)
+            ->postJson($this->route($byAdmin), ['resolution' => ReportResolution::Dismissed->value])
+            ->assertForbidden();
+    }
+
+    #[Test]
+    public function an_admin_decides_on_the_chapter_of_a_moderator(): void
+    {
+        $byModerator = Chapter::factory()->continuing($this->root)->create(['author_id' => User::factory()->moderator()->create()->id]);
+        Report::factory()->on($byModerator)->create();
+
+        $this->actingAs(User::factory()->admin()->create())
+            ->postJson($this->route($byModerator), ['resolution' => ReportResolution::Dismissed->value])
+            ->assertOk();
+    }
+
+    #[Test]
     public function refuses_a_chapter_that_is_not_published(): void
     {
         $hidden = Chapter::factory()->continuing($this->root)->hidden()->create();

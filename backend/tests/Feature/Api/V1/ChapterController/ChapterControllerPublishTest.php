@@ -45,7 +45,7 @@ class ChapterControllerPublishTest extends TestCase
         $this->assertNotNull($route);
 
         $this->assertEqualsCanonicalizing(
-            ['api', 'auth:sanctum', 'can:publish,chapter'],
+            ['api', 'auth:sanctum', 'throttle:chapter-write', 'can:publish,chapter'],
             $route->gatherMiddleware()
         );
     }

@@ -216,6 +216,66 @@ class ModerationControllerIndexTest extends TestCase
     }
 
     #[Test]
+    public function leaves_out_the_reports_whose_content_no_longer_exists(): void
+    {
+        $kept = Report::factory()->create();
+        $orphaned = Report::factory()->create();
+        Chapter::query()
+            ->whereKey($orphaned->reportable_id)
+            ->delete();
+
+        $this->actingAs(User::factory()->moderator()->create())
+            ->getJson($this->route)
+            ->assertOk()
+            ->assertJsonPath('meta.total', 1)
+            ->assertJsonPath('reported_contents.*.id', [$kept->reportable_id]);
+    }
+
+    #[Test]
+    public function leaves_out_the_reports_on_the_moderator_own_content(): void
+    {
+        $moderator = User::factory()->moderator()->create();
+        $kept = Report::factory()->create();
+        Report::factory()->on(Chapter::factory()->create(['author_id' => $moderator->id]))->create();
+        Report::factory()->on(Comment::factory()->by($moderator)->create())->create();
+        Report::factory()->on(NovelCover::factory()->by($moderator)->create())->create();
+        Report::factory()->on($moderator)->create();
+
+        $this->actingAs($moderator)
+            ->getJson($this->route)
+            ->assertOk()
+            ->assertJsonPath('meta.total', 1)
+            ->assertJsonPath('reported_contents.*.id', [$kept->reportable_id]);
+    }
+
+    #[Test]
+    public function leaves_out_the_reports_on_the_moderation_team_for_a_moderator(): void
+    {
+        $kept = Report::factory()->create();
+        Report::factory()->on(Chapter::factory()->create(['author_id' => User::factory()->moderator()->create()->id]))->create();
+        Report::factory()->on(User::factory()->admin()->create())->create();
+
+        $this->actingAs(User::factory()->moderator()->create())
+            ->getJson($this->route)
+            ->assertOk()
+            ->assertJsonPath('meta.total', 1)
+            ->assertJsonPath('reported_contents.*.id', [$kept->reportable_id]);
+    }
+
+    #[Test]
+    public function serves_the_reports_on_the_moderation_team_to_an_admin(): void
+    {
+        $moderator = User::factory()->moderator()->create();
+        $onChapter = Report::factory()->on(Chapter::factory()->create(['author_id' => $moderator->id]))->create(['created_at' => now()->subDay()]);
+        $onModerator = Report::factory()->on($moderator)->create();
+
+        $this->actingAs(User::factory()->admin()->create())
+            ->getJson($this->route)
+            ->assertOk()
+            ->assertJsonPath('reported_contents.*.id', [$onChapter->reportable_id, $onModerator->reportable_id]);
+    }
+
+    #[Test]
     public function serves_the_oldest_reported_content_first(): void
     {
         $older = Report::factory()->create(['created_at' => now()->subDay()]);

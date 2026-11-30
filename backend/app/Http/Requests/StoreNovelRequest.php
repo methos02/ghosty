@@ -25,7 +25,7 @@ final class StoreNovelRequest extends FormRequest
             'novel.title' => "required|string|min:{$titleMin}|max:{$titleMax}",
             'novel.genre_id' => 'required|integer|exists:genres,id',
             'chapter.title' => "required|string|min:{$titleMin}|max:{$titleMax}",
-            'chapter.content' => 'required|string',
+            'chapter.content' => 'required|string|max:'.Config::integer('ghosty.chapters.content_max_length'),
             'chapter.summary' => 'required|string|max:'.Config::integer('ghosty.chapters.summary_max_length'),
             'chapter.is_draft' => 'sometimes|boolean',
         ];
@@ -44,6 +44,7 @@ final class StoreNovelRequest extends FormRequest
             'chapter.title.required' => __('validation.chapter.title.required'),
             'chapter.title.min' => __('validation.chapter.title.min'),
             'chapter.content.required' => __('validation.chapter.content.required'),
+            'chapter.content.max' => __('validation.chapter.content.max'),
             'chapter.summary.required' => __('validation.chapter.summary.required'),
             'chapter.summary.max' => __('validation.chapter.summary.max'),
         ];

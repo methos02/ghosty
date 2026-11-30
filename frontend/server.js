@@ -20,6 +20,39 @@ globalThis.__SSR_ORIGIN__ = process.env.SSR_ORIGIN || `http://localhost:${port}`
 // @see ../backend/memory-bank/decisions/ADR-04-token-en-cookie-httponly.md
 const browserUrl = process.env.SSR_PUBLIC_URL || `http://localhost:${port}`
 
+const SECURITY_HEADERS = {
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'DENY',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'Content-Security-Policy': "frame-ancestors 'none'; base-uri 'self'; object-src 'none'",
+}
+
+const PRODUCTION_SECURITY_HEADERS = {
+  'Strict-Transport-Security': 'max-age=31536000',
+}
+
+const applySecurityHeaders = (req, response, next) => {
+  response.set(SECURITY_HEADERS)
+
+  if (isProduction) {
+    response.set(PRODUCTION_SECURITY_HEADERS)
+  }
+
+  next()
+}
+
+// eslint-disable-next-line max-params
+const sendServerError = (error, req, response, next) => {
+  log.error('SSR render failed', error)
+
+  if (response.headersSent) {
+    next(error)
+    return
+  }
+
+  response.status(STATUS.ERROR_SERVER).type('text/plain').send('Internal Server Error')
+}
+
 const buildHtml = (template, rendered) => {
   return template
     .replace('<!--app-html-->', () => rendered.html ?? '')
@@ -35,7 +68,7 @@ const sendRendered = async (response, rendered) => {
   const html = await transformHtmlTemplate(rendered.head, rendered.template)
   response
     .status(rendered.statusCode ?? STATUS.SUCCESS)
-    .set({ 'Content-Type': 'text/html' })
+    .set({ 'Content-Type': 'text/html', 'Cache-Control': 'private, no-store' })
     .send(html)
 }
 
@@ -80,10 +113,18 @@ const createProductionServer = async app => {
       next(error)
     }
   })
+
+  app.use(sendServerError)
 }
 
 const start = async () => {
+  if (isProduction) {
+    process.env.NODE_ENV = 'production'
+  }
+
   const app = express()
+  app.disable('x-powered-by')
+  app.use(applySecurityHeaders)
 
   if (isProduction) {
     await createProductionServer(app)

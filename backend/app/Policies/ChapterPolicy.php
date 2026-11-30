@@ -77,7 +77,15 @@ class ChapterPolicy
      */
     public function moderate(User $user, Chapter $chapter): bool
     {
-        return $user->canModerate() && $chapter->isPublished();
+        return $chapter->isPublished() && $user->canModerate($chapter->reportedUser());
+    }
+
+    /**
+     * @see memory-bank/decisions/ADR-15-traitement-de-la-moderation.md
+     */
+    public function viewReports(User $user, Chapter $chapter): bool
+    {
+        return $user->canModerate($chapter->reportedUser());
     }
 
     /**
@@ -85,7 +93,7 @@ class ChapterPolicy
      */
     public function restore(User $user, Chapter $chapter): bool
     {
-        if (! $user->canModerate() || ! $chapter->isHidden()) {
+        if (! $chapter->isHidden() || ! $user->canModerate($chapter->reportedUser())) {
             return false;
         }
 

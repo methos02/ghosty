@@ -87,6 +87,39 @@ class ModerationControllerModerateUserTest extends TestCase
     }
 
     #[Test]
+    public function refuses_a_moderator_deciding_on_another_moderator(): void
+    {
+        $otherModerator = User::factory()->moderator()->create();
+        Report::factory()->on($otherModerator)->create();
+
+        $this->actingAs($this->moderator)
+            ->postJson($this->route($otherModerator), $this->getDatas())
+            ->assertForbidden();
+    }
+
+    #[Test]
+    public function refuses_a_moderator_deciding_on_an_admin(): void
+    {
+        $admin = User::factory()->admin()->create();
+        Report::factory()->on($admin)->create();
+
+        $this->actingAs($this->moderator)
+            ->postJson($this->route($admin), $this->getDatas())
+            ->assertForbidden();
+    }
+
+    #[Test]
+    public function an_admin_decides_on_a_moderator(): void
+    {
+        $reportedModerator = User::factory()->moderator()->create();
+        Report::factory()->on($reportedModerator)->create();
+
+        $this->actingAs(User::factory()->admin()->create())
+            ->postJson($this->route($reportedModerator), $this->getDatas())
+            ->assertOk();
+    }
+
+    #[Test]
     public function refuses_a_user_without_pending_report(): void
     {
         $unreported = User::factory()->create();

@@ -22,12 +22,12 @@ RUN mkdir -p storage/app/public storage/framework/cache/data storage/framework/s
     && ln -sfn ../storage/app/public public/storage \
     && chown -R ghosty:ghosty storage bootstrap/cache /config /data
 
-USER ghosty
-RUN php artisan package:discover --ansi
-
 ARG GHOSTY_APP_VERSION
 RUN test -n "$GHOSTY_APP_VERSION" && printf '%s\n' "$GHOSTY_APP_VERSION" > /app/RELEASE_VERSION
 ENV GHOSTY_RELEASE_VERSION_FILE=/app/RELEASE_VERSION
+
+USER ghosty
+RUN php artisan package:discover --ansi
 
 EXPOSE 8080
 ENTRYPOINT ["api-entrypoint"]

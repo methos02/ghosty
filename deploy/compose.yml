@@ -73,11 +73,19 @@ services:
       edge:
         aliases:
           - ghosty-${ENVIRONMENT}-api
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://localhost:8080/robots.txt"]
+      interval: 10s
+      timeout: 5s
+      start_period: 30s
+      retries: 3
     mem_limit: ${API_MEMORY}
 
   scheduler:
     <<: *backend
     command: ["php", "artisan", "schedule:work"]
+    healthcheck:
+      disable: true
     mem_limit: ${SCHEDULER_MEMORY}
 
   ssr:

@@ -1,0 +1,10 @@
+.env
+.env.*
+node_modules
+dist
+tests
+coverage
+memory-bank
+*.log
+CLAUDE.md
+nul

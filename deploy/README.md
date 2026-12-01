@@ -1,123 +1,125 @@
-# Déploiement sur VPS
+# Déploiement sur VPS (Docker)
 
-Architecture et choix : [ADR-22](../backend/memory-bank/decisions/ADR-22-hebergement-sur-un-vps-unique.md).
+Choix d'architecture : [ADR-22](../backend/memory-bank/decisions/ADR-22-hebergement-sur-un-vps-unique.md) (un seul VPS) et [ADR-23](../backend/memory-bank/decisions/ADR-23-conteneurs-docker-sur-le-vps.md) (un projet Docker par environnement).
 
-Un seul VPS **Ubuntu 24.04 LTS** fait tourner Nginx, PHP 8.3-FPM, Node 24 (rendu SSR), MySQL 8 et le planificateur Laravel. Le code vit dans `/var/www/ghosty` et appartient à l'utilisateur système `ghosty`.
+Le VPS (Ubuntu 24.04) ne fait tourner que Docker. Chaque environnement (`dev`, plus tard `prod`) a ses propres conteneurs : API, planificateur, SSR et **sa propre base MySQL**, avec une limite de mémoire. Un conteneur Caddy commun reçoit le trafic HTTPS et l'envoie au bon environnement. Les images sont construites par GitHub Actions, jamais sur le VPS.
 
 | Fichier | Rôle |
 |---|---|
-| `provision.sh` | Installation complète d'un VPS neuf, à lancer **une seule fois** en root |
-| `deploy.sh` | Mise à jour du serveur, appelée par le `makefile` à la racine du dépôt |
-| `templates/` | Configurations Nginx, PHP-FPM, systemd, cron, sudoers et `.env` |
-| `../makefile` | Commandes à lancer **depuis ton PC** : `make deploy_dev`, `make deploy_prod`, `make check` |
+| `provision.sh` | Prépare le VPS pour un environnement (à lancer en root, une fois par environnement) |
+| `release.ps1` | Appelé par le `makefile` : fait construire les images sur GitHub, puis lance le déploiement sur le VPS |
+| `deploy.sh` | Sur le VPS : télécharge les images, migre la base, redémarre les conteneurs, vérifie |
+| `stack.sh` | Sur le VPS : raccourci `docker compose` pour un environnement |
+| `compose.yml` | Conteneurs d'un environnement |
+| `environments/*.env` | Domaines, `APP_ENV` et limites mémoire de chaque environnement (rien de secret) |
+| `edge/` | Proxy d'entrée Caddy (HTTPS automatique) |
+| `docker/` | Dockerfiles des images API (FrankenPHP) et SSR (Node) |
+| `../.github/workflows/build-images.yml` | Construction et publication des images sur `ghcr.io` |
 
-## 1. Avant de commencer
+Sur le VPS, tout vit dans `/opt/ghosty` et appartient à l'utilisateur `ghosty` :
 
-1. **Commander le VPS** avec l'image **Ubuntu 24.04**. Le plus petit modèle OVH suffit. Ajouter ta clé SSH publique à la commande, et activer l'option de sauvegarde automatique si elle est proposée.
-2. **DNS** (zone `ghosty.fr` chez OVH) : créer deux enregistrements `A` vers l'IP du VPS.
-   - `dev` → IP du VPS
-   - `api.dev` → IP du VPS
+```
+/opt/ghosty/edge/                  proxy Caddy, un fichier par site dans config/sites/
+/opt/ghosty/dev/stack.env          secrets générés à l'installation (APP_KEY, mots de passe MySQL), jamais affichés
+/opt/ghosty/dev/backend.env        réglages Laravel optionnels (mail, etc.), à éditer à la main
+/opt/ghosty/dev/deployed-version   version en ligne
+```
 
-   Le site actuel sur `ghosty.fr` n'est pas touché.
-3. **Merger** la branche qui contient ce dossier `deploy/` dans `main` et pousser : le serveur déploie `main`.
+## 1. Une seule fois sur ton PC
 
-## 2. Installation (une fois)
+1. **GitHub CLI** : `winget install GitHub.cli`, puis `gh auth login` (GitHub.com, SSH, connexion par le navigateur).
+2. **Jeton pour le VPS** : sur GitHub, *Settings* → *Developer settings* → *Personal access tokens* → *Tokens (classic)* → *Generate new token*, avec **seulement** la case `read:packages`, sans date d'expiration ou avec une date lointaine. Le garder sous la main : `provision.sh` le demande.
+3. **Accès SSH** : ajouter le serveur à `~/.ssh/config` (clé `id_rsa`, réservée à Ghosty) :
+   ```
+   Host ghosty
+       HostName IP_DU_VPS
+       User ghosty
+       IdentityFile ~/.ssh/id_rsa
+       IdentitiesOnly yes
+   ```
 
-Depuis ton poste, à la racine du dépôt :
+## 2. DNS
+
+Dans la zone `ghosty.fr` chez OVH, deux enregistrements `A` vers l'IP du VPS : `dev` et `api.dev`. Le site actuel sur `ghosty.fr` n'est pas touché.
+
+## 3. Installer un environnement sur le VPS
+
+Depuis la racine du dépôt, sur ton PC (remplacer `root` par `ubuntu` si l'hébergeur fournit ce compte) :
 
 ```bash
-scp -r deploy ubuntu@IP_DU_VPS:~
-ssh ubuntu@IP_DU_VPS
-sudo bash ~/deploy/provision.sh dev.ghosty.fr api.dev.ghosty.fr dev.ghosty.fr git@github.com:methos02/ghosty.git
+scp -i ~/.ssh/id_rsa -r deploy root@IP_DU_VPS:~
+ssh -i ~/.ssh/id_rsa root@IP_DU_VPS
+sudo bash ~/deploy/provision.sh dev ton-email@exemple.fr
 ```
 
-Arguments : domaine du front, domaine de l'API, domaine du cookie de connexion, URL SSH du dépôt, et en option l'environnement (`staging` par défaut, `production` pour la prod, qui interdit la remise à zéro de la base).
+L'email sert à Let's Encrypt pour prévenir d'un certificat qui expire. Le script :
 
-Le script s'arrête deux fois :
+- met le système à jour, installe Docker, ajoute 2 Go de swap, n'ouvre que les ports 22, 80 et 443 ;
+- crée l'utilisateur `ghosty` et l'ouvre en SSH avec les mêmes clés que le compte qui lance le script ;
+- demande le **jeton GitHub** (saisie masquée) pour télécharger les images ;
+- démarre le proxy Caddy et y ajoute les domaines de l'environnement ;
+- prépare `/opt/ghosty/dev` et génère les secrets.
 
-1. **Deploy key** : il affiche une clé publique. L'ajouter sur GitHub (dépôt → *Settings* → *Deploy keys* → *Add deploy key*, **sans** cocher l'accès en écriture), puis appuyer sur Entrée.
-2. **HTTPS** : répondre `o` si les DNS pointent déjà vers le VPS (vérifiable avec `ping dev.ghosty.fr`). Certbot demande un email pour les alertes d'expiration, puis configure la redirection HTTP → HTTPS. Le renouvellement est automatique.
+Il peut être relancé sans risque ; les secrets existants sont conservés. Pour ajouter la prod plus tard : `sudo bash ~/deploy/provision.sh prod ton-email@exemple.fr`, après avoir fait pointer `ghosty.fr` et `api.ghosty.fr` vers le VPS.
 
-Ce que fait le script :
+## 4. Déployer depuis ton PC
 
-- met le système à jour, installe les paquets, ouvre uniquement les ports 22, 80 et 443 ;
-- crée l'utilisateur `ghosty` et sa clé de déploiement, et l'ouvre en SSH avec les mêmes clés que ton compte `ubuntu` ;
-- crée la base MySQL `ghosty` avec un mot de passe aléatoire, écrit directement dans `backend/.env` (droits `600`), qui n'est jamais affiché ;
-- génère `backend/.env` et `frontend/.env` à partir de `templates/` ;
-- fait résoudre le domaine de l'API en `127.0.0.1`, pour que le serveur SSR appelle l'API sans sortir de la machine ;
-- installe le pool PHP-FPM, le service `ghosty-ssr` et le cron du planificateur ;
-- lance un premier déploiement de `main` ;
-- active les sites Nginx.
-
-Il peut être relancé sans risque : les étapes déjà faites (clone, base, `.env`) sont sautées.
-
-## 3. Déployer depuis ton PC
-
-Une seule fois, ajoute le serveur à ton fichier `~/.ssh/config` :
-
-```
-Host ghosty-dev
-    HostName IP_DU_VPS
-    User ghosty
-```
-
-Puis, depuis la racine du dépôt, sur la branche à déployer, **poussée sur GitHub** :
+Depuis la racine du dépôt, sur une branche **poussée sur GitHub** :
 
 | Commande | Effet |
 |---|---|
-| `make deploy_dev` | Déploie la branche courante sur le dev, quelle qu'elle soit |
-| `make deploy_dev RESET=1` | Idem, mais vide la base et la reconstruit : à utiliser quand une migration de création a été **modifiée** |
-| `make deploy_prod BUMP=patch` | Depuis `main` uniquement : lance `make check`, monte la version (`patch`, `minor` ou `major`), commite, tague `vX.Y.Z`, pousse, puis déploie sur `ghosty-prod` |
+| `make deploy_dev` | Déploie la branche courante sur le dev |
+| `make deploy_dev RESET=1` | Idem, en vidant et reconstruisant la base du dev : quand une migration de création a été **modifiée** |
+| `make deploy_prod BUMP=patch` | Depuis `main` : `make check`, montée de version (`patch`, `minor`, `major`), commit, tag `vX.Y.Z`, push, puis déploiement de la prod |
 | `make check` | Pint, PHPStan, PHPUnit, ESLint et Vitest |
 
-Chaque commande demande de taper `dev` ou `prod` pour confirmer.
+Déroulement d'un déploiement :
 
-### Numéro de version
+1. GitHub Actions construit les images (`ghosty-api` et `ghosty-ssr`) et les publie ; le terminal suit la construction ;
+2. `compose.yml`, les scripts et le fichier de l'environnement sont copiés sur le VPS ;
+3. `deploy.sh` télécharge les images, passe l'API en maintenance, lance `php artisan ghosty:update-database` (avec `--reset` si demandé, refusé en production), redémarre les conteneurs, sort de maintenance et vérifie que l'API (`/up`) et le site répondent en HTTPS.
 
-- **Dev** : `{version de frontend/package.json}-{fin du nom de branche}.{commit}`, par exemple `1.0.0-vps-deployment.92c6d29`. Rien n'est commité.
-- **Prod** : `npm version` monte la version de `frontend/package.json`, et un tag Git `vX.Y.Z` la marque.
+Versions : `{version de frontend/package.json}-{fin du nom de branche}.{commit}` pour le dev (ex. `1.0.0-docker-deployment.1ae5b14`), `X.Y.Z` pour la prod. L'API et le SSR l'annoncent dans l'en-tête `X-App-Version` ; un onglet resté ouvert sur l'ancienne version propose de recharger.
 
-Le serveur écrit la version dans `/var/www/ghosty/.deployed-version`. L'API et le serveur SSR l'annoncent dans l'en-tête `X-App-Version`. Un onglet resté ouvert sur l'ancienne version affiche alors « Une nouvelle version de Ghosty est disponible », et se recharge tout seul si un fichier JS de l'ancienne version a disparu.
+**Revenir à une version précédente** : sur le VPS, `/opt/ghosty/dev/deploy.sh <version>` ; l'image est téléchargée depuis GitHub.
 
-### Ce que fait `deploy.sh` sur le serveur
+## 5. Commandes utiles sur le VPS
 
-1. récupère la branche **avant** de couper le site : si GitHub ne répond pas, le site reste en ligne ;
-2. passe le site en maintenance ;
-3. réinstalle les dépendances PHP et JS **seulement si** `composer.lock` ou `package-lock.json` a changé ;
-4. `php artisan ghosty:update-database` : oublie les migrations supprimées, migre, met à jour les genres. Avec `--reset` : vide et reconstruit la base, refusé si `APP_ENV=production` ;
-5. reconstruit le front avec le numéro de version, écrit `.deployed-version`, redémarre PHP et le SSR, remet le site en ligne ;
-6. vérifie que l'API (`/up`) et la page d'accueil répondent.
+En tant que `ghosty` (`ssh ghosty`) :
 
-Une étape qui échoue laisse le site en maintenance : corriger, puis relancer, ou faire `php artisan up` dans `backend/`.
-
-## 4. Importer les données de l'ancien site
-
-Une fois la branche `feature/legacy-migration` mergée :
-
-1. importer le dump complet OVH dans une base `ghosty_legacy` du VPS, en root : `mysql -e "CREATE DATABASE ghosty_legacy"`, puis `mysql ghosty_legacy < dump.sql` ;
-2. donner à l'utilisateur `ghosty` un accès en lecture : `mysql -e "GRANT SELECT ON ghosty_legacy.* TO 'ghosty'@'localhost'"` ;
-3. dans `backend/.env`, ajouter `LEGACY_DB_DATABASE=ghosty_legacy`, et recopier `DB_USERNAME` et `DB_PASSWORD` dans `LEGACY_DB_USERNAME` et `LEGACY_DB_PASSWORD` ;
-4. en tant que `ghosty`, dans `backend/` :
-   ```bash
-   php artisan optimize:clear
-   php artisan ghosty:update-database --reset
-   php artisan ghosty:import-legacy
-   php artisan optimize
-   ```
-5. supprimer le fichier `dump.sql` du serveur.
-
-## Diagnostic
-
-| Symptôme | Commande |
+| Besoin | Commande |
 |---|---|
-| Page blanche ou 502 sur le front | `sudo journalctl -u ghosty-ssr -n 100` |
-| Erreur 500 sur l'API | `tail -n 100 /var/www/ghosty/backend/storage/logs/laravel-*.log` |
-| Erreur Nginx | `sudo tail -n 50 /var/log/nginx/error.log` |
-| État des services | `systemctl status nginx php8.3-fpm ghosty-ssr mysql` |
-| Planificateur | `sudo -u ghosty -H php /var/www/ghosty/backend/artisan schedule:list` |
+| État des conteneurs | `/opt/ghosty/dev/stack.sh ps` |
+| Journaux de l'API | `/opt/ghosty/dev/stack.sh logs -f api` |
+| Journaux du SSR | `/opt/ghosty/dev/stack.sh logs -f ssr` |
+| Commande artisan | `/opt/ghosty/dev/stack.sh exec api php artisan <commande>` |
+| Sortir de maintenance | `/opt/ghosty/dev/stack.sh exec api php artisan up` |
+| Journaux du proxy | `docker compose --project-directory /opt/ghosty/edge logs -f caddy` |
+| Mémoire par conteneur | `docker stats --no-stream` |
+
+## 6. Importer les données de l'ancien site
+
+Une fois la branche `feature/legacy-migration` mergée et déployée :
+
+1. copier le dump : `scp dump.sql ghosty:/tmp/dump.sql`, puis `ssh ghosty` ;
+2. créer la base legacy dans le MySQL du dev et donner la lecture à `ghosty` (le mot de passe root reste dans le conteneur) :
+   ```bash
+   /opt/ghosty/dev/stack.sh exec -T mysql sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" exec mysql -uroot' <<'SQL'
+   CREATE DATABASE IF NOT EXISTS ghosty_legacy;
+   GRANT SELECT ON ghosty_legacy.* TO 'ghosty'@'%';
+   SQL
+   /opt/ghosty/dev/stack.sh exec -T mysql sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" exec mysql -uroot ghosty_legacy' < /tmp/dump.sql
+   ```
+3. lancer l'import (la connexion legacy est déjà configurée dans `compose.yml`) :
+   ```bash
+   /opt/ghosty/dev/stack.sh exec api php artisan ghosty:update-database --reset
+   /opt/ghosty/dev/stack.sh exec api php artisan ghosty:import-legacy
+   ```
+4. supprimer le dump : `rm /tmp/dump.sql`.
 
 ## Avant la mise en production
 
-- Sauvegarde quotidienne de la base **hors du VPS**, par exemple un `mysqldump` envoyé sur un stockage objet OVH.
+- Sauvegarde quotidienne de la base **hors du VPS** (par exemple un `mysqldump` envoyé sur Swiss Backup d'Infomaniak, compatible S3).
 - Noms de cookie distincts pour le dev, voir les risques d'ADR-22.
-- Un vrai fournisseur d'email (`MAIL_*`) si l'application en envoie.
+- Un vrai fournisseur d'email dans `/opt/ghosty/prod/backend.env`.
+- Limites mémoire de `environments/prod.env` à vérifier avec `docker stats` une fois le dev en service.

@@ -1,0 +1,12 @@
+.env
+.env.*
+vendor
+node_modules
+storage
+bootstrap/cache
+tests
+memory-bank
+.phpunit.cache
+.phpunit.result.cache
+*.log
+CLAUDE.md

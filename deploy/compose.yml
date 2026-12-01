@@ -1,0 +1,103 @@
+x-backend: &backend
+  image: ${IMAGE_REPOSITORY}-api:${GHOSTY_VERSION:?GHOSTY_VERSION manquant}
+  restart: unless-stopped
+  depends_on:
+    mysql:
+      condition: service_healthy
+  env_file:
+    - path: backend.env
+      required: false
+  environment:
+    APP_NAME: Ghosty
+    APP_ENV: ${APP_ENV}
+    APP_KEY: ${APP_KEY}
+    APP_DEBUG: "false"
+    APP_URL: https://${API_DOMAIN}
+    APP_LOCALE: fr
+    APP_FALLBACK_LOCALE: fr
+    APP_FAKER_LOCALE: fr_FR
+    APP_MAINTENANCE_DRIVER: file
+    LOG_CHANNEL: stderr
+    LOG_LEVEL: warning
+    DB_CONNECTION: mysql
+    DB_HOST: mysql
+    DB_PORT: "3306"
+    DB_DATABASE: ghosty
+    DB_USERNAME: ghosty
+    DB_PASSWORD: ${DB_PASSWORD}
+    LEGACY_DB_HOST: mysql
+    LEGACY_DB_USERNAME: ghosty
+    LEGACY_DB_PASSWORD: ${DB_PASSWORD}
+    SESSION_DRIVER: database
+    CACHE_STORE: database
+    QUEUE_CONNECTION: sync
+    BROADCAST_CONNECTION: log
+    FILESYSTEM_DISK: local
+    CORS_ALLOWED_ORIGINS: https://${APP_DOMAIN}
+    SANCTUM_STATEFUL_DOMAINS: ${APP_DOMAIN}
+    SANCTUM_TOKEN_COOKIE_DOMAIN: .${COOKIE_DOMAIN}
+    SANCTUM_TOKEN_COOKIE_SECURE: "true"
+    SANCTUM_TOKEN_COOKIE_SAME_SITE: lax
+  volumes:
+    - storage:/app/storage
+
+services:
+  mysql:
+    image: mysql:8.4
+    restart: unless-stopped
+    command:
+      - --innodb-buffer-pool-size=128M
+      - --performance-schema=OFF
+      - --max-connections=50
+      - --skip-name-resolve
+    environment:
+      MYSQL_DATABASE: ghosty
+      MYSQL_USER: ghosty
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "--silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    mem_limit: ${MYSQL_MEMORY}
+
+  api:
+    <<: *backend
+    networks:
+      default:
+      edge:
+        aliases:
+          - ghosty-${ENVIRONMENT}-api
+    mem_limit: ${API_MEMORY}
+
+  scheduler:
+    <<: *backend
+    command: ["php", "artisan", "schedule:work"]
+    mem_limit: ${SCHEDULER_MEMORY}
+
+  ssr:
+    image: ${IMAGE_REPOSITORY}-ssr:${ENVIRONMENT}-${GHOSTY_VERSION:?GHOSTY_VERSION manquant}
+    restart: unless-stopped
+    environment:
+      PORT: "3000"
+      SSR_PUBLIC_URL: https://${APP_DOMAIN}
+    extra_hosts:
+      - ${API_DOMAIN}:172.30.0.2
+    networks:
+      default:
+      edge:
+        aliases:
+          - ghosty-${ENVIRONMENT}-ssr
+    mem_limit: ${SSR_MEMORY}
+
+networks:
+  edge:
+    external: true
+    name: ghosty-edge
+
+volumes:
+  mysql-data:
+  storage:

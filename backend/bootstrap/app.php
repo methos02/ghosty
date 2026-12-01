@@ -15,6 +15,7 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->trustProxies(at: ['10.0.0.0/8', '172.16.0.0/12', '192.168.0.0/16']);
         $middleware->encryptCookies(except: ['ghosty_token', 'ghosty_session']);
         $middleware->api(prepend: [VerifyRequestOriginMiddleware::class]);
         $middleware->api(append: [AddReleaseVersionHeaderMiddleware::class]);

@@ -1,135 +1,72 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-readonly APP_ROOT=/var/www/ghosty
-readonly STATE_DIR="$APP_ROOT/.deploy-state"
-readonly VERSION_FILE="$APP_ROOT/.deployed-version"
-readonly HEALTH_ATTEMPTS=10
+readonly STACK_DIR="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
+readonly STACK="$STACK_DIR/stack.sh"
+readonly HEALTH_ATTEMPTS=15
 
 usage() {
-    echo "Usage: deploy.sh <branche> <version> [--reset]" >&2
+    echo "Usage: deploy.sh <version> [--reset]" >&2
     exit 1
 }
 
-lock_changed() {
-    local lock_file="$1"
-    local installed_dir="$2"
-    local stamp="$STATE_DIR/$(basename "$(dirname "$lock_file")")-$(basename "$lock_file").sha"
-
-    [[ ! -d "$installed_dir" ]] && return 0
-    [[ ! -f "$stamp" ]] && return 0
-    [[ "$(sha1sum "$lock_file" | cut -d' ' -f1)" != "$(<"$stamp")" ]]
-}
-
-remember_lock() {
-    local lock_file="$1"
-    local stamp="$STATE_DIR/$(basename "$(dirname "$lock_file")")-$(basename "$lock_file").sha"
-
-    sha1sum "$lock_file" | cut -d' ' -f1 > "$stamp"
-}
-
-env_value() {
-    grep -E "^$2=" "$1" | tail -n1 | cut -d= -f2- | tr -d '"'
+environment_value() {
+    grep -E "^$1=" "$STACK_DIR/environment.env" | tail -n1 | cut -d= -f2-
 }
 
 wait_for() {
-    local url="$1"
+    local domain="$1"
+    local path="$2"
 
     for _ in $(seq "$HEALTH_ATTEMPTS"); do
-        if curl -fsS -o /dev/null --max-time 10 "$url"; then
+        if curl -fsS -o /dev/null --max-time 10 --resolve "$domain:443:127.0.0.1" "https://$domain$path"; then
             return 0
         fi
         sleep 2
     done
 
-    echo "Échec de la vérification : $url" >&2
+    echo "Échec de la vérification : https://$domain$path" >&2
     return 1
 }
 
-fetch_code() {
-    git -C "$APP_ROOT" fetch --prune origin
-    git -C "$APP_ROOT" rev-parse --verify --quiet "origin/$BRANCH" > /dev/null
+api_is_running() {
+    [[ -n "$("$STACK" ps --status running --quiet api 2> /dev/null)" ]]
 }
 
-checkout_code() {
-    git -C "$APP_ROOT" checkout --force -B "$BRANCH" "origin/$BRANCH"
-}
-
-install_backend() {
-    cd "$APP_ROOT/backend"
-
-    if lock_changed "$APP_ROOT/backend/composer.lock" "$APP_ROOT/backend/vendor"; then
-        composer install --no-dev --optimize-autoloader --no-interaction --no-progress
-        remember_lock "$APP_ROOT/backend/composer.lock"
-    fi
-
-    if grep -qE '^APP_KEY=$' .env; then
-        php artisan key:generate --force
+enter_maintenance() {
+    if api_is_running; then
+        "$STACK" exec -T api php artisan down --retry=15 || true
     fi
 }
 
 update_database() {
-    cd "$APP_ROOT/backend"
-    php artisan optimize:clear
-    php artisan ghosty:update-database $RESET_OPTION
-
-    if [[ ! -L public/storage ]]; then
-        php artisan storage:link
-    fi
-
-    php artisan optimize
+    "$STACK" up --detach --wait mysql
+    "$STACK" run --rm --no-deps api php artisan ghosty:update-database $RESET_OPTION
 }
 
-build_frontend() {
-    cd "$APP_ROOT/frontend"
-
-    if lock_changed "$APP_ROOT/frontend/package-lock.json" "$APP_ROOT/frontend/node_modules"; then
-        npm ci --no-audit --no-fund
-        remember_lock "$APP_ROOT/frontend/package-lock.json"
-    fi
-
-    GHOSTY_APP_VERSION="$VERSION" npm run build
-}
-
-publish_release() {
-    printf '%s\n' "$VERSION" > "$VERSION_FILE"
-    sudo /usr/bin/systemctl reload php8.3-fpm
-    sudo /usr/bin/systemctl restart ghosty-ssr
-    php "$APP_ROOT/backend/artisan" up
+start_release() {
+    "$STACK" up --detach --wait --remove-orphans
+    "$STACK" exec -T api php artisan up
+    printf '%s\n' "$GHOSTY_VERSION" > "$STACK_DIR/deployed-version"
 }
 
 check_health() {
-    if [[ "${SKIP_HEALTH_CHECK:-0}" == 1 ]]; then
-        return
-    fi
-
-    wait_for "$(env_value "$APP_ROOT/backend/.env" APP_URL)/up"
-    wait_for "$(env_value "$APP_ROOT/frontend/.env" VITE_GHOSTY_APP_URL)/"
+    wait_for "$(environment_value API_DOMAIN)" /up
+    wait_for "$(environment_value APP_DOMAIN)" /
 }
 
-[[ $# -ge 2 && $# -le 3 ]] || usage
-[[ $# -eq 2 || "$3" == --reset ]] || usage
+[[ $# -eq 1 || ( $# -eq 2 && "$2" == --reset ) ]] || usage
 
-if [[ "$(id -un)" != ghosty ]]; then
-    echo "À lancer en tant que ghosty." >&2
-    exit 1
-fi
+export GHOSTY_VERSION="$1"
+readonly RESET_OPTION="${2:-}"
 
-readonly BRANCH="$1"
-readonly VERSION="$2"
-readonly RESET_OPTION="${3:-}"
-
-mkdir -p "$STATE_DIR"
-
-fetch_code
-php "$APP_ROOT/backend/artisan" down --retry=15 || true
-trap 'echo "Déploiement interrompu : le site reste en maintenance (php artisan up pour le rouvrir)." >&2' ERR
-checkout_code
-install_backend
+"$STACK" pull --quiet api ssr
+enter_maintenance
+trap "echo \"Déploiement interrompu : l'API reste en maintenance ($STACK exec api php artisan up pour la rouvrir).\" >&2" ERR
 update_database
-build_frontend
-publish_release
+start_release
 trap - ERR
 check_health
+docker image prune --all --force --filter "until=168h" > /dev/null
 
-echo "Déployé : $VERSION ($(git -C "$APP_ROOT" log -1 --format='%h %s'))"
+echo "Déployé : $GHOSTY_VERSION sur $(basename "$STACK_DIR")"

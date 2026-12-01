@@ -12,7 +12,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with th
 - **ORM** : Eloquent
 - **Authentification** : Laravel Sanctum
 - **Tests** : PHPUnit
-- **Hébergement** : VPS unique (ADR-22)
+- **Hébergement** : VPS unique (ADR-22), environnements en conteneurs Docker (ADR-23)
 
 ⚠️ **IMPORTANT** : ce fichier documente le modèle **multivers** du MVP. Il a été réécrit le 2026-07-31 : le schéma précédent, hérité du legacy PHP 5.6 (romans en `status = voting|writing`, propositions `accepted|rejected`, sessions de vote clôturées par un `VoteCalculationService`), **contredisait** le MVP et ne doit plus servir de référence.
 
@@ -33,7 +33,8 @@ Les décisions structurantes sont dans les ADR :
 | [ADR-17](memory-bank/decisions/ADR-17-profils-et-signalement-utilisateur.md) | Profil public `/users/{username}` ; statistiques **calculées à la lecture**, jamais dénormalisées ; rôle `author` posé à la première publication ; un utilisateur se signale, la décision (`dismissed` / `sanctioned`) ne touche aucun contenu |
 | [ADR-19](memory-bank/decisions/ADR-19-pas-de-statut-archive.md) | **Pas de statut « archivé »** : un chapitre retiré par la modération est masqué, visible des seuls modérateurs et de son auteur ; pas d'archives du roman |
 | [ADR-20](memory-bank/decisions/ADR-20-identite-et-gestion-du-compte.md) | Identifiant fixe `users.slug` (profil `/users/{slug}`, `profile_slug` calculé) ; pseudo modifiable, unique sans la casse ; mentions par `mentioned_user_id` ; supprimer un compte = l'**anonymiser** |
-| [ADR-22](memory-bank/decisions/ADR-22-hebergement-sur-un-vps-unique.md) | **Un seul VPS** pour le front SSR et l'API (Nginx, PHP-FPM, Node, MySQL, cron à la minute) ; dev sur `dev.ghosty.fr` / `api.dev.ghosty.fr` ; installation et mises à jour dans `deploy/` |
+| [ADR-22](memory-bank/decisions/ADR-22-hebergement-sur-un-vps-unique.md) | **Un seul VPS** pour le front SSR et l'API ; dev sur `dev.ghosty.fr` / `api.dev.ghosty.fr` ; mises à jour par `make deploy_dev` / `make deploy_prod` |
+| [ADR-23](memory-bank/decisions/ADR-23-conteneurs-docker-sur-le-vps.md) | **Dev et prod en projets Docker Compose** isolés (MySQL, limites mémoire) derrière un Caddy commun ; images construites par GitHub Actions sur GHCR ; Laravel fait confiance aux proxies des plages privées |
 
 Plan de livraison par lots : [ghosty-mvp-plan.md](../ghosty-mvp-plan.md).
 
@@ -1066,7 +1067,7 @@ Route::post('/chapters/{chapter}/like', [LikeController::class, 'store'])
 
 ## Déploiement
 
-VPS unique (Nginx, PHP-FPM, Node SSR, MySQL, cron) : voir [ADR-22](memory-bank/decisions/ADR-22-hebergement-sur-un-vps-unique.md) et [../deploy/README.md](../deploy/README.md). Les valeurs `.env` de production sont dans `../deploy/templates/backend.env`.
+VPS unique, un projet Docker Compose par environnement : voir [ADR-23](memory-bank/decisions/ADR-23-conteneurs-docker-sur-le-vps.md) et [../deploy/README.md](../deploy/README.md). Les variables d'environnement du conteneur sont dans `../deploy/compose.yml`, les réglages par environnement dans `../deploy/environments/`.
 
 ## Ressources
 

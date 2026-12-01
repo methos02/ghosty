@@ -1,0 +1,72 @@
+name: build-images
+run-name: ${{ inputs.environment }} ${{ inputs.version }} ${{ inputs.request }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        type: choice
+        options: [dev, prod]
+        required: true
+      version:
+        type: string
+        required: true
+      request:
+        type: string
+        required: true
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: build-images-${{ inputs.environment }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      VERSION: ${{ inputs.version }}
+      ENVIRONMENT_FILE: deploy/environments/${{ inputs.environment }}.env
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Load environment
+        run: |
+          [[ "$VERSION" =~ ^[A-Za-z0-9._-]{1,100}$ ]] || { echo "Version invalide : $VERSION" >&2; exit 1; }
+          cat "$ENVIRONMENT_FILE" >> "$GITHUB_ENV"
+
+      - uses: docker/setup-buildx-action@v3
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: docker/build-push-action@v6
+        with:
+          context: backend
+          file: deploy/docker/api.Dockerfile
+          build-contexts: docker=deploy/docker
+          build-args: GHOSTY_APP_VERSION=${{ env.VERSION }}
+          tags: ${{ env.IMAGE_REPOSITORY }}-api:${{ env.VERSION }}
+          labels: org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+          push: true
+          cache-from: type=gha,scope=api
+          cache-to: type=gha,scope=api,mode=max
+
+      - uses: docker/build-push-action@v6
+        with:
+          context: frontend
+          file: deploy/docker/ssr.Dockerfile
+          build-args: |
+            GHOSTY_APP_VERSION=${{ env.VERSION }}
+            VITE_GHOSTY_API_URL=https://${{ env.API_DOMAIN }}/api/
+            VITE_GHOSTY_APP_URL=https://${{ env.APP_DOMAIN }}
+          tags: ${{ env.IMAGE_REPOSITORY }}-ssr:${{ env.ENVIRONMENT }}-${{ env.VERSION }}
+          labels: org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+          push: true
+          cache-from: type=gha,scope=ssr-${{ env.ENVIRONMENT }}
+          cache-to: type=gha,scope=ssr-${{ env.ENVIRONMENT }},mode=max

@@ -1,7 +1,7 @@
 # ADR-22: Hébergement du front et de l'API sur un VPS unique
 
 **Date**: 2026-11-30
-**Status**: Accepted
+**Status**: Accepted, installation remplacée par [ADR-23](ADR-23-conteneurs-docker-sur-le-vps.md) : le choix d'un VPS unique et le processus de mise à jour restent valables, mais Nginx, PHP-FPM, Node et MySQL tournent désormais en conteneurs Docker, un projet par environnement.
 
 ## Context
 

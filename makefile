@@ -1,11 +1,9 @@
 SHELL = C:/Program Files/PowerShell/7/pwsh.exe
 .PHONY: check deploy_dev deploy_prod
 
-DEV_SSH ?= ssh ghosty-dev
+SSH_HOST ?= ghosty
 
-PROD_SSH ?= ssh ghosty-prod
-
-REMOTE_DEPLOY = bash /var/www/ghosty/deploy/deploy.sh
+RELEASE = & ./deploy/release.ps1 -SshHost $(SSH_HOST)
 
 BUMP ?= patch
 
@@ -13,7 +11,7 @@ RELEASE_BUMPS = patch minor major
 
 RESET ?= 0
 
-RESET_OPTION = $(if $(filter 1,$(RESET)),--reset,)
+RESET_OPTION = $(if $(filter 1,$(RESET)),-Reset,)
 
 DEPLOY_BRANCH := $(shell git rev-parse --abbrev-ref HEAD)
 
@@ -35,7 +33,7 @@ check:
 deploy_dev:
 	@$(call CONFIRM_DEPLOY,dev)
 	@$(ENSURE_BRANCH_PUSHED)
-	@$(BRANCH_VERSION); Write-Host "Version deployee : $$version"; $(DEV_SSH) "$(REMOTE_DEPLOY) $(DEPLOY_BRANCH) $$version $(RESET_OPTION)"
+	@$(BRANCH_VERSION); Write-Host "Version deployee : $$version"; $(RELEASE) -Environment dev -Branch '$(DEPLOY_BRANCH)' -Version $$version $(RESET_OPTION)
 
 deploy_prod:
 	$(if $(filter $(RELEASE_BUMPS),$(BUMP)),,$(error BUMP doit valoir patch, minor ou major (ex. make deploy_prod BUMP=minor)))
@@ -46,4 +44,4 @@ deploy_prod:
 	@$(call CONFIRM_DEPLOY,prod)
 	$(MAKE) check
 	cd frontend && npm version $(BUMP) --no-git-tag-version
-	@$$version = $(PACKAGE_VERSION); git add frontend/package.json frontend/package-lock.json && git commit -m "release v$$version" && git tag "v$$version" && git push origin main "v$$version" && $(PROD_SSH) "$(REMOTE_DEPLOY) main $$version"
+	@$$version = $(PACKAGE_VERSION); git add frontend/package.json frontend/package-lock.json && git commit -m "release v$$version" && git tag "v$$version" && git push origin main "v$$version" && $(RELEASE) -Environment prod -Branch main -Version $$version

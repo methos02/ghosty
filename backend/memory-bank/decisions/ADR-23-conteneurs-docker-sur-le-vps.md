@@ -26,6 +26,7 @@ Chaque environnement est un **projet Docker Compose** indépendant, derrière un
 - **Configuration** : les réglages publics (domaines, `APP_ENV`, mémoire) sont versionnés dans `deploy/environments/` ; les secrets (`APP_KEY`, mots de passe MySQL) sont générés sur le VPS dans `stack.env` et ne quittent jamais la machine ; `backend.env` reçoit les réglages optionnels (mail, etc.).
 - **Appels SSR → API** : le domaine de l'API est résolu vers le proxy (`extra_hosts`), l'appel reste sur la machine et passe par le même certificat que le navigateur.
 - **Proxies de confiance** : Laravel fait confiance aux plages privées (`bootstrap/app.php`) pour lire l'IP du visiteur dans `X-Forwarded-For`. Le proxy Caddy écrase cet en-tête quand il vient de l'extérieur, et l'API n'est joignable que par lui.
+- **Journaux de l'API** : Laravel écrit à la fois sur stderr (`docker compose logs`) et dans `storage/logs/` (canal `daily`, 14 jours). Ces fichiers sont dans le volume `storage` et survivent donc au remplacement du conteneur à chaque déploiement.
 - **Déploiement** : `make deploy_dev` déclenche la construction sur GitHub, attend sa fin, copie `compose.yml` et les scripts sur le VPS, puis lance `deploy.sh` : téléchargement des images, maintenance, `ghosty:update-database`, redémarrage, vérification HTTPS. Les images de plus de sept jours non utilisées sont supprimées ; une version antérieure reste redéployable depuis GHCR.
 - La prod est décrite (`deploy/environments/prod.env`) mais n'est installée qu'au moment de la bascule depuis le legacy.
 
@@ -41,7 +42,7 @@ Chaque environnement est un **projet Docker Compose** indépendant, derrière un
 ## Consequences
 
 - **Positive**: un incident du dev (plantage, fuite mémoire, base corrompue, `--reset`) reste confiné au dev ; le VPS n'a besoin que de Docker ; la configuration d'un environnement tient dans des fichiers versionnés.
-- **Negative**: déployer demande `gh` (GitHub CLI) sur le poste du développeur ; les journaux passent par `docker compose logs` au lieu de fichiers ; un premier déploiement reconstruit toutes les couches (quelques minutes).
+- **Negative**: déployer demande `gh` (GitHub CLI) sur le poste du développeur ; les journaux du SSR, de MySQL et du proxy passent par `docker compose logs` et disparaissent quand le conteneur est recréé ; un premier déploiement reconstruit toutes les couches (quelques minutes).
 - **Risks**: la machine reste commune : une panne du VPS, un disque plein ou une erreur de configuration du proxy touchent les deux environnements. Le groupe `docker` donne l'équivalent d'un accès root à l'utilisateur `ghosty`. Les avertissements d'ADR-22 sur les cookies (`.ghosty.fr` envoyé à `dev.ghosty.fr`) et sur la sauvegarde de la base hors du VPS restent valables.
 
 ## Références

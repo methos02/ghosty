@@ -91,6 +91,7 @@ En tant que `ghosty` (`ssh ghosty`) :
 |---|---|
 | État des conteneurs | `/opt/ghosty/dev/stack.sh ps` |
 | Journaux de l'API | `/opt/ghosty/dev/stack.sh logs -f api` |
+| Journaux de l'API conservés (14 jours) | `/opt/ghosty/dev/stack.sh exec api tail -f storage/logs/laravel-$(date +%F).log` |
 | Journaux du SSR | `/opt/ghosty/dev/stack.sh logs -f ssr` |
 | Commande artisan | `/opt/ghosty/dev/stack.sh exec api php artisan <commande>` |
 | Sortir de maintenance | `/opt/ghosty/dev/stack.sh exec api php artisan up` |

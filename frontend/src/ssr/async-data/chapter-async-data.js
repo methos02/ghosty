@@ -1,3 +1,5 @@
+import { viewerOptions } from '@/ssr/async-data/viewer-options.js'
+
 export const chapterReadingAsyncData = async ({ stores, route, cookie }) => {
   const { useChapterReading } =
     await import('@/core-vue/composables/chapters/use-chapter-reading.js')
@@ -24,7 +26,7 @@ export const multiverseAsyncData = async ({ stores, route, cookie }) => {
   const { novelDetail } = useNovelDetail({ novelStore: stores.novel })
   const { chapterTree } = useChapterTree({ treeStore: stores.tree })
 
-  const novelResponse = await novelDetail.selectBySlug(route.params.slug)
+  const novelResponse = await novelDetail.selectBySlug(route.params.slug, viewerOptions(cookie))
   if (!ajaxHelper.isSuccess(novelResponse.status)) {
     return { statusCode: novelResponse.status }
   }
@@ -36,12 +38,4 @@ export const multiverseAsyncData = async ({ stores, route, cookie }) => {
   )
 
   return { statusCode: treeResponse.status }
-}
-
-const viewerOptions = cookie => {
-  if (!cookie) {
-    return {}
-  }
-
-  return { headers: { Cookie: cookie } }
 }

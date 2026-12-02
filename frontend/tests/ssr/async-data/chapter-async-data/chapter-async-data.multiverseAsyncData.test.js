@@ -5,6 +5,7 @@ import { createTreeStore } from '@/core-vue/stores/chapters/tree-store.js'
 import { NovelRepository } from '@/apis/novels/repositories/novel-repository.js'
 import { ChapterRepository } from '@/apis/chapters/repositories/chapter-repository.js'
 import { ChapterDto } from '@/apis/chapters/dtos/chapter-dto.js'
+import { NovelDto } from '@/apis/novels/dtos/novel-dto.js'
 import { STATUS } from '@/constants/ajax-constants.js'
 import { novelSeeder } from '&/utils/seeders/novel-seeder.js'
 import { chapterSeeder } from '&/utils/seeders/chapter-seeder.js'
@@ -36,6 +37,27 @@ describe('chapter-async-data', () => {
         headers: { Cookie: 'ghosty_token=42|secret' },
       })
       expect(stores.tree.chapters.value).toEqual(ChapterDto.fromTree(treeApi).chapters)
+    })
+
+    it('asks for the novel with the cookie of the reader', async () => {
+      const novelApi = novelSeeder.getNovelApi()
+      vi.spyOn(NovelRepository, 'getBySlug').mockResolvedValue(
+        controllerSuccess({ data: novelApi }),
+      )
+      vi.spyOn(ChapterRepository, 'tree').mockResolvedValue(
+        controllerSuccess({ data: chapterSeeder.getTreeApi() }),
+      )
+
+      await multiverseAsyncData({
+        stores: { novel: createNovelStore(), tree: createTreeStore() },
+        route: { params: { slug: novelApi.slug }, query: {} },
+        cookie: 'ghosty_dev_access=pass',
+      })
+
+      expect(NovelRepository.getBySlug).toHaveBeenCalledWith({
+        params: NovelDto.toShowParams(novelApi.slug),
+        headers: { Cookie: 'ghosty_dev_access=pass' },
+      })
     })
 
     it('does not load the tree of an unknown novel', async () => {

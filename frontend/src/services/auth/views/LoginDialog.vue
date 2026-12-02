@@ -1,17 +1,16 @@
 <script setup>
 import { ref, watch } from 'vue'
-import { auth, t, form } from '@/services/shortcuts/services-shortcut.js'
+import { t, form } from '@/services/shortcuts/services-shortcut.js'
 import DialogComponent from '@/components/DialogComponent.vue'
 import LoaderComponent from '@/components/LoaderComponent.vue'
 import InputComponent from '@/services/form/views/inputs/InputComponent.vue'
 import ErrorFormComponent from '@/services/form/views/ErrorFormComponent.vue'
 import { useAuth } from '../src/use-auth.js'
-import { validateLoginForm } from '../formRequest/login-form-request.js'
-import { ajaxHelper } from '@/core/helpers/ajax-helper.js'
+import { useLogin } from '@/core-vue/composables/auth/use-login.js'
 
 const authDialogs = useAuth()
 
-const formDatas = ref({})
+const { formDatas, login } = useLogin()
 const dialog = ref()
 const loginButton = ref()
 
@@ -26,16 +25,8 @@ watch(
 )
 
 const handleLogin = async () => {
-  form.clearErrors()
-
-  const validation = validateLoginForm(formDatas.value)
-  if (!validation.valid) {
-    return
-  }
-
-  const response = await auth.login(formDatas.value)
-  if (!ajaxHelper.isSuccess(response.status)) {
-    form.addError('login.unauthorize', 'auth.login_error_token')
+  const isAuthenticated = await login.submit()
+  if (!isAuthenticated) {
     return
   }
 

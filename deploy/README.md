@@ -1,6 +1,6 @@
 # Déploiement sur VPS (Docker)
 
-Choix d'architecture : [ADR-22](../backend/memory-bank/decisions/ADR-22-hebergement-sur-un-vps-unique.md) (un seul VPS) et [ADR-23](../backend/memory-bank/decisions/ADR-23-conteneurs-docker-sur-le-vps.md) (un projet Docker par environnement).
+Choix d'architecture : [ADR-22](../backend/memory-bank/decisions/ADR-22-hebergement-sur-un-vps-unique.md) (un seul VPS) et [ADR-23](../backend/memory-bank/decisions/ADR-23-conteneurs-docker-sur-le-vps.md) (un projet Docker par environnement), [ADR-24](../backend/memory-bank/decisions/ADR-24-dev-reserve-aux-admins.md) (dev réservé aux admins).
 
 Le VPS (Ubuntu 24.04) ne fait tourner que Docker. Chaque environnement (`dev`, plus tard `prod`) a ses propres conteneurs : API, planificateur, SSR et **sa propre base MySQL**, avec une limite de mémoire. Un conteneur Caddy commun reçoit le trafic HTTPS et l'envoie au bon environnement. Les images sont construites par GitHub Actions, jamais sur le VPS.
 
@@ -69,7 +69,7 @@ Depuis la racine du dépôt, sur une branche **poussée sur GitHub** :
 | Commande | Effet |
 |---|---|
 | `make deploy_dev` | Déploie la branche courante sur le dev |
-| `make deploy_dev RESET=1` | Idem, en vidant et reconstruisant la base du dev : quand une migration de création a été **modifiée** |
+| `make deploy_dev RESET=1` | Idem, en vidant la base du dev et en la remplissant avec les données de démo des seeders : au premier déploiement, ou quand une migration de création a été **modifiée** |
 | `make deploy_prod BUMP=patch` | Depuis `main` : `make check`, montée de version (`patch`, `minor`, `major`), commit, tag `vX.Y.Z`, push, puis déploiement de la prod |
 | `make check` | Pint, PHPStan, PHPUnit, ESLint et Vitest |
 
@@ -82,6 +82,8 @@ Déroulement d'un déploiement :
 Versions : `{version de frontend/package.json}-{fin du nom de branche}.{commit}` pour le dev (ex. `1.0.0-docker-deployment.1ae5b14`), `X.Y.Z` pour la prod. L'API et le SSR l'annoncent dans l'en-tête `X-App-Version` ; un onglet resté ouvert sur l'ancienne version propose de recharger.
 
 **Revenir à une version précédente** : sur le VPS, `/opt/ghosty/dev/deploy.sh <version>` ; l'image est téléchargée depuis GitHub.
+
+**Accès au dev** : `ADMINS_ONLY=true` dans `environments/dev.env` renvoie toute page vers `/portail`, où seul un admin peut se connecter. Sa connexion pose dans le navigateur un laissez-passer qui expire après 15 minutes d'inactivité : ensuite, déconnecté ou avec n'importe quel compte, le dev se parcourt comme la prod. L'API et le SSR lisent ce réglage au démarrage : le changer ne demande qu'un `make deploy_dev`, sans reconstruire les images. Les comptes de démo (`admin`, etc., voir `backend/database/data/users.json`) ont le mot de passe généré par `provision.sh` : `grep SEED_PASSWORD /opt/ghosty/dev/stack.env`.
 
 ## 5. Commandes utiles sur le VPS
 
@@ -113,7 +115,8 @@ Une fois la branche `feature/legacy-migration` mergée et déployée :
    ```
 3. lancer l'import (la connexion legacy est déjà configurée dans `compose.yml`) :
    ```bash
-   /opt/ghosty/dev/stack.sh exec api php artisan ghosty:update-database --reset
+   /opt/ghosty/dev/stack.sh exec api php artisan migrate:fresh --force
+   /opt/ghosty/dev/stack.sh exec api php artisan db:seed --class=GenresSeeder --force
    /opt/ghosty/dev/stack.sh exec api php artisan ghosty:import-legacy
    ```
 4. supprimer le dump : `rm /tmp/dump.sql`.

@@ -35,6 +35,7 @@ Les décisions structurantes sont dans les ADR :
 | [ADR-20](memory-bank/decisions/ADR-20-identite-et-gestion-du-compte.md) | Identifiant fixe `users.slug` (profil `/users/{slug}`, `profile_slug` calculé) ; pseudo modifiable, unique sans la casse ; mentions par `mentioned_user_id` ; supprimer un compte = l'**anonymiser** |
 | [ADR-22](memory-bank/decisions/ADR-22-hebergement-sur-un-vps-unique.md) | **Un seul VPS** pour le front SSR et l'API ; dev sur `dev.ghosty.fr` / `api.dev.ghosty.fr` ; mises à jour par `make deploy_dev` / `make deploy_prod` |
 | [ADR-23](memory-bank/decisions/ADR-23-conteneurs-docker-sur-le-vps.md) | **Dev et prod en projets Docker Compose** isolés (MySQL, limites mémoire) derrière un Caddy commun ; images construites par GitHub Actions sur GHCR ; Laravel fait confiance aux proxies des plages privées |
+| [ADR-24](memory-bank/decisions/ADR-24-dev-reserve-aux-admins.md) | **Dev réservé aux admins** (`ADMINS_ONLY`) : un admin qui se connecte reçoit un laissez-passer `ghosty_dev_access` (15 min d'inactivité, survit à la déconnexion) ; `DevAccessGateMiddleware` côté API + middleware Express du SSR vers `/portail` sans lui ; mot de passe de démo `GHOSTY_SEED_PASSWORD` hors dépôt ; `--reset` sème toute la démo |
 
 Plan de livraison par lots : [ghosty-mvp-plan.md](../ghosty-mvp-plan.md).
 

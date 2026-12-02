@@ -158,6 +158,16 @@ write_secrets() {
     chown "$APP_USER:$APP_USER" "$secrets"
 }
 
+write_seed_password() {
+    local secrets="$STACK_DIR/stack.env"
+
+    if [[ "$ENVIRONMENT" == prod ]] || grep -q '^SEED_PASSWORD=' "$secrets"; then
+        return
+    fi
+
+    printf 'SEED_PASSWORD=%s\n' "$(openssl rand -hex 12)" >> "$secrets"
+}
+
 write_backend_settings() {
     local settings="$STACK_DIR/backend.env"
 
@@ -179,6 +189,7 @@ install_stack() {
     install_owned 0755 "$SOURCE_DIR/deploy.sh" "$STACK_DIR/deploy.sh"
     install_owned 0755 "$SOURCE_DIR/stack.sh" "$STACK_DIR/stack.sh"
     write_secrets
+    write_seed_password
     write_backend_settings
 }
 

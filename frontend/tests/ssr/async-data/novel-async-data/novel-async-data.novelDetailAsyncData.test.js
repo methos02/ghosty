@@ -29,6 +29,24 @@ describe('novel-async-data', () => {
       expect(stores.novel.selectedNovel.value).toEqual(NovelDto.fromShow(novelApi))
     })
 
+    it('asks for the novel with the cookies of the visitor', async () => {
+      const novelApi = novelSeeder.getNovelApi()
+      vi.spyOn(NovelRepository, 'getBySlug').mockResolvedValue(
+        controllerSuccess({ data: novelApi }),
+      )
+
+      await novelDetailAsyncData({
+        stores: { novel: createNovelStore() },
+        route: { params: { slug: novelApi.slug } },
+        cookie: 'ghosty_dev_access=pass',
+      })
+
+      expect(NovelRepository.getBySlug).toHaveBeenCalledWith({
+        params: NovelDto.toShowParams(novelApi.slug),
+        headers: { Cookie: 'ghosty_dev_access=pass' },
+      })
+    })
+
     it('answers with the status of the api when the novel is unknown', async () => {
       vi.spyOn(NovelRepository, 'getBySlug').mockResolvedValue(controllerError(STATUS.NOT_FOUND))
 

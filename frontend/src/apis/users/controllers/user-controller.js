@@ -34,9 +34,10 @@ const listNovels = async (slug, page = 1) => {
   return controllerResponseHelper.buildResponse(response, data => UserDto.fromNovelList(data))
 }
 
-const show = async slug => {
+const show = async (slug, options = {}) => {
   const response = await UserRepository.show({
     params: UserDto.toProfileParams(slug),
+    ...options,
   })
 
   return controllerResponseHelper.buildResponse(response, data => ({

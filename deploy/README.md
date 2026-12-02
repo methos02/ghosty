@@ -83,7 +83,7 @@ Versions : `{version de frontend/package.json}-{fin du nom de branche}.{commit}`
 
 **Revenir à une version précédente** : sur le VPS, `/opt/ghosty/dev/deploy.sh <version>` ; l'image est téléchargée depuis GitHub.
 
-**Accès au dev** : `ADMINS_ONLY=true` dans `environments/dev.env` renvoie toute page vers `/portail`, où seul un admin peut se connecter. Sa connexion pose dans le navigateur un laissez-passer qui expire après 15 minutes d'inactivité : ensuite, déconnecté ou avec n'importe quel compte, le dev se parcourt comme la prod. L'API et le SSR lisent ce réglage au démarrage : le changer ne demande qu'un `make deploy_dev`, sans reconstruire les images. Les comptes de démo (`admin`, etc., voir `backend/database/data/users.json`) ont le mot de passe généré par `provision.sh` : `grep SEED_PASSWORD /opt/ghosty/dev/stack.env`.
+**Accès au dev** : `ADMINS_ONLY=true` dans `environments/dev.env` renvoie toute page vers `/portail`, où seul un admin peut se connecter. Sa connexion pose dans le navigateur un laissez-passer qui expire après 15 minutes d'inactivité : ensuite, déconnecté ou avec n'importe quel compte, le dev se parcourt comme la prod. L'API et le SSR lisent ce réglage au démarrage : le changer ne demande qu'un `make deploy_dev`, sans reconstruire les images. Le compte `admin` a le mot de passe généré par `provision.sh` (`grep SEED_PASSWORD /opt/ghosty/dev/stack.env`) ; les autres comptes de démo (voir `backend/database/data/users.json`) gardent `password`.
 
 ## 5. Commandes utiles sur le VPS
 

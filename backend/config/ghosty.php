@@ -105,7 +105,7 @@ return [
 
     /* @see memory-bank/decisions/ADR-24-dev-reserve-aux-admins.md */
     'seed' => [
-        'password' => env('GHOSTY_SEED_PASSWORD') ?: 'password',
+        'admin_password' => env('GHOSTY_SEED_PASSWORD') ?: 'password',
     ],
 
     /* @see memory-bank/decisions/ADR-22-hebergement-sur-un-vps-unique.md */

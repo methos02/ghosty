@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Hash;
@@ -24,7 +25,7 @@ class UserSeeder extends Seeder
                 'slug' => $user['slug'],
                 'username' => $user['username'],
                 'email' => $user['email'],
-                'password' => Hash::make('password'),
+                'password' => Hash::make(Config::string('ghosty.seed.password')),
                 'roles' => json_encode($user['roles']),
                 'email_verified_at' => $hasVerifiedEmail ? $registeredAt : null,
                 'created_at' => $registeredAt,

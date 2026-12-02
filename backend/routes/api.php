@@ -29,7 +29,7 @@ Route::pattern('notification', '[0-9a-fA-F-]{36}');
 
 Route::prefix('v1')->group(function () {
     Route::post('/auth/register', [AuthController::class, 'register'])->middleware('throttle:register');
-    Route::post('/auth/login', [AuthController::class, 'login'])->middleware('throttle:login');
+    Route::post('/auth/login', [AuthController::class, 'login'])->middleware('throttle:login')->name('auth.login');
 
     Route::get('/genres', [GenreController::class, 'index']);
     Route::get('/novels', [NovelController::class, 'index']);
@@ -51,7 +51,7 @@ Route::prefix('v1')->group(function () {
     Route::get('/users/{user:slug}/covers', [UserController::class, 'covers'])->can('view', 'user')->name('users.covers.index');
 
     Route::middleware('auth:sanctum')->group(function () {
-        Route::post('/auth/logout', [AuthController::class, 'logout']);
+        Route::post('/auth/logout', [AuthController::class, 'logout'])->name('auth.logout');
         Route::get('/auth/me', [AuthController::class, 'me']);
 
         Route::post('/novels', [NovelController::class, 'store'])->middleware('throttle:novel')->name('novels.store');

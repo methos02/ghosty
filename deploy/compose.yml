@@ -17,6 +17,8 @@ x-backend: &backend
     APP_FALLBACK_LOCALE: fr
     APP_FAKER_LOCALE: fr_FR
     APP_MAINTENANCE_DRIVER: file
+    GHOSTY_ADMINS_ONLY: ${ADMINS_ONLY:-false}
+    GHOSTY_SEED_PASSWORD: ${SEED_PASSWORD:-}
     LOG_CHANNEL: stack
     LOG_STACK: daily,stderr
     LOG_DAILY_DAYS: "14"
@@ -94,6 +96,7 @@ services:
     environment:
       PORT: "3000"
       SSR_PUBLIC_URL: https://${APP_DOMAIN}
+      GHOSTY_ADMINS_ONLY: ${ADMINS_ONLY:-false}
     extra_hosts:
       - ${API_DOMAIN}:172.30.0.2
     networks:

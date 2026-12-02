@@ -28,6 +28,22 @@ describe('user-async-data', () => {
       expect(stores.profile.profile.value).toEqual(UserDto.fromProfile(profileApi))
     })
 
+    it('asks for the profile with the cookies of the visitor', async () => {
+      const profileApi = userSeeder.getProfileApi()
+      vi.spyOn(UserRepository, 'show').mockResolvedValue(controllerSuccess({ data: profileApi }))
+
+      await profileAsyncData({
+        stores: { profile: createProfileStore() },
+        route: { params: { profileSlug: profileApi.profile_slug }, query: {} },
+        cookie: 'ghosty_dev_access=pass',
+      })
+
+      expect(UserRepository.show).toHaveBeenCalledWith({
+        params: UserDto.toProfileParams(profileApi.slug),
+        headers: { Cookie: 'ghosty_dev_access=pass' },
+      })
+    })
+
     it('redirects permanently an outdated profile slug to the current one', async () => {
       const profileApi = userSeeder.getProfileApi()
       vi.spyOn(UserRepository, 'show').mockResolvedValue(controllerSuccess({ data: profileApi }))

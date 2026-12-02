@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use Database\Seeders\DatabaseSeeder;
 use Database\Seeders\GenresSeeder;
 use Illuminate\Console\Command;
 use Illuminate\Database\Migrations\Migrator;
@@ -11,7 +12,7 @@ use Illuminate\Database\Migrations\Migrator;
  */
 class UpdateDatabaseCommand extends Command
 {
-    protected $signature = 'ghosty:update-database {--reset : Drop every table, then rebuild the schema and the reference data}';
+    protected $signature = 'ghosty:update-database {--reset : Drop every table, then rebuild the schema with the demo data}';
 
     protected $description = 'Bring the database schema and reference data in line with the deployed code';
 
@@ -39,7 +40,7 @@ class UpdateDatabaseCommand extends Command
         }
 
         $this->call('migrate:fresh', ['--force' => true]);
-        $this->seedReferenceData();
+        $this->call('db:seed', ['--class' => DatabaseSeeder::class, '--force' => true]);
 
         return self::SUCCESS;
     }

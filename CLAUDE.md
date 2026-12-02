@@ -91,57 +91,19 @@ ghosty/
 - Mapping pages PHP → composants Vue
 - Schéma de base de données
 
-## Workflow Git Worktree (OBLIGATOIRE)
+## Workflow Git : une branche par feature
 
-### ⚠️ Procédure pour Nouvelles Features
+Projet développé seul : pas de worktree, une simple branche dans `c:\wamp64\www\ghosty`.
 
-**Avant toute implémentation de feature** :
-
-1. **Vérifier la branche courante** :
-   ```bash
-   git branch --show-current
-   ```
-
-2. **Si sur `master`** → Créer un worktree :
-   ```bash
-   # Créer un worktree pour la feature
-   git worktree add ../ghosty-feature-{nom} -b feature/{nom}
-
-   # Se déplacer dans le worktree
-   cd ../ghosty-feature-{nom}
-   ```
-
-3. **Si déjà dans un worktree** → Continuer normalement
-
-4. **Implémenter la feature** dans le worktree isolé
-
-5. **Nettoyage après merge** :
-   ```bash
-   # Retourner au répertoire principal
-   cd ../ghosty
-
-   # Supprimer le worktree
-   git worktree remove ../ghosty-feature-{nom}
-   ```
+1. **Vérifier la branche courante** : `git branch --show-current`
+2. **Si sur `main`** → `git checkout -b feature/{nom}`
+3. **Implémenter la feature** sur la branche, puis merge dans `main` après relecture
+4. **Après merge** : `git branch -d feature/{nom}`
 
 **Règles** :
-- ✅ Toujours vérifier la branche avant d'implémenter
-- ✅ JAMAIS de développement direct sur `master`
-- ✅ Un worktree = Une feature isolée
-- ✅ Supprimer le worktree après merge
-
-### Commandes Git Worktree Utiles
-
-```bash
-# Lister tous les worktrees
-git worktree list
-
-# Supprimer un worktree
-git worktree remove {path}
-
-# Nettoyer les worktrees orphelins
-git worktree prune
-```
+- ✅ Une branche = une feature
+- ✅ Petit correctif (quelques lignes, config, doc) : directement sur `main`, sans branche
+- ❌ Pas de `git worktree`
 
 ## Commandes Essentielles
 

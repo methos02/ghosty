@@ -4,12 +4,12 @@ import { STATUS } from '@/constants/ajax-constants.js'
 import { ajaxHelper } from '@/core/helpers/ajax-helper.js'
 
 export const useNovelDetail = ({ novelStore = useNovelStore() } = {}) => {
-  const selectBySlug = async novelSlug => {
+  const selectBySlug = async (novelSlug, options = {}) => {
     if (novelStore.selectedNovel.value?.slug === novelSlug) {
       return { status: STATUS.SUCCESS }
     }
 
-    const response = await NovelController.getBySlug(novelSlug)
+    const response = await NovelController.getBySlug(novelSlug, options)
     if (!ajaxHelper.isSuccess(response.status)) {
       return response
     }

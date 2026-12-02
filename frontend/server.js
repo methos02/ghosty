@@ -7,6 +7,7 @@ import { log } from './src/services/shortcuts/log-shortcut.js'
 import { STATUS } from './src/constants/ajax-constants.js'
 import { stateScript } from './src/ssr/engine/state-script.js'
 import { releaseHelper } from './src/core/helpers/release-helper.js'
+import { accessPassGate } from './src/ssr/engine/access-pass-gate.js'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
@@ -78,6 +79,14 @@ const sendRendered = async (response, rendered) => {
     .send(html)
 }
 
+const registerAccessPassGate = app => {
+  if (!accessPassGate.isEnabled(process.env)) {
+    return
+  }
+
+  app.use(accessPassGate.redirectWithoutPass)
+}
+
 const createDevelopmentServer = async app => {
   const { createServer } = await import('vite')
   const vite = await createServer({
@@ -87,6 +96,7 @@ const createDevelopmentServer = async app => {
   })
 
   app.use(vite.middlewares)
+  registerAccessPassGate(app)
 
   app.use('*all', async (req, response, next) => {
     try {
@@ -110,6 +120,7 @@ const createProductionServer = async app => {
   const { render } = await import('./dist/server/entry-server.js')
 
   app.use(express.static(clientDir, { index: false }))
+  registerAccessPassGate(app)
 
   app.use('*all', async (req, response, next) => {
     try {

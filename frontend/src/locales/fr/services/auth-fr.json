@@ -45,6 +45,8 @@
     "refresh_error": "Votre session a été déconnectée, merci de vous reconnecter.",
     "unknown_api": "L'api {api} n'est pas définie dans le fichier de config de l'application.",
 
-    "logout": "Vous avez été déconnecté avec succès"
+    "logout": "Vous avez été déconnecté avec succès",
+
+    "admin_portal_notice": "Environnement de développement : connexion réservée aux administrateurs."
   }
 }

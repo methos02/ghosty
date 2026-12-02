@@ -14,9 +14,10 @@ const list = async (filters = {}) => {
   }))
 }
 
-const getBySlug = async slug => {
+const getBySlug = async (slug, options = {}) => {
   const response = await NovelRepository.getBySlug({
     params: NovelDto.toShowParams(slug),
+    ...options,
   })
 
   return controllerResponseHelper.buildResponse(response, data => ({

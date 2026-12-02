@@ -12,6 +12,12 @@ export const routes = [
     component: () => import('@/views/HomePage.vue'),
   },
   {
+    path: '/portail',
+    name: 'admin-portal',
+    component: () => import('@/views/auth/AdminPortalPage.vue'),
+    meta: { title: 'auth.login_title' },
+  },
+  {
     path: '/novels/create',
     name: 'novel-create',
     component: () => import('@/views/HomePage.vue'),

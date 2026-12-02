@@ -96,6 +96,18 @@ return [
         'inactive_after_days' => 30,
     ],
 
+    /* @see memory-bank/decisions/ADR-24-dev-reserve-aux-admins.md */
+    'access' => [
+        'admins_only' => (bool) env('GHOSTY_ADMINS_ONLY', false),
+        'pass_cookie' => 'ghosty_dev_access',
+        'pass_lifetime_minutes' => 15,
+    ],
+
+    /* @see memory-bank/decisions/ADR-24-dev-reserve-aux-admins.md */
+    'seed' => [
+        'password' => env('GHOSTY_SEED_PASSWORD') ?: 'password',
+    ],
+
     /* @see memory-bank/decisions/ADR-22-hebergement-sur-un-vps-unique.md */
     'release' => [
         'version_file' => env('GHOSTY_RELEASE_VERSION_FILE', base_path('../.deployed-version')),

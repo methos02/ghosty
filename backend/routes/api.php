@@ -95,6 +95,7 @@ Route::prefix('v1')->group(function () {
         Route::get('/me/account/username-availability', [AccountController::class, 'usernameAvailability'])->middleware('throttle:username-availability')->name('account.username-availability');
         Route::post('/me/account/profile', [AccountController::class, 'updateProfile'])->middleware('throttle:account')->name('account.profile.update');
         Route::put('/me/account/notifications', [AccountController::class, 'updateNotifications'])->middleware('throttle:account')->name('account.notifications.update');
+        Route::put('/me/account/locale', [AccountController::class, 'updateLocale'])->middleware('throttle:account')->name('account.locale.update');
         Route::put('/me/account/email', [AccountController::class, 'updateEmail'])->middleware('throttle:account')->name('account.email.update');
         Route::put('/me/account/password', [AccountController::class, 'updatePassword'])->middleware('throttle:account')->name('account.password.update');
         Route::delete('/me/account/avatar', [AccountController::class, 'destroyAvatar'])->middleware('throttle:account')->name('account.avatar.destroy');

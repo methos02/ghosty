@@ -1,0 +1,14 @@
+{
+  "account_profile_section": {
+    "title": "Profiel",
+    "username": "Gebruikersnaam",
+    "username_checking": "Beschikbaarheid controleren…",
+    "username_available": "Deze gebruikersnaam is beschikbaar.",
+    "username_taken": "Deze gebruikersnaam is al in gebruik.",
+    "save": "Profiel opslaan",
+    "saved": "Je profiel is bijgewerkt.",
+    "error_username_required": "De gebruikersnaam is verplicht.",
+    "error_username_size_min": "De gebruikersnaam moet minstens 3 tekens bevatten.",
+    "error_username_size_max": "De gebruikersnaam mag niet langer zijn dan 50 tekens."
+  }
+}

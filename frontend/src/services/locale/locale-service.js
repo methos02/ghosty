@@ -1,8 +1,10 @@
 import { localeFunctions } from '@/services/locale/src/locale-functions.js'
+import { useLocaleStore } from '@/services/locale/src/locale-store.js'
+import { cookieHelper } from '@/core/helpers/cookie-helper.js'
+import { LOCALE_COOKIE, LOCALE_COOKIE_MAX_AGE_SECONDS } from '@/constants/locale-constants.js'
 import { flash } from '@/services/shortcuts/services-shortcut.js'
-import { ssrStorage } from '@/core/helpers/ssr-storage.js'
+import { utilsH } from '@/core/helpers/utils-helper.js'
 
-const localeDefault = 'fr'
 const MAX_PARTS = 2
 
 const t = (textKey, params = {}) => {
@@ -14,18 +16,22 @@ const t = (textKey, params = {}) => {
   return localeFunctions.vueTranslate(key, internals.extractParams(rawParams))
 }
 
-const getCurrentLocale = () => {
-  const currentLocale = ssrStorage.getItem('locale')
-  if (currentLocale !== null) {
-    return currentLocale
+const switchLocale = async newLocale => {
+  await localeFunctions.ensureLocaleMessages(newLocale)
+  useLocaleStore().set(newLocale)
+  cookieHelper.set(LOCALE_COOKIE, newLocale, LOCALE_COOKIE_MAX_AGE_SECONDS)
+
+  if (utilsH.isSsr()) {
+    return
   }
 
-  ssrStorage.setItem('locale', localeDefault)
-  return localeDefault
+  document.documentElement.lang = newLocale
 }
 
 export const localeService = {
-  getCurrentLocale,
+  getCurrentLocale : localeFunctions.currentLocale,
+  setLocaleSource: localeFunctions.setLocaleSource,
+  switchLocale,
   t,
 }
 

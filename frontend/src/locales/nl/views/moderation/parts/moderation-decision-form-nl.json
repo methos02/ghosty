@@ -1,0 +1,27 @@
+{
+  "moderation_decision": {
+    "resolution": "Beslissing",
+    "resolution_help": {
+      "dismissed": "De inhoud blijft zoals hij is; de melders krijgen bericht dat hun melding is behandeld.",
+      "hidden": "Inhoud in strijd met de regels van Ghosty: hij is niet meer publiek te lezen, maar blijft zichtbaar voor de moderatie.",
+      "passage_removed": "De geselecteerde passages worden vervangen door een vermelding; de rest van de tekst blijft behouden.",
+      "sanctioned": "Gedrag in strijd met de regels van Ghosty: er geldt een sanctie voor het account, zonder de inhoud ervan aan te raken."
+    },
+    "sanction": "Sanctie voor de auteur (optioneel)",
+    "sanction_type": "Soort sanctie",
+    "sanction_none": "Geen sanctie",
+    "sanction_duration": "Duur",
+    "sanction_permanent": "Definitief",
+    "sanction_days": "{count} dag | {count} dag | {count} dagen",
+    "sanction_reason": "Reden meegedeeld aan de auteur",
+    "submit": "Beslissing opslaan",
+    "confirm": "Deze beslissing sluit alle openstaande meldingen over deze inhoud af en brengt de auteur en de melders op de hoogte.",
+    "decided": "Beslissing opgeslagen.",
+    "already_processed": "Deze meldingen zijn al behandeld door een andere moderator.",
+    "error_resolution_required": "Kies een beslissing.",
+    "error_nothing_removed": "Selecteer minstens één passage om te verwijderen.",
+    "error_sanction_required": "Deze beslissing leidt minstens tot een waarschuwing.",
+    "error_sanction_reason_required": "Geef de reden van de sanctie op.",
+    "error_sanction_reason_size_max": "De reden is te lang."
+  }
+}

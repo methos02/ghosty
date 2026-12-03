@@ -73,6 +73,15 @@ class AuthControllerRegisterTest extends TestCase
     }
 
     #[Test]
+    public function remembers_the_language_of_the_registration_as_the_preferred_one(): void
+    {
+        $this->withHeader('Accept-Language', 'nl-BE')->postJson($this->route, $this->getDatas())->assertCreated();
+
+        $user = User::query()->where('email', 'john@example.com')->firstOrFail();
+        $this->assertSame('nl', $user->preferredLocale());
+    }
+
+    #[Test]
     public function password_is_hashed(): void
     {
         $this->postJson($this->route, $this->getDatas());

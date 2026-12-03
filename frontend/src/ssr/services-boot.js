@@ -11,7 +11,6 @@ import { utilsService } from '@/services/utils/utils-service.js'
 
 import { useFlashStore } from '@/services/flash/src/flash-store.js'
 import { useFormStore } from '@/services/form/src/form-store.js'
-import { useLocaleStore } from '@/services/locale/src/locale-store.js'
 import { useRouterStore } from '@/services/router/src/router-store.js'
 import { useUtilsStore } from '@/services/utils/src/utils-store.js'
 import { utilsRoutes } from '@/services/utils/src/utils-routes.js'
@@ -43,7 +42,6 @@ const registerServices = () => {
 
   servicesStores.register('flash', useFlashStore())
   servicesStores.register('form', useFormStore())
-  servicesStores.register('locale', useLocaleStore())
   servicesStores.register('router', useRouterStore())
   servicesStores.register('utils', useUtilsStore())
 

@@ -1,0 +1,12 @@
+{
+  "novel_covers_page": {
+    "head_title": "Covers — {novel}",
+    "title": "Covers van de roman",
+    "back_to_novel": "Terug naar de roman",
+    "intro": "De cover met de meeste steunbetuigingen wordt de officiële cover van de roman. Je kunt per roman maar één cover steunen.",
+    "empty": "Er is nog geen cover voorgesteld voor deze roman. Stel de eerste voor!",
+    "propose": "Een cover voorstellen",
+    "replace": "Mijn cover vervangen",
+    "replace_question": "Je cover heeft nog geen steunbetuigingen. Vervangen? | Als je je cover vervangt, verliest ze haar steunbetuiging. Doorgaan? | Als je je cover vervangt, verliest ze haar {count} steunbetuigingen. Doorgaan?"
+  }
+}

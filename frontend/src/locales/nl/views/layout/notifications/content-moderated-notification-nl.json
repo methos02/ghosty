@@ -1,0 +1,20 @@
+{
+  "content_moderated_notification": {
+    "chapter": {
+      "hidden": "Je hoofdstuk “{title}” is verborgen door de moderatie",
+      "passage_removed": "Een passage uit je hoofdstuk “{title}” is verwijderd door de moderatie",
+      "sanctioned": "De moderatie legt je een sanctie op voor je hoofdstuk “{title}”"
+    },
+    "comment": {
+      "hidden": "Je reactie bij “{title}” is verborgen door de moderatie",
+      "sanctioned": "De moderatie legt je een sanctie op voor je reactie bij “{title}”"
+    },
+    "cover": {
+      "hidden": "Je cover van “{title}” is verborgen door de moderatie",
+      "sanctioned": "De moderatie legt je een sanctie op voor je cover van “{title}”"
+    },
+    "user": {
+      "sanctioned": "De moderatie legt je een sanctie op na meldingen over je account"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "chapter_card": {
+    "number": "hfst. {number} -",
+    "read": "Lezen",
+    "summary": "Samenvatting",
+    "change": "De {count} versies van dit hoofdstuk bekijken",
+    "correct": "Corrigeren"
+  }
+}

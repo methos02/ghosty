@@ -1,0 +1,13 @@
+{
+  "comment_replied_notification_detail": {
+    "replies": {
+      "one": "{count} antwoord op je reacties bij “{title}” sinds je laatste bezoek",
+      "many": "{count} antwoorden op je reacties bij “{title}” sinds je laatste bezoek"
+    },
+    "last_author": "Laatste antwoord: {author}",
+    "cover_replies": {
+      "one": "{count} antwoord op je reacties bij een cover van “{title}” sinds je laatste bezoek",
+      "many": "{count} antwoorden op je reacties bij een cover van “{title}” sinds je laatste bezoek"
+    }
+  }
+}

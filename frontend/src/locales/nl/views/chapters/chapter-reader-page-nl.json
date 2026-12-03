@@ -1,0 +1,19 @@
+{
+  "chapter_read": {
+    "loading": "Hoofdstuk laden...",
+    "chapter_number": "Hoofdstuk {number}",
+    "draft": "Concept",
+    "edit_draft": "Concept bewerken",
+    "my_drafts": "Mijn concepten",
+    "end_of_chapter": "— einde van het hoofdstuk —",
+    "continue": "Het vervolg schrijven",
+    "correct": "Dit hoofdstuk corrigeren",
+    "alternative_branch": "Alternatieve tak",
+    "fork_suites": "Andere takken vanaf “{chapter}”",
+    "support_hint": "Een steunbetuiging brengt dit hoofdstuk dichter bij de hoofdtak.",
+    "other_novel": "Andere roman",
+    "suggestions_title": "Romans die je misschien leuk vindt",
+    "report": "Dit hoofdstuk melden",
+    "removed_passage": "[Passage verwijderd door de moderatie]"
+  }
+}

@@ -174,6 +174,15 @@ Changer de moteur (Vike, autre) = réécrire `engine/` et `server.js`, jamais `a
 5. **Fetch serveur** : l'URL d'API doit être **absolue** (`VITE_GHOSTY_API_URL`) et joignable depuis le process Node.
 6. **Authentification au SSR** : le cookie d'auth étant posé sur le domaine parent, il arrive aussi au serveur Node. `entry-server` appelle `authFunctions.restoreSession(stores.auth, cookie)` **avant** le routage — l'API n'est interrogée que si le témoin `ghosty_session` est présent. L'état part dans `__INITIAL_STATE__` et le client ne refait un `/auth/me` que si le store est vide. Voir [ADR-06](../backend/memory-bank/decisions/ADR-06-rendu-ssr-authentifie.md).
 
+### Langue (fr / nl)
+
+Voir [ADR-25](../backend/memory-bank/decisions/ADR-25-langue-neerlandaise.md). La langue vient du cookie `ghosty_locale`, posé par `server.js` (`requestLocale.negotiate`) d'après `Accept-Language` à la première visite, puis par le sélecteur (`locale.switchTo()`).
+
+- **Toute clé de traduction s'écrit en deux langues** : `locales/fr/…-fr.json` **et** `locales/nl/…-nl.json`, mêmes clés.
+- La langue courante vit dans le store request-scoped `locale` (`createLocaleStore`, registre des stores), hydraté côté navigateur ; on la lit par `locale.current()`.
+- Au SSR, `t()` traduit dans la langue de la requête (`AsyncLocalStorage`, `ssr/engine/request-locale.js`, pour le code hors composants) : ne **jamais** modifier `global.locale` de l'instance vue-i18n côté serveur.
+- `req()` envoie `Accept-Language` : l'API répond dans la langue de l'interface.
+
 ### 404 SEO
 
 Le catch-all `/:pathMatch(.*)*` (voir `services/router/src/router-plugin.js`) rend une **page dédiée** `views/NotFoundPage.vue` (`name: 'not-found'`, `meta.statusCode = 404`, `robots: noindex`), plus de redirection vers `/`. Au SSR, `runAsyncData` seede le statut depuis `route.meta.statusCode` → **vrai HTTP 404** pour les URLs inconnues comme pour les ressources introuvables (cf. point 3 ci-dessus).

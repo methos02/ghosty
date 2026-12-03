@@ -8,6 +8,7 @@ import { STATUS } from './src/constants/ajax-constants.js'
 import { stateScript } from './src/ssr/engine/state-script.js'
 import { releaseHelper } from './src/core/helpers/release-helper.js'
 import { accessPassGate } from './src/ssr/engine/access-pass-gate.js'
+import { requestLocale } from './src/ssr/engine/request-locale.js'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
@@ -105,7 +106,8 @@ const createDevelopmentServer = async app => {
       const template = await vite.transformIndexHtml(url, rawTemplate)
       const { render } = await vite.ssrLoadModule('/src/ssr/engine/entry-server.js')
 
-      const rendered = await render(url, { cookie: req.headers.cookie })
+      const locale = requestLocale.negotiate(req, response)
+      const rendered = await render(url, { cookie: req.headers.cookie, locale })
       await sendRendered(response, { ...rendered, template: buildHtml(template, rendered) })
     } catch (error) {
       vite.ssrFixStacktrace(error)
@@ -124,7 +126,8 @@ const createProductionServer = async app => {
 
   app.use('*all', async (req, response, next) => {
     try {
-      const rendered = await render(req.originalUrl, { cookie: req.headers.cookie })
+      const locale = requestLocale.negotiate(req, response)
+      const rendered = await render(req.originalUrl, { cookie: req.headers.cookie, locale })
       await sendRendered(response, { ...rendered, template: buildHtml(template, rendered) })
     } catch (error) {
       next(error)

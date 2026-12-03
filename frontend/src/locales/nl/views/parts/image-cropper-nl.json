@@ -1,0 +1,9 @@
+{
+  "image_cropper": {
+    "image_alt": "Bij te snijden afbeelding",
+    "hint": "Versleep de afbeelding om het zichtbare deel te kiezen.",
+    "zoom": "Zoom",
+    "cancel": "Annuleren",
+    "apply": "Toepassen"
+  }
+}

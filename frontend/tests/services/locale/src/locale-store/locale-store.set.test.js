@@ -1,16 +1,14 @@
-import { describe, it, expect, afterEach } from 'vitest'
-import { localeStore } from '@/services/locale/src/locale-store.js'
+import { describe, it, expect } from 'vitest'
+import { createLocaleStore } from '@/services/locale/src/locale-store.js'
 
 describe('locale-store', () => {
-  afterEach(() => {
-    localeStore.set('fr')
-  })
-
   describe('set', () => {
-    it('set updates the locale and persists it to localStorage', () => {
-      localeStore.set('en')
+    it('exposes the new language through its readonly reactive value', () => {
+      const store = createLocaleStore()
 
-      expect(localStorage.getItem('locale')).toBe('en')
+      store.set('nl')
+
+      expect(store.current.value).toBe('nl')
     })
   })
 })

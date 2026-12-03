@@ -21,7 +21,7 @@ describe('auth-functions', () => {
 
       expect(result).toEqual({ status: STATUS.SUCCESS, user })
       expect(useAuthStore().user.value).toEqual(user)
-      expect(Object.keys(localStorage)).toEqual(['locale'])
+      expect(Object.keys(localStorage)).toEqual([])
     })
 
     it('leaves the store empty when the credentials are refused', async () => {

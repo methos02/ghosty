@@ -9,6 +9,7 @@ use App\Models\Concerns\HasReports;
 use App\Models\Concerns\IsNotificationSubject;
 use App\Models\Contracts\Reportable;
 use Database\Factories\UserFactory;
+use Illuminate\Contracts\Translation\HasLocalePreference;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -24,7 +25,7 @@ use Laravel\Sanctum\PersonalAccessToken;
  *
  * @mixin IdeHelperUser
  */
-class User extends Authenticatable implements Reportable
+class User extends Authenticatable implements HasLocalePreference, Reportable
 {
     /**
      * @use HasApiTokens<PersonalAccessToken>
@@ -37,6 +38,7 @@ class User extends Authenticatable implements Reportable
         'email',
         'password',
         'roles',
+        'locale',
         'avatar',
         'notifications_enabled',
         'disabled_notification_types',
@@ -64,6 +66,14 @@ class User extends Authenticatable implements Reportable
         }
 
         return $this->slug.'-'.$name;
+    }
+
+    /**
+     * @see memory-bank/decisions/ADR-25-langue-neerlandaise.md
+     */
+    public function preferredLocale(): string
+    {
+        return $this->locale;
     }
 
     public function isDeleted(): bool

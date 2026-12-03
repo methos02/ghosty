@@ -10,6 +10,7 @@ import { servicesBoot } from '@/ssr/services-boot.js'
 import { localePlugin } from '@/services/locale/src/locale-plugin.js'
 import { routerPlugin } from '@/services/router/src/router-plugin.js'
 import { createAuthStore, setClientAuthStore } from '@/services/auth/src/auth-store.js'
+import { createLocaleStore, setClientLocaleStore } from '@/services/locale/src/locale-store.js'
 import { windowMock } from '&/utils/mocks/window-mock.js'
 import { computedStyleMock } from '&/utils/mocks/computed-style-mock.js'
 import { popoverMock } from '&/utils/mocks/popover-mock.js'
@@ -30,6 +31,7 @@ logMock()
 // 2. Boot des services Ghosty (réplique ssr/app.js) — rend req / t / flash / form / ... disponibles.
 servicesBoot.bootServicesOnce()
 setClientAuthStore(createAuthStore())
+setClientLocaleStore(createLocaleStore())
 
 const app = createApp({ name: 'test' })
 app.use(routerPlugin.createAppRouter({ ssr: true }))

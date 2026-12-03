@@ -1,0 +1,10 @@
+{
+  "comment_replied_notification": {
+    "one": "{author} antwoordde op je reactie bij “{title}”",
+    "many": "{count} antwoorden op je reacties bij “{title}”",
+    "cover": {
+      "one": "{author} antwoordde op je reactie bij een cover van “{title}”",
+      "many": "{count} antwoorden op je reacties bij een cover van “{title}”"
+    }
+  }
+}

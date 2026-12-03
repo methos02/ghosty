@@ -1,0 +1,25 @@
+{
+  "novel_manage": {
+    "title": "Een roman maken",
+    "subtitle": "Schrijf het openingshoofdstuk: andere auteurs kunnen het voortzetten, in zoveel werkelijkheden als ze willen.",
+    "draft_resume": "Een concept hervatten",
+    "draft_new": "Nieuwe roman",
+    "draft_untitled": "Zonder titel",
+    "novel_title": "Titel van de roman",
+    "genre": "Genre",
+    "first_chapter": "Openingshoofdstuk",
+    "chapter_title": "Titel van het hoofdstuk",
+    "submit": "Publiceren",
+    "error_title_required": "De titel van de roman is verplicht",
+    "error_title_size_min": "De titel moet minstens :size tekens bevatten",
+    "error_title_size_max": "De titel mag niet langer zijn dan :size tekens",
+    "error_genre_required": "Het genre is verplicht",
+    "error_chapter_title_required": "De titel van het hoofdstuk is verplicht",
+    "error_chapter_title_size_min": "De titel van het hoofdstuk moet minstens :size tekens bevatten",
+    "error_chapter_title_size_max": "De titel van het hoofdstuk mag niet langer zijn dan :size tekens",
+    "error_chapter_content_required": "De tekst van het hoofdstuk is verplicht",
+    "error_chapter_summary_required": "De samenvatting van het hoofdstuk is verplicht",
+    "error_chapter_summary_size_max": "De samenvatting mag niet langer zijn dan :size tekens",
+    "save_draft": "Concept"
+  }
+}

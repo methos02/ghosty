@@ -1,0 +1,10 @@
+{
+  "passage_removal_editor": {
+    "hint": "Selecteer een passage in de tekst en verwijder ze. Alleen verwijderen is mogelijk: de tekst kan niet herschreven worden.",
+    "source": "Tekst van het hoofdstuk",
+    "remove_selection": "Geselecteerde passage verwijderen",
+    "reset": "Opnieuw beginnen",
+    "preview": "Voorbeeld voor de lezers",
+    "removed_passage": "[passage verwijderd door de moderatie]"
+  }
+}

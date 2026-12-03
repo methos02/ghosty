@@ -1,0 +1,10 @@
+{
+  "account_email_section": {
+    "title": "E-mailadres",
+    "email": "Nieuw e-mailadres",
+    "save": "Adres wijzigen",
+    "saved": "Je e-mailadres is bijgewerkt.",
+    "error_email_required": "Het e-mailadres is verplicht.",
+    "error_email_invalid": "Het e-mailadres is ongeldig."
+  }
+}

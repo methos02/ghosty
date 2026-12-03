@@ -1,0 +1,8 @@
+{
+  "metrics_page": {
+    "title": "Indicatoren",
+    "intro": "Deze metingen helpen beslissen of de multiversumwerking verder uitgebouwd moet worden. Ze worden op aanvraag berekend.",
+    "period": "{days} dagen",
+    "range": "Van {from} tot {to}"
+  }
+}

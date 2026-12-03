@@ -1,0 +1,23 @@
+{
+  "moderation_page": {
+    "title": "Moderatie",
+    "pending": "In afwachting",
+    "processed": "Behandeld",
+    "reason": "Reden",
+    "all_reasons": "Alle redenen",
+    "empty": "Hier is geen gemelde inhoud.",
+    "types": {
+      "chapter": "Hoofdstuk",
+      "comment": "Reactie",
+      "novel_cover": "Cover",
+      "user": "Account"
+    },
+    "report_count": "Geen meldingen | 1 melding | {count} meldingen",
+    "reported_at": "Gemeld op {date}",
+    "process": "Behandelen",
+    "view": "Beslissing bekijken",
+    "cover_title": "Cover van « {novel} »",
+    "cover_alt": "Cover voorgesteld voor « {novel} »",
+    "user_context": "Lid sinds {date}"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "multiverse": {
+    "head_title": "{novel} — de roman verkennen",
+    "label": "De roman verkennen",
+    "intro": "Elk hoofdstuk kan meerdere vervolgen hebben: dit is de versie die je volgt. Klik op een ander vervolg om van pad te veranderen.",
+    "loading": "Vervolgen laden...",
+    "empty": "Deze roman heeft nog geen gepubliceerd hoofdstuk.",
+    "choices": "De mogelijke vervolgen van hoofdstuk {number}",
+    "no_choice": "Niemand heeft al een vervolg op hoofdstuk {number} geschreven.",
+    "write": "Een vervolg op hoofdstuk {number} schrijven"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "main_branch_lost_notification": {
+    "one": "“{title}” maakt niet langer deel uit van de hoofdtak van {novel}: laat anderen je tak ontdekken!",
+    "many": "{count} van je hoofdstukken maken niet langer deel uit van de hoofdtak van {novel}: laat anderen je tak ontdekken!"
+  }
+}

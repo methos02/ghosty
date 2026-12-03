@@ -1,0 +1,27 @@
+{
+  "common": {
+    "by_author": "door {author}",
+    "deleted_account": "Verwijderd account",
+    "current_password": "Huidig wachtwoord",
+    "error_current_password_required": "Het huidige wachtwoord is verplicht.",
+    "chapter_children": "Geen vervolg | 1 vervolg | {count} vervolgen",
+    "chapter_likes": "Geen steunbetuiging | 1 steunbetuiging | {count} steunbetuigingen",
+    "explore_novel": "Roman verkennen",
+    "main_branch": "Hoofdtak",
+    "main_branch_from_here": "Hoofdtak vanaf hier",
+    "see_more": "Meer zien",
+    "report_reasons": {
+      "poor_quality": "Slordig of onleesbaar hoofdstuk",
+      "off_topic": "Off-topic",
+      "plagiarism": "Plagiaat",
+      "spam": "Spam of reclame",
+      "hate_speech": "Haatdragende taal",
+      "insult": "Belediging",
+      "harassment": "Intimidatie",
+      "personal_attack": "Persoonlijke aanval",
+      "like_manipulation": "Gemanipuleerde steunbetuigingen",
+      "illegal": "Illegale inhoud",
+      "unauthorized_illustration": "Cover gebruikt zonder toestemming"
+    }
+  }
+}

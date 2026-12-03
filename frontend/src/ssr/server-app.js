@@ -2,6 +2,7 @@ import { createApp } from '@/ssr/app.js'
 import { authFunctions } from '@/services/auth/src/auth-functions.js'
 import { log } from '@/services/shortcuts/services-shortcut.js'
 import { STATUS } from '@/constants/ajax-constants.js'
+import { DEFAULT_LOCALE } from '@/constants/locale-constants.js'
 
 const restoreSession = async (stores, cookie) => {
   const { status } = await authFunctions.restoreSession(stores.auth, cookie)
@@ -54,8 +55,9 @@ const runRecordAsyncData = async (record, context) => {
   }
 }
 
-const prepare = async (url, { cookie } = {}) => {
+const prepare = async (url, { cookie, locale = DEFAULT_LOCALE } = {}) => {
   const { app, router, stores } = await createApp({ ssr: true })
+  stores.locale.set(locale)
 
   await restoreSession(stores, cookie)
 

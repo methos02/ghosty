@@ -41,6 +41,14 @@ const updateEmail = async formData => {
   }))
 }
 
+const updateLocale = async locale => {
+  const response = await AccountRepository.updateLocale({
+    body: AccountDto.toUpdateLocale(locale),
+  })
+
+  return controllerResponseHelper.buildResponse(response)
+}
+
 const updateNotifications = async formData => {
   const response = await AccountRepository.updateNotifications({
     body: AccountDto.toUpdateNotifications(formData),
@@ -77,6 +85,7 @@ export const AccountController = {
   deleteAvatar,
   destroy,
   updateEmail,
+  updateLocale,
   updateNotifications,
   updatePassword,
   updateProfile,

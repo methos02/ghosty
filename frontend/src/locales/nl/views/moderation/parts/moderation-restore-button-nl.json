@@ -1,0 +1,7 @@
+{
+  "moderation_restore_button": {
+    "restore": "Herstellen",
+    "confirm": "De inhoud wordt weer zichtbaar zoals vóór de beslissing. Eventuele sancties blijven van kracht.",
+    "restored": "Inhoud hersteld."
+  }
+}

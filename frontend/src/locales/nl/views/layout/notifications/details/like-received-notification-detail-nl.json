@@ -1,0 +1,13 @@
+{
+  "like_received_notification_detail": {
+    "supports": {
+      "one": "“{title}” kreeg {count} steunbetuiging sinds je laatste bezoek",
+      "many": "“{title}” kreeg {count} steunbetuigingen sinds je laatste bezoek"
+    },
+    "last_reader": "Laatste steunbetuiging: {author}",
+    "cover_supports": {
+      "one": "Je cover van “{title}” kreeg {count} steunbetuiging sinds je laatste bezoek",
+      "many": "Je cover van “{title}” kreeg {count} steunbetuigingen sinds je laatste bezoek"
+    }
+  }
+}

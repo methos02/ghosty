@@ -1,0 +1,9 @@
+{
+  "comment_fields": {
+    "content": "Jouw reactie",
+    "placeholder": "Je indruk, een opmerking, een ontdekte inconsistentie…",
+    "spoiler": "Bevat een spoiler",
+    "error_content_required": "De reactie mag niet leeg zijn",
+    "error_content_size_max": "De reactie is te lang"
+  }
+}

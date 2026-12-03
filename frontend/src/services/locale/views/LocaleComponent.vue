@@ -2,22 +2,23 @@
 import Dropdown from '@/components/DropdownComponent.vue'
 import { ConfigLoader } from '@/config/config-loader.js'
 import { ref } from 'vue'
-import { useI18n } from 'vue-i18n'
-import { t } from '@/services/shortcuts/services-shortcut.js'
-import { localeFunctions } from '@/services/locale/src/locale-functions.js'
-import { localeStore } from '@/services/locale/src/locale-store.js'
+import { locale, t } from '@/services/shortcuts/services-shortcut.js'
+import { useAuthStore } from '@/services/auth/src/auth-store.js'
+import { AccountController } from '@/apis/account/controllers/account-controller.js'
 
 const locales = ConfigLoader.find('locales', {})
 const dropdown = ref()
-const { locale } = useI18n({ useScope: 'global' })
+const authStore = useAuthStore()
 
-const changeLocale = async new_locale => {
-  localeStore.set(new_locale)
-  globalThis.dispatchEvent(new CustomEvent('locale-changed', { detail: new_locale }))
-
-  await localeFunctions.loadLocaleMessages(new_locale)
-  locale.value = new_locale
+const changeLocale = async newLocale => {
   dropdown.value.hide()
+  await locale.switchTo(newLocale)
+
+  if (!authStore.isAuthenticated.value) {
+    return
+  }
+
+  await AccountController.updateLocale(newLocale)
 }
 </script>
 
@@ -33,7 +34,7 @@ const changeLocale = async new_locale => {
         type="button"
         class="p-10 radius-5 bg-primary-300-hover pointer color-neutral-100 fw-2rem"
       >
-        {{ locale.toUpperCase() }}
+        {{ locale.current().toUpperCase() }}
         <i class="fa-solid fa-chevron-down ml-10"></i>
       </button>
     </template>
@@ -46,13 +47,10 @@ const changeLocale = async new_locale => {
           <button
             :id="`local-change-${initial}`"
             type="button"
+            :aria-label="t('locale.lang_change', { lang })"
             @click="changeLocale(initial)"
             class="pointer d-flex a-center g-10 w-100 link-bg py-5 px-10"
           >
-            <img
-              :src="`/images/vuemann/${initial}.png`"
-              :alt="t('locale.lang_change', { lang })"
-            />
             <span>{{ lang }}</span>
           </button>
         </li>

@@ -1,0 +1,9 @@
+{
+  "moderation_sanction_history": {
+    "title": "Sancties van de auteur",
+    "empty": "Geen sancties voor deze auteur.",
+    "given_on": "Op {date}",
+    "permanent": "Definitief",
+    "until": "Tot {date}"
+  }
+}

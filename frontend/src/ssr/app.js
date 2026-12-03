@@ -9,6 +9,7 @@ import { routerPlugin, ROUTER_KEY } from '@/services/router/src/router-plugin.js
 import { flashPlugin } from '@/services/flash/src/flash-plugin.js'
 import { releasePlugin } from '@/services/release/src/release-plugin.js'
 import { setClientAuthStore } from '@/services/auth/src/auth-store.js'
+import { setClientLocaleStore } from '@/services/locale/src/locale-store.js'
 
 export const createApp = async ({ ssr = false, initialState } = {}) => {
   servicesBoot.bootServicesOnce()
@@ -20,6 +21,7 @@ export const createApp = async ({ ssr = false, initialState } = {}) => {
 
   if (!ssr) {
     setClientAuthStore(stores.auth)
+    setClientLocaleStore(stores.locale)
   }
 
   const router = routerPlugin.createAppRouter({ ssr })

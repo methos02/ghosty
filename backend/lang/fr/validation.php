@@ -11,6 +11,9 @@ return [
             'required' => 'Le pseudo est obligatoire',
             'min' => 'Le pseudo doit contenir au moins :min caractères',
         ],
+        'locale' => [
+            'in' => 'Cette langue n\'est pas proposée',
+        ],
         'notifications_enabled' => [
             'boolean' => 'Le choix des notifications doit valoir vrai ou faux',
         ],

@@ -2,15 +2,14 @@
   "field_required": "Dit veld is verplicht",
   "field_invalid": "Dit veld is ongeldig",
   "field_in": "De waarde moet in de lijst {options} staan",
-  "field_min": "De waarde moet minimaal {min} zijn",
-  "field_max": "De waarde mag maximaal {max} zijn",
+  "field_min": "De waarde moet minstens {min} zijn",
+  "field_max": "De waarde mag hoogstens {max} zijn",
   "date_invalid": "De datum is ongeldig",
   "date_not_past": "Deze datum moet in het verleden liggen",
   "date_not_futur": "Deze datum moet in de toekomst liggen",
-  "field_size_equal": "De grootte van dit veld moet {size} zijn",
-  "field_size_min": "De grootte van dit veld moet minimaal {size} zijn",
-  "field_size_max": "De grootte van dit veld mag maximaal {size} zijn",
-  "field_email": "Het e-mailadres is niet geldig",
-
-  "error_input_search_min": "Uw zoekopdracht moet minstens {length} tekens lang zijn"
+  "field_size_equal": "De lengte van dit veld moet {size} zijn",
+  "field_size_min": "De lengte van dit veld moet minstens {size} zijn",
+  "field_size_max": "De lengte van dit veld mag hoogstens {size} zijn",
+  "field_email": "Het e-mailadres is ongeldig",
+  "error_input_search_min": "Je zoekopdracht moet minstens {length} tekens bevatten"
 }

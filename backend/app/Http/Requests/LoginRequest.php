@@ -28,8 +28,8 @@ final class LoginRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'identifier.required' => 'Le pseudo ou l\'email est obligatoire',
-            'password.required' => 'Le mot de passe est obligatoire',
+            'identifier.required' => __('auth.identifier_required'),
+            'password.required' => __('auth.password_required'),
         ];
     }
 }

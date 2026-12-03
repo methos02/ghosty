@@ -1,0 +1,10 @@
+{
+  "reading_settings": {
+    "toggle": "Weergaveopties",
+    "night_mode": "Leesmodus",
+    "print": "Afdrukken",
+    "width": "Tekstbreedte",
+    "font_size": "Tekengrootte",
+    "font_family": "Lettertype"
+  }
+}

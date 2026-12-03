@@ -1,0 +1,7 @@
+{
+  "report_processed_notification_detail": {
+    "dismissed": "Een moderator heeft de inhoud nagekeken en geen inbreuk op de regels van Ghosty vastgesteld.",
+    "acted": "Een moderator heeft de inhoud nagekeken en een beslissing genomen. Bedankt voor je waakzaamheid.",
+    "anonymous": "De auteur van de inhoud weet niet wie de melding heeft gedaan."
+  }
+}

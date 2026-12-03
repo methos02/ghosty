@@ -1,0 +1,12 @@
+{
+  "profile_statistics": {
+    "reads": "Keer gelezen",
+    "likes": "Ontvangen steunbetuigingen",
+    "received_continuations": "Vervolgen geschreven door anderen",
+    "contributions": "Bijdragen",
+    "novels": "Geen romans | 1 roman | {count} romans",
+    "chapters": "Geen hoofdstukken | 1 hoofdstuk | {count} hoofdstukken",
+    "covers": "Geen covers | 1 cover | {count} covers",
+    "official_covers": "Geen officiële | waarvan 1 officiële | waarvan {count} officiële"
+  }
+}

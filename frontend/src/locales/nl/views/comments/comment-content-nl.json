@@ -1,0 +1,12 @@
+{
+  "comment_content": {
+    "deleted_comment": "Reactie verwijderd",
+    "hidden_comment": "Reactie verborgen door de moderatie",
+    "report": "Melden",
+    "reveal_spoiler": "Deze reactie bevat een spoiler: tonen",
+    "reply": "Antwoorden",
+    "delete": "Verwijderen",
+    "delete_confirm": "Deze reactie verwijderen? De tekst wordt definitief gewist.",
+    "deleted": "Reactie verwijderd"
+  }
+}

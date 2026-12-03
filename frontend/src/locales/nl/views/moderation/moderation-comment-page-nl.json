@@ -1,0 +1,9 @@
+{
+  "moderation_comment_page": {
+    "title": "Reactie van {author}",
+    "on_chapter": "Bij « {chapter} » · {novel}",
+    "on_novel": "Bij de roman {novel}",
+    "hidden": "Deze reactie is verborgen door de moderatie.",
+    "deleted": "Deze reactie is verwijderd door de auteur."
+  }
+}

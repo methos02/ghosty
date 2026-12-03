@@ -1,0 +1,24 @@
+{
+  "chapter_manage": {
+    "title_write": "Een vervolg voorstellen",
+    "title_edit": "Verder schrijven",
+    "subtitle": "Je vervolg komt bij de andere voorstellen: geen enkel voorstel schakelt de vorige uit.",
+    "continuing": "Je schrijft verder op",
+    "published_warning": "Dit hoofdstuk is gepubliceerd: het is gelezen en heeft misschien al een vervolg. Alleen spelfouten kunnen nog worden verbeterd.",
+    "single_correction": "Je mag maar één keer corrigeren: zodra de correctie is opgeslagen, kan dit hoofdstuk niet meer worden aangepast.",
+    "correction_spent": "Dit hoofdstuk kan niet meer worden gecorrigeerd: de correctie is al gebruikt, of de termijn van 48 u is verstreken.",
+    "words_remaining": "Je kunt nog {remaining} van de {allowance} woorden aanpassen.",
+    "words_exceeded": "Je overschrijdt de {allowance} woorden die je mag aanpassen: de correctie wordt geweigerd.",
+    "save_correction": "Correctie opslaan",
+    "confirm_correction": "Weet je zeker dat je deze correctie wilt opslaan?\nDaarna kan dit hoofdstuk niet meer worden aangepast.",
+    "chapter_title": "Titel van het hoofdstuk",
+    "save_draft": "Concept",
+    "submit": "Publiceren",
+    "error_title_required": "De titel van het hoofdstuk is verplicht",
+    "error_title_size_min": "De titel moet minstens :size tekens bevatten",
+    "error_title_size_max": "De titel mag niet langer zijn dan :size tekens",
+    "error_content_required": "De tekst van het hoofdstuk is verplicht",
+    "error_summary_required": "De samenvatting van het hoofdstuk is verplicht",
+    "error_summary_size_max": "De samenvatting mag niet langer zijn dan :size tekens"
+  }
+}

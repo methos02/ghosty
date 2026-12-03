@@ -1,0 +1,6 @@
+{
+  "main_branch_gained_notification": {
+    "one": "“{title}” komt in de hoofdtak van {novel}",
+    "many": "{count} van je hoofdstukken komen in de hoofdtak van {novel}"
+  }
+}

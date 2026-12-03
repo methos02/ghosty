@@ -1,0 +1,26 @@
+{
+  "account_notifications_section": {
+    "title": "Notificaties",
+    "all": "Notificaties ontvangen",
+    "groups": {
+      "CHAPTERS": "Mijn hoofdstukken",
+      "CONTRIBUTIONS": "Mijn bijdragen",
+      "FOLLOWS": "Wat ik volg",
+      "REPORTS": "Mijn meldingen"
+    },
+    "types": {
+      "chapter_continued": "Nieuw vervolg",
+      "main_branch_gained": "Opgenomen in de hoofdtak",
+      "main_branch_lost": "Uit de hoofdtak gevallen",
+      "like_received": "Ontvangen steunbetuigingen",
+      "comment_received": "Ontvangen reacties",
+      "comment_replied": "Antwoorden op mijn reacties",
+      "cover_selected": "Cover werd officieel",
+      "followed_branch_extended": "Nieuwe hoofdstukken in een gevolgde tak",
+      "report_processed": "Melding behandeld"
+    },
+    "always_sent": "Je wordt altijd verwittigd wanneer de moderatie een van je bijdragen verwijdert.",
+    "save": "Notificaties opslaan",
+    "saved": "Je notificatievoorkeuren zijn opgeslagen."
+  }
+}

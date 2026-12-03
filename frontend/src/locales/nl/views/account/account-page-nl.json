@@ -1,0 +1,11 @@
+{
+  "account_page": {
+    "title": "Mijn profiel",
+    "public_profile": "Mijn openbare profiel bekijken",
+    "tabs": {
+      "account-profile": "Profiel",
+      "account-security": "Beveiliging",
+      "account-statistics": "Statistieken"
+    }
+  }
+}

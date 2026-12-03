@@ -1,0 +1,18 @@
+{
+  "notification_sanction": {
+    "warning": "Je krijgt een waarschuwing van de moderatie.",
+    "reason": "Reden: {reason}",
+    "write_ban": {
+      "until": "Je kunt tot {date} niet meer schrijven of publiceren.",
+      "permanent": "Je kunt niet meer schrijven of publiceren."
+    },
+    "comment_ban": {
+      "until": "Je kunt tot {date} niet meer reageren.",
+      "permanent": "Je kunt niet meer reageren."
+    },
+    "account_ban": {
+      "until": "Je account is geschorst tot {date}.",
+      "permanent": "Je account is definitief geschorst."
+    }
+  }
+}

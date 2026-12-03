@@ -1,0 +1,12 @@
+{
+  "cover_image_field": {
+    "choose": "Een afbeelding kiezen",
+    "drop": "of sleep ze hierheen",
+    "processing": "Afbeelding voorbereiden…",
+    "preview": "Voorbeeld van de cover",
+    "crop": "Bijsnijden",
+    "change": "Andere afbeelding",
+    "error_unreadable": "Dit bestand is geen leesbare afbeelding.",
+    "error_too_small": "De afbeelding is te klein: ze moet minstens 800 pixels breed zijn na het bijsnijden tot 16/9."
+  }
+}

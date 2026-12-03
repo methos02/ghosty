@@ -1,4 +1,5 @@
 import { createAuthStore, AUTH_STORE_KEY } from '@/services/auth/src/auth-store.js'
+import { createLocaleStore, LOCALE_STORE_KEY } from '@/services/locale/src/locale-store.js'
 import { createNovelStore, NOVEL_STORE_KEY } from '@/core-vue/stores/novels/novel-store.js'
 import { createChapterStore, CHAPTER_STORE_KEY } from '@/core-vue/stores/chapters/chapter-store.js'
 import { createReadingStore, READING_STORE_KEY } from '@/core-vue/stores/chapters/reading-store.js'
@@ -18,6 +19,11 @@ const STORE_ENTRIES = [
     name: 'auth',
     key: AUTH_STORE_KEY,
     create: createAuthStore,
+  },
+  {
+    name: 'locale',
+    key: LOCALE_STORE_KEY,
+    create: createLocaleStore,
   },
   {
     name: 'novel',

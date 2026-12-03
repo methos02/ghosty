@@ -1,31 +1,16 @@
 import { localeFunctions } from '@/services/locale/src/locale-functions.js'
-import { localeStore } from '@/services/locale/src/locale-store.js'
-import { ssrStorage } from '@/core/helpers/ssr-storage.js'
 
 const state = {
-  translaterPromise: undefined,
+  translater: undefined,
 }
 
 export const localePlugin = async () => {
-  if (state.translaterPromise === undefined) {
-    state.translaterPromise = internals.setupTranslater()
-  }
-  const translater = await state.translaterPromise
+  state.translater ??= localeFunctions.init()
+  await localeFunctions.ensureLocaleMessages(localeFunctions.currentLocale())
 
   return {
     install(app) {
-      app.use(translater)
+      app.use(state.translater)
     },
   }
-}
-
-const setupTranslater = async () => {
-  const savedLocale = ssrStorage.getItem('locale') || 'fr'
-  localeStore.set(savedLocale)
-  await localeFunctions.init(savedLocale)
-  return localeFunctions.getTranslater()
-}
-
-export const internals = {
-  setupTranslater,
 }

@@ -1,0 +1,21 @@
+{
+  "profile_page": {
+    "head_title": "Profiel van {username}",
+    "not_found": "Dit profiel bestaat niet.",
+    "renamed": "De gebruikersnaam van dit account is gewijzigd.",
+    "member_since": "Lid sinds {date}",
+    "report": "Dit account melden",
+    "roles": {
+      "author": "Auteur",
+      "illustrator": "Illustrator",
+      "moderator": "Moderator",
+      "admin": "Beheerder"
+    },
+    "tabs": {
+      "profile": "Romans",
+      "profile-chapters": "Hoofdstukken",
+      "profile-branches": "Takken",
+      "profile-covers": "Covers"
+    }
+  }
+}

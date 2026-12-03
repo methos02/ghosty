@@ -1,0 +1,10 @@
+{
+  "like_received_notification": {
+    "one": "{author} steunde “{title}”",
+    "many": "{count} lezers steunden “{title}”",
+    "cover": {
+      "one": "{author} steunde je cover van “{title}”",
+      "many": "{count} lezers steunden je cover van “{title}”"
+    }
+  }
+}

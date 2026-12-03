@@ -1,0 +1,16 @@
+{
+  "header": {
+    "menu_open": "Menu openen",
+    "menu_close": "Menu sluiten",
+    "profile": "Mijn profiel",
+    "create_novel": "Een roman maken",
+    "drafts": "Mijn concepten",
+    "readings": "Mijn leesgeschiedenis",
+    "favorites": "Mijn favorieten",
+    "login": "Inloggen",
+    "register": "Registreren",
+    "logout": "Uitloggen",
+    "moderation": "Moderatie",
+    "metrics": "Indicatoren"
+  }
+}

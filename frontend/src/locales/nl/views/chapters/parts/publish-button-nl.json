@@ -1,0 +1,9 @@
+{
+  "publish_button": {
+    "title": "Dit hoofdstuk publiceren?",
+    "after": "Na publicatie:",
+    "corrections": "Beschikbare correcties: 1",
+    "delay": "Termijn: 48 u",
+    "max_words": "Maximaal aantal woorden: {allowance}"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "report_dialog": {
+    "title_chapter": "„{chapter}” melden",
+    "title_comment": "De reactie van {author} melden",
+    "intro_chapter": "Een moderator leest dit hoofdstuk opnieuw na. De melding blijft anoniem voor de auteur.",
+    "intro_comment": "Een moderator leest deze reactie opnieuw na. De melding blijft anoniem voor de auteur ervan.",
+    "reason": "Reden",
+    "description": "Toelichting (optioneel)",
+    "send": "Melding versturen",
+    "sent": "Melding verstuurd, een moderator bekijkt ze.",
+    "already_chapter": "Je hebt dit hoofdstuk al gemeld. Een moderator bekijkt je melding, je hoeft geen tweede te sturen.",
+    "already_comment": "Je hebt deze reactie al gemeld. Een moderator bekijkt je melding, je hoeft geen tweede te sturen.",
+    "close": "Sluiten",
+    "error_send": "De melding kon niet verstuurd worden.",
+    "error_gone": "Deze inhoud bestaat niet meer of is al verwijderd.",
+    "error_reason_required": "Kies een reden voor de melding.",
+    "error_description_size_max": "De toelichting is te lang.",
+    "title_cover": "De cover van {author} melden",
+    "intro_cover": "Een moderator bekijkt deze cover opnieuw. De melding blijft anoniem voor de auteur ervan.",
+    "already_cover": "Je hebt deze cover al gemeld. Een moderator bekijkt je melding, je hoeft geen tweede te sturen.",
+    "title_user": "{username} melden",
+    "intro_user": "Een moderator bekijkt het gedrag van dit account. De melding blijft anoniem voor de gemelde persoon.",
+    "already_user": "Je hebt dit account al gemeld. Een moderator bekijkt je melding, je hoeft geen tweede te sturen."
+  }
+}

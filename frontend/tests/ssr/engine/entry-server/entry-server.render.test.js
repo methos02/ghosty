@@ -9,7 +9,7 @@ import { controllerSuccess, controllerError } from '&/utils/helpers/controller-r
 describe('entry-server', () => {
   describe('render', () => {
     afterEach(() => {
-      vi.restoreAllMocks()
+      vi.clearAllMocks()
     })
 
     it('sends the browser the state of the stores preloaded for the page', async () => {
@@ -29,6 +29,14 @@ describe('entry-server', () => {
       const rendered = await render(`/novels/${novelSeeder.getNovelApi().slug}`)
 
       expect(rendered.statusCode).toBe(STATUS.NOT_FOUND)
+    })
+
+    it('renders the page in the language negotiated for the visitor', async () => {
+      const rendered = await render('/', { locale: 'nl' })
+
+      expect(rendered.html).toContain('Inloggen')
+      expect(rendered.html).not.toContain('Connexion')
+      expect(rendered.state.locale.current).toBe('nl')
     })
 
     it('does not leak the novel of a previous visitor into the next render', async () => {

@@ -1,0 +1,6 @@
+{
+  "followed_branch_extended_notification": {
+    "one": "Een tak die je volgt in {novel} gaat verder met “{title}”",
+    "many": "{count} nieuwe hoofdstukken verlengen de takken die je volgt in {novel}"
+  }
+}

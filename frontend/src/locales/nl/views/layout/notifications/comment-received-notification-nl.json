@@ -1,0 +1,10 @@
+{
+  "comment_received_notification": {
+    "one": "{author} reageerde op “{title}”",
+    "many": "{count} nieuwe reacties op “{title}”",
+    "cover": {
+      "one": "{author} reageerde op je cover van “{title}”",
+      "many": "{count} nieuwe reacties op je cover van “{title}”"
+    }
+  }
+}

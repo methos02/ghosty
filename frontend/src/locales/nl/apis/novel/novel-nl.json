@@ -1,0 +1,15 @@
+{
+  "novel": {
+    "loading": "Romans laden...",
+    "chapter_loading": "Hoofdstuk laden...",
+    "error_load": "Fout bij het laden van de romans",
+    "empty": "Geen romans beschikbaar",
+    "load_more": "Meer laden",
+    "no_more": "Je hebt alle beschikbare romans gezien",
+    "read_chapter": "Dit hoofdstuk lezen",
+    "comments": "Reacties",
+    "back_to_novel": "Terug naar de roman",
+    "chapter_summary": "Samenvatting — {chapter}",
+    "covers": "Covers"
+  }
+}

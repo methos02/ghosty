@@ -1,0 +1,7 @@
+{
+  "resume_reading_list": {
+    "empty": "Je bent nog aan geen enkele roman begonnen.",
+    "stopped_at": "Gestopt bij „{title}”, op {date}",
+    "resume": "Verder lezen"
+  }
+}

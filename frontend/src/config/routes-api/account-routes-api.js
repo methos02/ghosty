@@ -14,6 +14,11 @@ export const accountRoutesApi = {
     method: 'put',
     api: 'ghosty',
   },
+  'account.updateLocale': {
+    url: 'v1/me/account/locale',
+    method: 'put',
+    api: 'ghosty',
+  },
   'account.updateEmail': {
     url: 'v1/me/account/email',
     method: 'put',

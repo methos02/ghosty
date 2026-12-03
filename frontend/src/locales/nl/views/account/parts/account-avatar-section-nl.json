@@ -1,0 +1,11 @@
+{
+  "account_avatar_section": {
+    "current": "Jouw avatar",
+    "choose": "Avatar wijzigen",
+    "delete": "Avatar verwijderen",
+    "delete_confirm": "Je avatar verwijderen? Je profiel toont dan het standaardpictogram.",
+    "deleted": "Je avatar is verwijderd.",
+    "error_unreadable": "Dit bestand is geen leesbare afbeelding.",
+    "error_too_small": "De afbeelding is te klein: ze moet minstens 200 pixels breed zijn na het bijsnijden tot een vierkant."
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "profile_chapter_item": {
+    "novel": "In „{novel}”, gepubliceerd op {date}",
+    "reads": "Geen keer gelezen | 1 keer gelezen | {count} keer gelezen",
+    "continuations": "Geen vervolg | 1 vervolg | {count} vervolgen"
+  }
+}

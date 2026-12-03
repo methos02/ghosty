@@ -1,19 +1,21 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, afterEach } from 'vitest'
 import { localeService } from '@/services/locale/locale-service.js'
+import { localeFunctions } from '@/services/locale/src/locale-functions.js'
 
 describe('locale-service', () => {
-  describe('getCurrentLocale', () => {
-    it('returns the stored locale', () => {
-      localStorage.setItem('locale', 'en')
+  afterEach(() => {
+    localeFunctions.setLocaleSource(undefined)
+  })
 
-      expect(localeService.getCurrentLocale()).toBe('en')
+  describe('getCurrentLocale', () => {
+    it('returns the language active in the browser', () => {
+      expect(localeService.getCurrentLocale()).toBe('fr')
     })
 
-    it('falls back to "fr" and stores it when none is set', () => {
-      localStorage.removeItem('locale')
+    it('returns the language of the request being rendered on the server', () => {
+      localeFunctions.setLocaleSource(() => 'nl')
 
-      expect(localeService.getCurrentLocale()).toBe('fr')
-      expect(localStorage.getItem('locale')).toBe('fr')
+      expect(localeService.getCurrentLocale()).toBe('nl')
     })
   })
 })

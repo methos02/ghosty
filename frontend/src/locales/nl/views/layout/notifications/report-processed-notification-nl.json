@@ -1,0 +1,21 @@
+{
+  "report_processed_notification": {
+    "chapter": {
+      "dismissed": "Je melding over “{title}” is onderzocht: geen inbreuk vastgesteld",
+      "hidden": "Je melding over “{title}” is behandeld: het hoofdstuk is verborgen",
+      "passage_removed": "Je melding over “{title}” is behandeld: de betrokken passage is verwijderd"
+    },
+    "comment": {
+      "dismissed": "Je melding over een reactie bij “{title}” is onderzocht: geen inbreuk vastgesteld",
+      "hidden": "Je melding over een reactie bij “{title}” is behandeld: de reactie is verborgen"
+    },
+    "cover": {
+      "dismissed": "Je melding over een cover van “{title}” is onderzocht: geen inbreuk vastgesteld",
+      "hidden": "Je melding over een cover van “{title}” is behandeld: de cover is verborgen"
+    },
+    "user": {
+      "dismissed": "Je melding over het account {username} is onderzocht: geen inbreuk vastgesteld",
+      "sanctioned": "Je melding over het account {username} is behandeld: het account heeft een sanctie gekregen"
+    }
+  }
+}

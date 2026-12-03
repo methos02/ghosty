@@ -1,0 +1,7 @@
+{
+  "moderation_report_list": {
+    "title": "Geen meldingen | 1 melding | {count} meldingen",
+    "pending": "In afwachting",
+    "reported_by": "Door {reporter}, op {date}"
+  }
+}

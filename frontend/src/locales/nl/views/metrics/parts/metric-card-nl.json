@@ -1,0 +1,48 @@
+{
+  "metric_card": {
+    "out_of": "op {total}",
+    "rate": "{rate} %",
+    "metrics": {
+      "returning_readers": {
+        "label": "Terugkerende lezers",
+        "description": "Lezers die op minstens twee verschillende dagen van de periode nieuwe hoofdstukken ontdekten, onder de actieve lezers."
+      },
+      "returning_authors": {
+        "label": "Auteurs die opnieuw publiceren",
+        "description": "Auteurs die tijdens de periode een hoofdstuk publiceerden dat niet hun eerste bijdrage was, onder de auteurs die publiceerden."
+      },
+      "continued_continuations": {
+        "label": "Voortgezette vervolgen",
+        "description": "Vervolgen gepubliceerd tijdens de periode die zelf al een vervolg kregen."
+      },
+      "active_branches": {
+        "label": "Actieve takken",
+        "description": "Takken die tijdens de periode een nieuw vervolg kregen, onder alle takken."
+      },
+      "alternate_branch_readers": {
+        "label": "Lezers die verkennen",
+        "description": "Lezers die minstens één hoofdstuk buiten de hoofdtak lazen, onder de actieve lezers."
+      },
+      "branch_followers": {
+        "label": "Mensen die een tak volgen",
+        "description": "Accounts die vandaag minstens één tak volgen."
+      },
+      "completed_readings": {
+        "label": "Tot het einde gelezen",
+        "description": "Leesbeurten van een roman die het einde van een tak bereikten, onder de romans die tijdens de periode begonnen werden."
+      },
+      "comments": {
+        "label": "Reacties",
+        "description": "Reacties geschreven tijdens de periode."
+      },
+      "likes": {
+        "label": "Steunbetuigingen",
+        "description": "Steunbetuigingen gegeven tijdens de periode en nog steeds actief."
+      },
+      "inactive_continuations": {
+        "label": "Vervolgen zonder interactie",
+        "description": "Vervolgen die al meer dan {days} dagen gepubliceerd zijn zonder steunbetuiging, reactie of vervolg. Ze blijven gepubliceerd."
+      }
+    }
+  }
+}

@@ -19,6 +19,7 @@ return new class extends Migration
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
             $table->json('roles');
+            $table->string('locale', 5)->default('fr');
             $table->string('avatar')->nullable();
             $table->boolean('notifications_enabled')->default(true);
             $table->json('disabled_notification_types')->nullable();

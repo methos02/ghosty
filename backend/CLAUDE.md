@@ -36,6 +36,7 @@ Les décisions structurantes sont dans les ADR :
 | [ADR-22](memory-bank/decisions/ADR-22-hebergement-sur-un-vps-unique.md) | **Un seul VPS** pour le front SSR et l'API ; dev sur `dev.ghosty.fr` / `api.dev.ghosty.fr` ; mises à jour par `make deploy_dev` / `make deploy_prod` |
 | [ADR-23](memory-bank/decisions/ADR-23-conteneurs-docker-sur-le-vps.md) | **Dev et prod en projets Docker Compose** isolés (MySQL, limites mémoire) derrière un Caddy commun ; images construites par GitHub Actions sur GHCR ; Laravel fait confiance aux proxies des plages privées |
 | [ADR-24](memory-bank/decisions/ADR-24-dev-reserve-aux-admins.md) | **Dev réservé aux admins** (`ADMINS_ONLY`) : un admin qui se connecte reçoit un laissez-passer `ghosty_dev_access` (15 min d'inactivité, survit à la déconnexion) ; `DevAccessGateMiddleware` côté API + middleware Express du SSR vers `/portail` sans lui ; mot de passe admin `GHOSTY_SEED_PASSWORD` hors dépôt, `password` pour les autres comptes de démo ; `--reset` sème toute la démo |
+| [ADR-25](memory-bank/decisions/ADR-25-langue-neerlandaise.md) | **Néerlandais** : langue choisie dans le cookie `ghosty_locale` (sinon `Accept-Language`), traduction par requête au SSR (`AsyncLocalStorage`), `SetRequestLocaleMiddleware` côté API, préférence `users.locale` (`HasLocalePreference`) ; toute clé s'écrit dans `lang/fr` **et** `lang/nl` |
 
 Plan de livraison par lots : [ghosty-mvp-plan.md](../ghosty-mvp-plan.md).
 
@@ -178,6 +179,7 @@ email VARCHAR UNIQUE
 password VARCHAR                    -- Bcrypt (pas SHA1!)
 email_verified_at TIMESTAMP
 roles JSON                          -- cumulables : reader, author, illustrator, moderator, admin
+locale VARCHAR(5) DEFAULT 'fr'      -- langue préférée (e-mails, notifications), ADR-25
 avatar VARCHAR NULLABLE             -- disque public, avatars/{user_id}/
 notifications_enabled BOOLEAN           -- interrupteur général (ADR-20)
 disabled_notification_types JSON NULLABLE  -- types coupés un à un ; content_moderated jamais coupable

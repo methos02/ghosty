@@ -1,0 +1,8 @@
+{
+  "content_moderated_notification_detail": {
+    "hidden": "De inhoud is niet langer zichtbaar voor lezers.",
+    "passage_removed": "De betrokken passage is vervangen door de vermelding “passage verwijderd door de moderatie”. De rest van de tekst blijft ongewijzigd.",
+    "dismissed": "De inhoud blijft online.",
+    "sanctioned": "Je inhoud blijft online; de sanctie geldt voor je account."
+  }
+}

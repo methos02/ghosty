@@ -8,6 +8,7 @@ use App\Helpers\TokenCookieSettingsHelper;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\DeleteAccountRequest;
 use App\Http\Requests\UpdateEmailRequest;
+use App\Http\Requests\UpdateLocaleRequest;
 use App\Http\Requests\UpdateNotificationPreferencesRequest;
 use App\Http\Requests\UpdatePasswordRequest;
 use App\Http\Requests\UpdateProfileRequest;
@@ -51,6 +52,13 @@ class AccountController extends Controller
         $user = $this->accountService->updateNotificationPreferences($this->user($request), NotificationPreferencesDTO::fromRequest($request));
 
         return new UserResource($user);
+    }
+
+    public function updateLocale(UpdateLocaleRequest $request): Response
+    {
+        $this->usersR->update($this->user($request), ['locale' => $request->string('locale')->toString()]);
+
+        return response()->noContent();
     }
 
     public function updateEmail(UpdateEmailRequest $request): UserResource

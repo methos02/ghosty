@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api\V1;
 
+use App\DTO\UserDTO;
 use App\Helpers\TokenCookieSettingsHelper;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\LoginRequest;
@@ -12,6 +13,7 @@ use App\Models\User;
 use App\Repositories\UserRepository;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\ValidationException;
@@ -29,10 +31,9 @@ class AuthController extends Controller
     public function register(RegisterRequest $request): JsonResponse
     {
         $user = $this->usersR->create([
-            'username' => $request->username,
-            'email' => $request->email,
-            'password' => Hash::make($request->string('password')->toString()),
+            ...UserDTO::fromRequest($request)->attributes(),
             'roles' => [User::ROLE_READER],
+            'locale' => App::getLocale(),
         ]);
 
         return $this->authenticated($user, 201);
@@ -46,7 +47,7 @@ class AuthController extends Controller
 
         if (! $user || ! Hash::check($request->string('password')->toString(), $user->password)) {
             throw ValidationException::withMessages([
-                'identifier' => ['Pseudo, e-mail ou mot de passe incorrect'],
+                'identifier' => [__('auth.failed')],
             ]);
         }
 
@@ -82,7 +83,7 @@ class AuthController extends Controller
         $settings = TokenCookieSettingsHelper::fromConfig();
 
         return response()->json([
-            'message' => 'Déconnecté avec succès',
+            'message' => __('auth.logged_out'),
         ])
             ->withCookie($settings->forget($settings->name))
             ->withCookie($settings->forget($settings->sessionName));

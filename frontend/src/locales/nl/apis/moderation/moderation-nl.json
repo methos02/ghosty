@@ -1,0 +1,18 @@
+{
+  "moderation": {
+    "back_to_queue": "Terug naar de moderatiewachtrij",
+    "context": "{novel} · door {author}",
+    "resolutions": {
+      "dismissed": "Meldingen afwijzen",
+      "hidden": "Verbergen",
+      "passage_removed": "Een passage verwijderen",
+      "sanctioned": "Account sanctioneren"
+    },
+    "sanction_types": {
+      "warning": "Waarschuwing",
+      "write_ban": "Schrijfverbod",
+      "comment_ban": "Reactieverbod",
+      "account_ban": "Accountverbanning"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "moderation_cover_page": {
+    "title": "Cover van {author}",
+    "on_novel": "Voorgesteld voor de roman {novel}",
+    "image_alt": "Cover voorgesteld door {author} voor « {novel} »",
+    "like_count": "Geen steunbetuigingen | 1 steunbetuiging | {count} steunbetuigingen",
+    "hidden": "Deze cover is verborgen door de moderatie."
+  }
+}

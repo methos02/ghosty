@@ -103,6 +103,9 @@ return [
         'pass_lifetime_minutes' => 15,
     ],
 
+    /* @see memory-bank/decisions/ADR-25-langue-neerlandaise.md */
+    'locales' => ['fr', 'nl'],
+
     /* @see memory-bank/decisions/ADR-24-dev-reserve-aux-admins.md */
     'seed' => [
         'admin_password' => env('GHOSTY_SEED_PASSWORD') ?: 'password',

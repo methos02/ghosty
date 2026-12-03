@@ -1,0 +1,9 @@
+{
+  "chapter_continued_notification_detail": {
+    "continuations": {
+      "one": "“{title}” kreeg {count} nieuw vervolg",
+      "many": "“{title}” kreeg {count} nieuwe vervolgen"
+    },
+    "latest": "Het meest recente: “{continuation}”, door {author}"
+  }
+}

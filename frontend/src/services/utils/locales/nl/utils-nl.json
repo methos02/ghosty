@@ -1,4 +1,4 @@
 {
-  "error_api_down": "Authenticatie API {api} is niet online",
-  "error_api_instance": "Het door de API {api} geretourneerde exemplaar is ongeldig"
+  "error_api_down": "De authenticatie-API {api} is niet online",
+  "error_api_instance": "De instantie die de api {api} teruggeeft is ongeldig"
 }

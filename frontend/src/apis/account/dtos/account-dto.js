@@ -15,6 +15,10 @@ const toUpdateEmail = formData => {
   }
 }
 
+const toUpdateLocale = locale => {
+  return { locale }
+}
+
 const toUpdateNotifications = formData => {
   return {
     notifications_enabled: OPTIONAL_NOTIFICATION_TYPES.some(type => formData.types[type] === true),
@@ -51,6 +55,7 @@ export const AccountDto = {
   fromUsernameAvailability,
   toDestroy,
   toUpdateEmail,
+  toUpdateLocale,
   toUpdateNotifications,
   toUpdatePassword,
   toUpdateProfile,

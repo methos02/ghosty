@@ -1,0 +1,13 @@
+{
+  "cover_propose_dialog": {
+    "title_propose": "Een cover voorstellen",
+    "title_replace": "Mijn cover vervangen",
+    "replace_warning": "Je nieuwe afbeelding vervangt de huidige. | Je nieuwe afbeelding vervangt de huidige, die haar steunbetuiging verliest. | Je nieuwe afbeelding vervangt de huidige, die haar {count} steunbetuigingen verliest.",
+    "rules": "Eén voorstel per roman. Je kunt de afbeelding bijsnijden voor je ze verstuurt.",
+    "send_propose": "Voorstellen",
+    "send_replace": "Vervangen",
+    "proposed": "Cover voorgesteld.",
+    "replaced": "Cover vervangen.",
+    "error_image_required": "Kies een afbeelding."
+  }
+}

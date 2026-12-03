@@ -1,0 +1,6 @@
+{
+  "moderation_user_page": {
+    "title": "Account van {username}",
+    "member_since": "Lid sinds {date}"
+  }
+}

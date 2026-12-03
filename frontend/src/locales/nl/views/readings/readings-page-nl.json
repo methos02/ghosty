@@ -1,0 +1,10 @@
+{
+  "readings": {
+    "title": "Mijn leesgeschiedenis",
+    "tabs": {
+      "readings": "Verder lezen",
+      "readings-followed": "Gevolgde takken",
+      "readings-history": "Geschiedenis"
+    }
+  }
+}

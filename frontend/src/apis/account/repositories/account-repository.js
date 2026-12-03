@@ -20,6 +20,10 @@ const updateEmail = async options => {
   return await req('account.updateEmail', options)
 }
 
+const updateLocale = async options => {
+  return await req('account.updateLocale', options)
+}
+
 const updateNotifications = async options => {
   return await req('account.updateNotifications', options)
 }
@@ -37,6 +41,7 @@ export const AccountRepository = {
   deleteAvatar,
   destroy,
   updateEmail,
+  updateLocale,
   updateNotifications,
   updatePassword,
   updateProfile,

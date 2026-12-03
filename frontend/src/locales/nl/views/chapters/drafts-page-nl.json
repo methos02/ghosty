@@ -1,0 +1,14 @@
+{
+  "drafts": {
+    "title": "Mijn concepten",
+    "novels": "Romans",
+    "chapters": "Hoofdstukken",
+    "empty": "Geen lopende concepten.",
+    "create_novel": "Een roman maken",
+    "read": "Lezen",
+    "resume": "Hervatten",
+    "discard": "Verwijderen",
+    "discard_novel_question": "Dit concept verwijderen? De roman verdwijnt samen met zijn eerste hoofdstuk.",
+    "discard_chapter_question": "Dit concept verwijderen? De tekst gaat verloren."
+  }
+}

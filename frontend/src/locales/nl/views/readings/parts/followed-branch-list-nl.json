@@ -1,0 +1,9 @@
+{
+  "followed_branch_list": {
+    "empty": "Je volgt geen enkele tak. Volg er een via de leesbalk van een hoofdstuk.",
+    "branch": "„{title}” — door {author}",
+    "novel": "{novel} · gevolgd sinds {date}",
+    "unfollow": "Niet meer volgen",
+    "unfollowed": "Je volgt deze tak niet meer"
+  }
+}

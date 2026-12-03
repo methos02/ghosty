@@ -6,6 +6,8 @@ import LoginDialog from '@/services/auth/views/LoginDialog.vue'
 import RegisterDialog from '@/services/auth/views/RegisterDialog.vue'
 import ChapterSummaryDialog from '@/views/chapters/parts/ChapterSummaryDialog.vue'
 import ReportDialog from '@/views/reports/ReportDialog.vue'
+import LocaleComponent from '@/services/locale/views/LocaleComponent.vue'
+import { ConfigLoader } from '@/config/config-loader.js'
 import { useAuth } from '@/services/auth/src/use-auth.js'
 import { t } from '@/services/shortcuts/services-shortcut.js'
 import { useAuthStore } from '@/services/auth/src/auth-store.js'
@@ -18,6 +20,7 @@ const authDialogs = useAuth()
 const authStore = useAuthStore()
 
 const isMenuOpen = ref(false)
+const hasSeveralLocales = Object.keys(ConfigLoader.find('locales', {})).length > 1
 </script>
 
 <template>
@@ -43,6 +46,7 @@ const isMenuOpen = ref(false)
     </div>
 
     <div class="header-left | d-flex a-center g-25">
+      <LocaleComponent v-if="hasSeveralLocales" />
       <div
         v-if="authStore.isAuthenticated.value"
         class="header-menu | d-flex a-center g-15 color-neutral-100"

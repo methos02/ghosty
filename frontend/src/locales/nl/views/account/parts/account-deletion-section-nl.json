@@ -1,0 +1,9 @@
+{
+  "account_deletion_section": {
+    "title": "Account verwijderen",
+    "warning": "Als je je account verwijdert, worden je persoonlijke gegevens gewist en word je uitgelogd. Je romans, hoofdstukken, covers en reacties blijven gepubliceerd onder de vermelding „Verwijderd account”.",
+    "delete": "Mijn account verwijderen",
+    "confirm": "Je account definitief verwijderen? Dit kan niet ongedaan worden gemaakt: je kunt daarna niet meer inloggen.",
+    "deleted": "Je account is verwijderd."
+  }
+}

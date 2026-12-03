@@ -1,0 +1,9 @@
+{
+  "notification_bell": {
+    "open": "Notificaties | Notificaties, 1 ongelezen | Notificaties, {count} ongelezen",
+    "title": "Notificaties",
+    "read_all": "Alles als gelezen markeren",
+    "see_all": "Alle notificaties bekijken",
+    "empty": "Voorlopig niets nieuws: je vervolgen, steunbetuigingen en hoofdtakken verschijnen hier"
+  }
+}

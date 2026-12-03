@@ -1,23 +1,45 @@
-import { ref, readonly } from 'vue'
-import { ssrStorage } from '@/core/helpers/ssr-storage.js'
+import { ref, readonly, inject, hasInjectionContext } from 'vue'
+import { DEFAULT_LOCALE } from '@/constants/locale-constants.js'
 
-const currentLocale = ref('fr')
+export const LOCALE_STORE_KEY = Symbol('locale-store')
 
-const get = () => {
-  return currentLocale.value
+const state = {
+  clientStore: undefined,
 }
 
-const set = newLocale => {
-  currentLocale.value = newLocale
-  ssrStorage.setItem('locale', newLocale)
+const localeStore = () => {
+  const current = ref(DEFAULT_LOCALE)
+
+  return {
+    current: readonly(current),
+
+    get: () => current.value,
+
+    set: newLocale => {
+      current.value = newLocale
+    },
+
+    serialize: () => ({ current: current.value }),
+
+    hydrate: data => {
+      if (!data) {
+        return
+      }
+      current.value = data.current
+    },
+  }
 }
 
-export const localeStore = {
-  get,
-  set,
+export const createLocaleStore = () => localeStore()
+
+export const setClientLocaleStore = store => {
+  state.clientStore = store
 }
 
-export const useLocaleStore = () => ({
-  currentRef: readonly(currentLocale),
-  localeStore,
-})
+export const useLocaleStore = () => {
+  if (hasInjectionContext()) {
+    return inject(LOCALE_STORE_KEY, state.clientStore)
+  }
+
+  return state.clientStore ?? createLocaleStore()
+}

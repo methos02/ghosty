@@ -1,0 +1,6 @@
+{
+  "chapter_continued_notification": {
+    "one": "{author} schreef “{continuation}”, een vervolg op “{title}”",
+    "many": "{count} nieuwe vervolgen op “{title}”"
+  }
+}

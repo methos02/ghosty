@@ -44,7 +44,7 @@ describe('use-novel-search', () => {
 
       await composable.novelSearch.search('virage')
 
-      expect(list).toHaveBeenCalledWith({ page: 1, search: 'virage', genreId: 3 })
+      expect(list).toHaveBeenCalledWith({ page: 1, search: 'virage', genreId: 3, language: 'fr' })
     })
 
     it('replaces the grid instead of appending to it', async () => {

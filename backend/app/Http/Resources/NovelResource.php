@@ -20,6 +20,7 @@ class NovelResource extends JsonResource
             'id' => $this->id,
             'slug' => $this->slug,
             'title' => $this->title,
+            'language' => $this->language,
             'cover_url' => $this->coverUrl(),
             'is_favorite' => $this->is_favorite,
             'chapters_count' => $this->chapter_count,

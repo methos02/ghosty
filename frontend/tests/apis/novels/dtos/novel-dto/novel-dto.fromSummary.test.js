@@ -12,6 +12,7 @@ describe('novel-dto', () => {
         slug: novelApi.slug,
         title: novelApi.title,
         genreId: novelApi.genre_id,
+        language: novelApi.language,
       })
     })
 
@@ -21,6 +22,7 @@ describe('novel-dto', () => {
         slug: undefined,
         title: undefined,
         genreId: undefined,
+        language: undefined,
       })
     })
   })

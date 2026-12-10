@@ -41,6 +41,7 @@ class ChapterResource extends JsonResource
                 'slug' => $this->novel->slug,
                 'title' => $this->novel->title,
                 'genre_id' => $this->novel->genre_id,
+                'language' => $this->novel->language,
             ]),
             'published_at' => $this->published_at?->toIso8601String(),
             ...$this->detailAttributes(),

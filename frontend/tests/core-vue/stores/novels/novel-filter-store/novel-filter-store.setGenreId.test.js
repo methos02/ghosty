@@ -9,7 +9,7 @@ describe('novel-filter-store', () => {
       store.setSearch('virage')
       store.setGenreId(3)
 
-      expect(store.serialize()).toEqual({ search: 'virage', genreId: 3 })
+      expect(store.serialize()).toEqual({ search: 'virage', genreId: 3, language: undefined })
     })
   })
 })

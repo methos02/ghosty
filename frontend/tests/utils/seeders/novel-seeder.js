@@ -5,6 +5,7 @@ const getNovelApi = (overrides = {}) => ({
   id: 1,
   slug: 'le-roman-fantome',
   title: 'Le Roman Fantôme',
+  language: 'fr',
   cover_url: 'https://example.test/covers/1.jpg',
   is_favorite: false,
   chapters_count: 12,
@@ -47,6 +48,7 @@ const getCreateForm = (overrides = {}) => ({
   novel: {
     title: 'Le Roman Fantôme',
     genreId: 3,
+    language: 'fr',
     ...overrides.novel,
   },
   chapter: {

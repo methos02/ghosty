@@ -4,7 +4,9 @@ namespace App\Http\Controllers\Api\V1;
 
 use App\DTO\ChapterDTO;
 use App\DTO\NovelDTO;
+use App\DTO\NovelFilterDTO;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\NovelFilterRequest;
 use App\Http\Requests\StoreNovelRequest;
 use App\Http\Requests\UpdateNovelRequest;
 use App\Http\Resources\NovelResource;
@@ -13,7 +15,6 @@ use App\Models\User;
 use App\Repositories\NovelRepository;
 use App\Services\NovelService;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
 
 class NovelController extends Controller
 {
@@ -22,12 +23,9 @@ class NovelController extends Controller
         private readonly NovelService $novelService
     ) {}
 
-    public function index(Request $request): JsonResponse
+    public function index(NovelFilterRequest $request): JsonResponse
     {
-        $novels = $this->novelsR->paginate(
-            $request->string('search')->trim()->toString(),
-            $request->filled('genre_id') ? $request->integer('genre_id') : null
-        );
+        $novels = $this->novelsR->paginate(NovelFilterDTO::fromRequest($request));
 
         return response()->json([
             'novels' => NovelResource::collection($novels->items()),

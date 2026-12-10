@@ -29,6 +29,7 @@ class NovelControllerStoreTest extends TestCase
             'novel' => array_replace([
                 'title' => 'Nuit virage',
                 'genre_id' => 1,
+                'language' => 'fr',
             ], $novel),
             'chapter' => array_replace([
                 'title' => 'Le premier virage',
@@ -143,6 +144,31 @@ class NovelControllerStoreTest extends TestCase
         $this->actingAs($author)
             ->postJson($this->route, $this->payload(['genre_id' => 999]))
             ->assertJsonValidationErrors(['novel.genre_id']);
+    }
+
+    #[Test]
+    public function records_the_language_the_novel_is_written_in(): void
+    {
+        $author = User::factory()->create();
+        $genre = Genre::factory()->create();
+
+        $this->actingAs($author)
+            ->postJson($this->route, $this->payload(['genre_id' => $genre->id, 'language' => 'nl']))
+            ->assertCreated()
+            ->assertJsonPath('language', 'nl');
+
+        $this->assertDatabaseHas('novels', ['title' => 'Nuit virage', 'language' => 'nl']);
+    }
+
+    #[Test]
+    public function refuses_a_language_that_is_not_offered(): void
+    {
+        $author = User::factory()->create();
+        $genre = Genre::factory()->create();
+
+        $this->actingAs($author)
+            ->postJson($this->route, $this->payload(['genre_id' => $genre->id, 'language' => 'de']))
+            ->assertJsonValidationErrors(['novel.language' => 'Choisissez la langue du roman parmi celles proposées']);
     }
 
     #[Test]

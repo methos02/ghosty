@@ -22,6 +22,7 @@ class NovelControllerUpdateTest extends TestCase
 
     protected array $datas = [
         'title' => 'Nuit virage',
+        'language' => 'fr',
     ];
 
     protected function setUp(): void
@@ -90,6 +91,17 @@ class NovelControllerUpdateTest extends TestCase
     }
 
     #[Test]
+    public function lets_the_author_change_the_language(): void
+    {
+        $this->actingAs($this->author)
+            ->putJson($this->route(), $this->getDatas(['language' => 'nl']))
+            ->assertOk()
+            ->assertJsonPath('language', 'nl');
+
+        $this->assertSame('nl', $this->novel->refresh()->language);
+    }
+
+    #[Test]
     public function keeps_the_slug_of_a_retitled_novel(): void
     {
         $slug = $this->novel->slug;
@@ -152,5 +164,13 @@ class NovelControllerUpdateTest extends TestCase
         $this->actingAs($this->author)
             ->putJson($this->route(), $this->getDatas(['genre_id' => 999]))
             ->assertJsonValidationErrors(['genre_id']);
+    }
+
+    #[Test]
+    public function refuses_a_language_that_is_not_offered(): void
+    {
+        $this->actingAs($this->author)
+            ->putJson($this->route(), $this->getDatas(['language' => 'de']))
+            ->assertJsonValidationErrors(['language' => 'Choisissez la langue du roman parmi celles proposées']);
     }
 }

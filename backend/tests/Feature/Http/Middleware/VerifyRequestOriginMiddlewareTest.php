@@ -16,7 +16,7 @@ class VerifyRequestOriginMiddlewareTest extends TestCase
     {
         parent::setUp();
 
-        Config::set('cors.allowed_origins', ['https://ghosty.fr']);
+        Config::set('cors.allowed_origins', ['https://ghosty.team']);
         Sanctum::actingAs(User::factory()->create());
     }
 
@@ -32,7 +32,7 @@ class VerifyRequestOriginMiddlewareTest extends TestCase
     #[Test]
     public function accepts_a_write_from_an_allowed_origin(): void
     {
-        $this->withHeader('Origin', 'https://ghosty.fr')
+        $this->withHeader('Origin', 'https://ghosty.team')
             ->patchJson($this->route)
             ->assertOk();
     }
@@ -48,7 +48,7 @@ class VerifyRequestOriginMiddlewareTest extends TestCase
     #[Test]
     public function accepts_a_write_whose_referer_is_allowed_when_the_origin_is_missing(): void
     {
-        $this->withHeader('Referer', 'https://ghosty.fr/novels/la-nuit')
+        $this->withHeader('Referer', 'https://ghosty.team/novels/la-nuit')
             ->patchJson($this->route)
             ->assertOk();
     }

@@ -28,6 +28,7 @@ class Novel extends Model implements Commentable
     protected $fillable = [
         'title',
         'slug',
+        'language',
         'genre_id',
         'author_id',
         'cover_url',

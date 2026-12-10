@@ -4,6 +4,7 @@ import { cookieHelper } from '@/core/helpers/cookie-helper.js'
 import { LOCALE_COOKIE, LOCALE_COOKIE_MAX_AGE_SECONDS } from '@/constants/locale-constants.js'
 import { flash } from '@/services/shortcuts/services-shortcut.js'
 import { utilsH } from '@/core/helpers/utils-helper.js'
+import { ConfigLoader } from '@/config/config-loader.js'
 
 const MAX_PARTS = 2
 
@@ -28,8 +29,14 @@ const switchLocale = async newLocale => {
   document.documentElement.lang = newLocale
 }
 
+const offeredLocales = () => ConfigLoader.find('locales', {})
+
+const isMultilingual = () => Object.keys(offeredLocales()).length > 1
+
 export const localeService = {
-  getCurrentLocale : localeFunctions.currentLocale,
+  getCurrentLocale: localeFunctions.currentLocale,
+  offeredLocales,
+  isMultilingual,
   setLocaleSource: localeFunctions.setLocaleSource,
   switchLocale,
   t,

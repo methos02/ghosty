@@ -962,5 +962,126 @@
                 }
             ]
         }
+    },
+    {
+        "novel": "De laatste veerboot",
+        "data": {
+            "title": "De overtocht van middernacht",
+            "author": "auteur1",
+            "summary": "Op de laatste veerboot naar Vlissingen telt de kapitein bij aankomst één passagier minder dan bij vertrek.",
+            "like_count": 23,
+            "content": [
+                "De veerboot van middernacht was altijd bijna leeg. Een vrachtwagenchauffeur die sliep met zijn hoofd tegen het raam, een student met een rugzak, een oude vrouw die breide alsof haar leven ervan afhing. Kapitein Verhulst kende het ritme van die overtocht beter dan zijn eigen hartslag.",
+                "Bij het vertrek had hij zeven passagiers geteld. Dat deed hij altijd, uit gewoonte, met een potlood op de achterkant van het vrachtformulier. Zeven streepjes, netjes op een rij.",
+                "Toen de boot aanmeerde, stapten er zes mensen af. Verhulst telde nog eens, liep het dek af, keek in de toiletten, in de kantine, achter de reddingsboeien. Niemand. Alleen een breiwerk op een bank, de naalden nog in de wol.",
+                "Hij belde de haven niet. Nog niet. Eerst wilde hij weten waarom de oude vrouw, die hij al twintig jaar elke donderdag zag, hem bij het instappen had gevraagd of hij nog wist wat er in 1998 op deze boot was gebeurd."
+            ],
+            "children": [
+                {
+                    "title": "Het breiwerk",
+                    "author": "auteur2",
+                    "summary": "In de wol zit een patroon dat geen patroon is, maar een boodschap.",
+                    "like_count": 15,
+                    "content": [
+                        "Verhulst nam het breiwerk mee naar zijn hut. Het was een sjaal, half af, in grijs en donkerblauw. Pas onder de lamp zag hij dat de kleuren niet willekeurig waren afgewisseld.",
+                        "Grijs, blauw, grijs, grijs, blauw. Kort en lang. Zijn vader had hem als jongen het morsealfabet geleerd, op dezelfde boot, tijdens dezelfde nachtelijke overtochten.",
+                        "Hij schreef de letters op, een voor een. Het duurde bijna een uur. Toen hij klaar was, las hij één woord, en daarna zijn eigen achternaam."
+                    ],
+                    "children": [
+                        {
+                            "title": "Het logboek van 1998",
+                            "author": "auteur3",
+                            "summary": "Het archief van de rederij bewaart een bladzijde die iemand heeft willen laten verdwijnen.",
+                            "like_count": 9,
+                            "content": [
+                                "Het archief van de rederij lag in een kelder onder het havenkantoor, tussen dozen met dienstregelingen en vergeelde menukaarten. Verhulst vond het logboek van 1998 na twee uur zoeken.",
+                                "De bladzijde van 12 maart was er netjes uitgesneden, met een scheermes. Maar wie het had gedaan, was vergeten dat zijn vader altijd met een harde pen schreef.",
+                                "Verhulst wreef met een potlood over de volgende bladzijde. Langzaam kwamen de afdrukken tevoorschijn: een tijdstip, een positie op de Westerschelde, en de woorden 'man overboord, niet gemeld'."
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "title": "De zesde passagier",
+                    "author": "lecteur1",
+                    "summary": "Een van de zes die van boord gingen, heeft de overtocht niet alleen gemaakt.",
+                    "like_count": 6,
+                    "content": [
+                        "De student met de rugzak stond nog op de kade toen Verhulst naar buiten kwam. Hij rookte, of deed alsof, en keek naar het water alsof hij iets terug verwachtte.",
+                        "Toen de kapitein hem aansprak, schrok hij niet. Hij glimlachte alleen, alsof hij op deze vraag had gewacht sinds hij aan boord was gegaan.",
+                        "'Ze heeft u niet verteld wie ik ben,' zei hij. 'Dat dacht ik al. Ze vertelde nooit iets helemaal.'"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "novel": "Het huis aan de Schelde",
+        "data": {
+            "title": "Het geluid onder de vloer",
+            "author": "auteur2",
+            "summary": "Een jong gezin koopt een oud huis aan de Schelde, en het water lijkt er de muren binnen te kruipen.",
+            "like_count": 18,
+            "content": [
+                "Het huis was te goedkoop, dat wisten ze allebei. Maar het lag aan de Schelde, met een tuin tot aan de dijk, en Lotte had sinds haar kindertijd van zo'n huis gedroomd.",
+                "De eerste nacht hoorden ze het geluid. Een zacht kabbelen onder de vloer van de woonkamer, alsof er een beek onder het huis liep. Bram zei dat het de leidingen waren. Lotte zei niets.",
+                "Op de derde dag haalde ze de oude planken bij de haard weg. Er zat geen water onder. Alleen droge aarde, en een kinderschoen die nog vochtig was."
+            ],
+            "children": [
+                {
+                    "title": "De vorige bewoners",
+                    "author": "auteur1",
+                    "summary": "Bij de notaris blijkt dat het huis in vijftig jaar nooit langer dan een jaar bewoond is geweest.",
+                    "like_count": 11,
+                    "content": [
+                        "De notaris was een kleine man met een grote bril, die de akte openvouwde alsof hij een slecht nieuwtje moest brengen. Lotte vroeg naar de vorige eigenaars. Hij aarzelde.",
+                        "'Er zijn er veel geweest,' zei hij ten slotte. 'Te veel. Niemand bleef langer dan een winter.'",
+                        "Op weg naar huis zag ze dat de Schelde hoog stond, hoger dan de dijk zou moeten toelaten. En in het raam van de woonkamer, waar niemand kon zijn, brandde licht."
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "novel": "Zomer in Oostende",
+        "data": {
+            "title": "Het strandhuisje",
+            "author": "auteur3",
+            "summary": "Twee vreemden huren per vergissing hetzelfde strandhuisje voor dezelfde zomer.",
+            "like_count": 27,
+            "content": [
+                "Ines had het strandhuisje in januari geboekt, met een bevestiging, een sleutelcode en een foto van een blauwe deur. Toen ze in juli de deur opende, zat er al iemand op het terras.",
+                "Hij heette Wout, hij had dezelfde bevestiging, dezelfde code en dezelfde foto. Het verhuurbureau nam de telefoon niet op. Het was zaterdag, het was hoogseizoen, en in heel Oostende was geen kamer meer vrij.",
+                "'Eén nacht,' zei Ines. 'Jij de bank, ik het bed. Morgen lossen we het op.' Wout knikte en zei dat hij toch liever bij de zee sliep.",
+                "Ze losten het niet op. Niet de volgende dag, en ook niet die daarna."
+            ]
+        }
+    },
+    {
+        "novel": "De verdwenen kaart",
+        "data": {
+            "title": "Een kaart zonder namen",
+            "author": "auteur1",
+            "summary": "In de nalatenschap van haar oom vindt Fien een kaart van een eiland dat op geen enkele atlas staat.",
+            "like_count": 14,
+            "content": [
+                "Oom Staf had zijn hele leven gereisd en niets nagelaten, behalve een hutkoffer vol stenen, schelpen en kaarten. De notaris noemde het waardeloos. Fien noemde het haar erfenis.",
+                "Onderaan de koffer lag een kaart die anders was dan de rest. Geen landen, geen steden, geen namen. Alleen een eiland in de vorm van een halve maan, een kruisje in het midden en een datum: volgende maand.",
+                "Ze zocht het eiland in elke atlas van de bibliotheek. Het bestond niet. Maar de coördinaten in de hoek wezen naar een plek in de Noordzee, een paar uur varen van Zeebrugge."
+            ],
+            "children": [
+                {
+                    "title": "De visser van Zeebrugge",
+                    "author": "auteur2",
+                    "summary": "Een oude visser herkent de kaart, en weigert erover te praten.",
+                    "like_count": 7,
+                    "content": [
+                        "De vissers in de haven lachten om de kaart, allemaal, behalve één. Een oude man met handen als touw, die de kaart lang bekeek en hem toen terugschoof over de tafel.",
+                        "'Je oom heeft mij ooit hetzelfde laten zien,' zei hij. 'Ik heb nee gezegd. Hij is alleen gegaan.'",
+                        "Fien vroeg wat er gebeurd was. De visser stond op, betaalde zijn koffie, en zei bij de deur alleen nog dat zijn boot vrijdag vertrok, bij laag water."
+                    ]
+                }
+            ]
+        }
     }
 ]

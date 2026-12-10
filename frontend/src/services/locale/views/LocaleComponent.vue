@@ -1,12 +1,11 @@
 <script setup>
 import Dropdown from '@/components/DropdownComponent.vue'
-import { ConfigLoader } from '@/config/config-loader.js'
 import { ref } from 'vue'
 import { locale, t } from '@/services/shortcuts/services-shortcut.js'
 import { useAuthStore } from '@/services/auth/src/auth-store.js'
 import { AccountController } from '@/apis/account/controllers/account-controller.js'
 
-const locales = ConfigLoader.find('locales', {})
+const locales = locale.offered()
 const dropdown = ref()
 const authStore = useAuthStore()
 
@@ -41,17 +40,17 @@ const changeLocale = async newLocale => {
     <template v-slot:items>
       <ul class="f-column g-5">
         <li
-          v-for="(lang, initial) in locales"
+          v-for="(language, initial) in locales"
           :key="initial"
         >
           <button
             :id="`local-change-${initial}`"
             type="button"
-            :aria-label="t('locale.lang_change', { lang })"
+            :aria-label="t('locale.lang_change', { lang: language.name })"
             @click="changeLocale(initial)"
             class="pointer d-flex a-center g-10 w-100 link-bg py-5 px-10"
           >
-            <span>{{ lang }}</span>
+            <span>{{ language.name }}</span>
           </button>
         </li>
       </ul>

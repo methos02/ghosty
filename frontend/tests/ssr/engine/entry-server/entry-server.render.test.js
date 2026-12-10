@@ -39,6 +39,15 @@ describe('entry-server', () => {
       expect(rendered.state.locale.current).toBe('nl')
     })
 
+    it('titles the page in the language of the visitor', async () => {
+      const template = '<html><head></head><body><!--app-html--><!--ssr-state--></body></html>'
+
+      const rendered = await render('/', { locale: 'nl', template })
+
+      expect(rendered.page).toContain('<html lang="nl">')
+      expect(rendered.page).toContain('<title>Welkom op GHOSTY,</title>')
+    })
+
     it('does not leak the novel of a previous visitor into the next render', async () => {
       const novelApi = novelSeeder.getNovelApi()
       vi.spyOn(NovelRepository, 'getBySlug').mockResolvedValue(

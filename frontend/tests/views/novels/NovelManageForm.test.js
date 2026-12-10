@@ -1,4 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
+import { ConfigLoader } from '@/config/config-loader.js'
+import { locales } from '@/config/locale-config.js'
 import { mount, flushPromises } from '@vue/test-utils'
 import NovelManageForm from '@/views/novels/NovelManageForm.vue'
 import { GenreRepository } from '@/apis/genres/repositories/genre-repository.js'
@@ -35,6 +37,7 @@ describe('NovelManageForm.vue', () => {
     useAuthStore().clear()
     useAuth().closeDialogs()
     form.clearErrors()
+    ConfigLoader.set('locales', locales)
     await routerPlugin.getRouter().push('/')
     vi.clearAllMocks()
   })
@@ -131,6 +134,66 @@ describe('NovelManageForm.vue', () => {
     expect(router.push).toHaveBeenCalledWith({
       name: 'novel-detail',
       params: { slug: novelApi.slug },
+    })
+  })
+
+  it('writes the novel in the language picked by its author', async () => {
+    vi.spyOn(NovelRepository, 'create').mockResolvedValue(
+      controllerSuccess({ data: novelSeeder.getNovelApi({ language: 'nl' }) }),
+    )
+    const formData = novelSeeder.getCreateForm({ novel: { language: 'nl' } })
+    useAuthStore().setUser(userSeeder.getUser())
+    wrapper = mount(NovelManageForm)
+    await flushPromises()
+
+    await wrapper.find('select[name="novel.genreId"]').setValue(formData.novel.genreId)
+    await wrapper.find('select[name="novel.language"]').setValue(formData.novel.language)
+    await wrapper.find('input[name="novel.title"]').setValue(formData.novel.title)
+    await wrapper.find('input[name="chapter.title"]').setValue(formData.chapter.title)
+    await wrapper.find('textarea[name="chapter.content"]').setValue(formData.chapter.content)
+    await wrapper.findAll('.chapter-body__section')[1].trigger('click')
+    await wrapper.find('textarea[name="chapter.summary"]').setValue(formData.chapter.summary)
+    await wrapper.findAll('.chapter-body__section')[0].trigger('click')
+    await wrapper.find('.novel-manage__draft').trigger('click')
+    await flushPromises()
+
+    expect(NovelRepository.create).toHaveBeenCalledWith({
+      body: NovelDto.toCreate({
+        novel: formData.novel,
+        chapter: { ...formData.chapter, isDraft: true },
+      }),
+      form: 'novel',
+    })
+  })
+
+  it('writes the novel in the only language of a single-language app, without asking', async () => {
+    ConfigLoader.set('locales', { fr: locales.fr })
+    vi.spyOn(NovelRepository, 'create').mockResolvedValue(
+      controllerSuccess({ data: novelSeeder.getNovelApi() }),
+    )
+    const formData = novelSeeder.getCreateForm()
+    useAuthStore().setUser(userSeeder.getUser())
+    wrapper = mount(NovelManageForm)
+    await flushPromises()
+
+    expect(wrapper.find('select[name="novel.language"]').exists()).toBe(false)
+
+    await wrapper.find('select[name="novel.genreId"]').setValue(formData.novel.genreId)
+    await wrapper.find('input[name="novel.title"]').setValue(formData.novel.title)
+    await wrapper.find('input[name="chapter.title"]').setValue(formData.chapter.title)
+    await wrapper.find('textarea[name="chapter.content"]').setValue(formData.chapter.content)
+    await wrapper.findAll('.chapter-body__section')[1].trigger('click')
+    await wrapper.find('textarea[name="chapter.summary"]').setValue(formData.chapter.summary)
+    await wrapper.findAll('.chapter-body__section')[0].trigger('click')
+    await wrapper.find('.novel-manage__draft').trigger('click')
+    await flushPromises()
+
+    expect(NovelRepository.create).toHaveBeenCalledWith({
+      body: NovelDto.toCreate({
+        novel: { ...formData.novel, language: 'fr' },
+        chapter: { ...formData.chapter, isDraft: true },
+      }),
+      form: 'novel',
     })
   })
 

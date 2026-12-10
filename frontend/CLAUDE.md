@@ -182,6 +182,7 @@ Voir [ADR-25](../backend/memory-bank/decisions/ADR-25-langue-neerlandaise.md). L
 - La langue courante vit dans le store request-scoped `locale` (`createLocaleStore`, registre des stores), hydraté côté navigateur ; on la lit par `locale.current()`.
 - Au SSR, `t()` traduit dans la langue de la requête (`AsyncLocalStorage`, `ssr/engine/request-locale.js`, pour le code hors composants) : ne **jamais** modifier `global.locale` de l'instance vue-i18n côté serveur.
 - `req()` envoie `Accept-Language` : l'API répond dans la langue de l'interface.
+- **Langues proposées** : on les lit par `locale.offered()` et `locale.isMultilingual()`, jamais par `ConfigLoader.find('locales')`. Un choix de langue (sélecteur d'en-tête, langue d'un roman, filtre de la liste) ne s'affiche que si `locale.isMultilingual()`. Un seul domaine pour tous (`ghosty.team`) : toutes les langues sont proposées partout.
 
 ### 404 SEO
 

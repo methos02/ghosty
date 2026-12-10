@@ -13,8 +13,6 @@ x-backend: &backend
     APP_KEY: ${APP_KEY}
     APP_DEBUG: "false"
     APP_URL: https://${API_DOMAIN}
-    APP_LOCALE: fr
-    APP_FALLBACK_LOCALE: fr
     APP_FAKER_LOCALE: fr_FR
     APP_MAINTENANCE_DRIVER: file
     GHOSTY_ADMINS_ONLY: ${ADMINS_ONLY:-false}

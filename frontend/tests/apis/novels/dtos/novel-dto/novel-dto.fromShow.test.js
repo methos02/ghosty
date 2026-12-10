@@ -14,6 +14,7 @@ describe('novel-dto', () => {
         id: api.id,
         slug: api.slug,
         title: api.title,
+        language: api.language,
         coverUrl: api.cover_url,
         isFavorite: api.is_favorite,
         chaptersCount: api.chapters_count,

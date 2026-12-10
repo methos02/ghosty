@@ -37,7 +37,7 @@ describe('chapter-dto', () => {
         isHidden: false,
         isCorrectable: true,
         isRoot: true,
-        novel: { id: 1, slug: 'nuit-virage', title: 'Nuit virage', genreId: 3 },
+        novel: { id: 1, slug: 'nuit-virage', title: 'Nuit virage', genreId: 3, language: 'fr' },
         author: AuthorDto.fromShow(chapterSeeder.getChapterApi().author),
         publishedAt: '2026-07-31T10:00:00+00:00',
         publishedAtFormat: '31/07/2026',

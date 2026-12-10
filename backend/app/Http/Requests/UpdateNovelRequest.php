@@ -4,6 +4,7 @@ namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Config;
+use Illuminate\Validation\Rule;
 
 final class UpdateNovelRequest extends FormRequest
 {
@@ -13,7 +14,7 @@ final class UpdateNovelRequest extends FormRequest
     }
 
     /**
-     * @return array<string, string>
+     * @return array<string, string|array<int, mixed>>
      */
     public function rules(): array
     {
@@ -23,6 +24,7 @@ final class UpdateNovelRequest extends FormRequest
         return [
             'title' => "required|string|min:{$titleMin}|max:{$titleMax}",
             'genre_id' => 'required|integer|exists:genres,id',
+            'language' => ['required', 'string', Rule::in(Config::array('ghosty.locales'))],
         ];
     }
 
@@ -36,6 +38,9 @@ final class UpdateNovelRequest extends FormRequest
             'title.min' => __('validation.novel.title.min'),
             'genre_id.required' => __('validation.novel.genre.required'),
             'genre_id.exists' => __('validation.novel.genre.exists'),
+            'language.required' => __('validation.novel.language.in'),
+            'language.string' => __('validation.novel.language.in'),
+            'language.in' => __('validation.novel.language.in'),
         ];
     }
 }

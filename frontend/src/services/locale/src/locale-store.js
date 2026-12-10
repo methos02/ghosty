@@ -1,5 +1,5 @@
 import { ref, readonly, inject, hasInjectionContext } from 'vue'
-import { DEFAULT_LOCALE } from '@/constants/locale-constants.js'
+import { DEFAULT_LOCALE } from '@/config/locale-config.js'
 
 export const LOCALE_STORE_KEY = Symbol('locale-store')
 

@@ -20,7 +20,9 @@ describe('LocaleComponent.vue', () => {
 
   it('saves the chosen language as the preference of the signed-in reader', async () => {
     useAuthStore().setUser(userSeeder.getUser())
-    const updateLocale = vi.spyOn(AccountController, 'updateLocale').mockResolvedValue(controllerSuccess())
+    const updateLocale = vi
+      .spyOn(AccountController, 'updateLocale')
+      .mockResolvedValue(controllerSuccess())
     wrapper = mount(LocaleComponent)
 
     await wrapper.find('#local-change-nl').trigger('click')

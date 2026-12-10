@@ -66,6 +66,9 @@ return [
             'required' => 'Het genre is verplicht',
             'exists' => 'Het geselecteerde genre is ongeldig',
         ],
+        'language' => [
+            'in' => 'Kies de taal van de roman uit de aangeboden talen',
+        ],
     ],
     'chapter' => [
         'parent' => [
@@ -146,6 +149,17 @@ return [
     'report_filter' => [
         'status' => [
             'enum' => 'De geselecteerde status is ongeldig',
+        ],
+    ],
+    'novel_filter' => [
+        'search' => [
+            'string' => 'De zoekopdracht moet een tekst zijn',
+        ],
+        'genre_id' => [
+            'integer' => 'Het genre moet een numerieke ID zijn',
+        ],
+        'language' => [
+            'in' => 'Deze taal wordt niet aangeboden',
         ],
     ],
     'draft_filter' => [

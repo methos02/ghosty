@@ -1,22 +1,29 @@
 <script setup>
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import DropdownComponent from '@/components/DropdownComponent.vue'
 import { useNovelFilterStore } from '@/core-vue/stores/novels/novel-filter-store.js'
 import { useNovelSearch } from '@/core-vue/composables/novels/use-novel-search.js'
 import { GenreController } from '@/apis/genres/controllers/genre-controller.js'
-import { t } from '@/services/shortcuts/services-shortcut.js'
+import { locale, t } from '@/services/shortcuts/services-shortcut.js'
 import { ajaxHelper } from '@/core/helpers/ajax-helper.js'
+import { useLocaleStore } from '@/services/locale/src/locale-store.js'
 
 const mode = defineModel('mode', {
   type: String,
   default: 'read',
 })
 
-const { genreId } = useNovelFilterStore()
+const { genreId, language } = useNovelFilterStore()
 const { novelSearch } = useNovelSearch()
 
 const genreDropdown = ref()
+const languageDropdown = ref()
 const genres = ref([])
+const offeredLocales = locale.offered()
+const isMultilingual = locale.isMultilingual()
+const interfaceLocale = useLocaleStore().current
+
+const shownLanguage = computed(() => language.value ?? interfaceLocale.value)
 
 const currentGenre = computed(() => genres.value.find(genre => genre.id === genreId.value))
 
@@ -24,6 +31,13 @@ const pickGenre = async id => {
   genreDropdown.value?.hide()
   await novelSearch.filterByGenre(id)
 }
+
+const pickLanguage = async code => {
+  languageDropdown.value?.hide()
+  await novelSearch.filterByLanguage(code)
+}
+
+watch(interfaceLocale, () => novelSearch.followInterfaceLanguage())
 
 onMounted(async () => {
   const response = await GenreController.list()
@@ -36,7 +50,10 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div class="toolbar | d-flex a-end j-center p-relative w-100">
+  <div
+    class="toolbar | d-flex a-end j-center p-relative w-100"
+    :class="{ 'toolbar--multilingual': isMultilingual }"
+  >
     <div
       v-if="mode === 'read'"
       class="toolbar__side | left d-flex a-center g-10"
@@ -118,6 +135,37 @@ onMounted(async () => {
           </div>
         </template>
       </DropdownComponent>
+      <DropdownComponent
+        v-if="isMultilingual"
+        ref="languageDropdown"
+        orientation="right"
+        class="toolbar__language"
+      >
+        <template #button>
+          <button
+            class="toolbar__dropdown toolbar__dropdown--language | bg-neutral-100 bg-neutral-300-hover radius-10 d-flex a-center j-between px-5 pointer"
+            :aria-label="t('toolbar.language')"
+          >
+            <span class="toolbar__dropdown-text | fs-300 flex-1">
+              {{ offeredLocales[shownLanguage].short }}
+            </span>
+            <i class="toolbar__icon | fas fa-chevron-down d-flex a-center j-center"></i>
+          </button>
+        </template>
+        <template #items>
+          <div class="dropdown-menu">
+            <button
+              v-for="(offeredLocale, code) in offeredLocales"
+              :key="code"
+              class="dropdown-item dropdown-item--language | py-5 px-10 pointer"
+              :class="{ 'dropdown-item--active': shownLanguage === code }"
+              @click="pickLanguage(code)"
+            >
+              {{ offeredLocale.name }}
+            </button>
+          </div>
+        </template>
+      </DropdownComponent>
     </div>
   </div>
 </template>
@@ -173,6 +221,14 @@ onMounted(async () => {
 
   &__center {
     width: 420px;
+  }
+
+  &--multilingual &__side {
+    width: 312px;
+  }
+
+  &__dropdown--language {
+    width: 70px;
   }
 
   &__modes {

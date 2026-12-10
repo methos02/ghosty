@@ -2,6 +2,7 @@
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
@@ -19,7 +20,7 @@ return new class extends Migration
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
             $table->json('roles');
-            $table->string('locale', 5)->default('fr');
+            $table->string('locale', 5)->default(Config::string('app.fallback_locale'));
             $table->string('avatar')->nullable();
             $table->boolean('notifications_enabled')->default(true);
             $table->json('disabled_notification_types')->nullable();

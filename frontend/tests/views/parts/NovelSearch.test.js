@@ -34,7 +34,7 @@ describe('NovelSearch.vue', () => {
     await flushPromises()
 
     expect(NovelRepository.list).toHaveBeenCalledWith({
-      params: NovelDto.toListParams({ page: 1, search: 'virage' }),
+      params: NovelDto.toListParams({ page: 1, search: 'virage', language: 'fr' }),
     })
   })
 
@@ -85,7 +85,7 @@ describe('NovelSearch.vue', () => {
     await flushPromises()
 
     expect(NovelRepository.list).toHaveBeenLastCalledWith({
-      params: NovelDto.toListParams({ page: 1, search: '' }),
+      params: NovelDto.toListParams({ page: 1, search: '', language: 'fr' }),
     })
     expect(store.search.value).toBe('')
   })

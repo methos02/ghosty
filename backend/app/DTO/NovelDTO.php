@@ -9,7 +9,8 @@ final readonly class NovelDTO
 {
     public function __construct(
         public string $title,
-        public int $genreId
+        public int $genreId,
+        public string $language
     ) {}
 
     public static function fromRequest(FormRequest $request): self
@@ -17,6 +18,7 @@ final readonly class NovelDTO
         return new self(
             title: $request->string('title')->toString(),
             genreId: $request->integer('genre_id'),
+            language: $request->string('language')->toString(),
         );
     }
 
@@ -25,6 +27,7 @@ final readonly class NovelDTO
         return new self(
             title: $request->string('novel.title')->toString(),
             genreId: $request->integer('novel.genre_id'),
+            language: $request->string('novel.language')->toString(),
         );
     }
 
@@ -36,6 +39,7 @@ final readonly class NovelDTO
         return [
             'title' => $this->title,
             'genre_id' => $this->genreId,
+            'language' => $this->language,
         ];
     }
 }

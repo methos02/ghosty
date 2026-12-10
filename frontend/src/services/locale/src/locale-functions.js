@@ -1,7 +1,7 @@
 import { createI18n } from 'vue-i18n'
 import { utilsH } from '@/core/helpers/utils-helper.js'
 import { useLocaleStore } from '@/services/locale/src/locale-store.js'
-import { DEFAULT_LOCALE } from '@/constants/locale-constants.js'
+import { DEFAULT_LOCALE } from '@/config/locale-config.js'
 
 const state = {
   translater: undefined,
@@ -27,7 +27,9 @@ const currentLocale = () => {
 }
 
 const vueTranslate = (message, params) => {
-  return localeFunctions.getTranslater().global.t(message, params ?? {}, { locale: localeFunctions.currentLocale() })
+  return localeFunctions
+    .getTranslater()
+    .global.t(message, params ?? {}, { locale: localeFunctions.currentLocale() })
 }
 
 const loadLocaleMessages = async locale => {

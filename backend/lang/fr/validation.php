@@ -66,6 +66,9 @@ return [
             'required' => 'Le genre est obligatoire',
             'exists' => 'Le genre sélectionné est invalide',
         ],
+        'language' => [
+            'in' => 'Choisissez la langue du roman parmi celles proposées',
+        ],
     ],
     'chapter' => [
         'parent' => [
@@ -146,6 +149,17 @@ return [
     'report_filter' => [
         'status' => [
             'enum' => 'Le statut sélectionné est invalide',
+        ],
+    ],
+    'novel_filter' => [
+        'search' => [
+            'string' => 'La recherche doit être un texte',
+        ],
+        'genre_id' => [
+            'integer' => 'Le genre doit être un identifiant numérique',
+        ],
+        'language' => [
+            'in' => 'Cette langue n\'est pas proposée',
         ],
     ],
     'draft_filter' => [

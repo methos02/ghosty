@@ -31,6 +31,7 @@ const getChapterApi = (overrides = {}) => ({
     slug: 'nuit-virage',
     title: 'Nuit virage',
     genre_id: 3,
+    language: 'fr',
   },
   status: CHAPTER_STATUSES.PUBLISHED,
   is_draft: false,

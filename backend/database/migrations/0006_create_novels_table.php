@@ -2,6 +2,7 @@
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
@@ -12,6 +13,7 @@ return new class extends Migration
             $table->id();
             $table->string('title');
             $table->string('slug')->unique();
+            $table->string('language', 5)->default(Config::string('app.fallback_locale'))->index();
             $table->foreignId('genre_id')->constrained()->onDelete('restrict');
             $table->foreignId('author_id')->constrained('users')->onDelete('cascade');
             $table->string('cover_url')->nullable();

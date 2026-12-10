@@ -20,6 +20,13 @@ const novelFormRules = {
       required: 'novel_manage.error_genre_required',
     },
   },
+  'novel.language': {
+    rules: 'required',
+    format: datas => datas.novel?.language,
+    errors: {
+      required: 'novel_manage.error_language_required',
+    },
+  },
   'chapter.title': {
     rules: titleRules,
     format: datas => datas.chapter?.title,

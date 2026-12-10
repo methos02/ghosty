@@ -33,7 +33,7 @@ Les décisions structurantes sont dans les ADR :
 | [ADR-17](memory-bank/decisions/ADR-17-profils-et-signalement-utilisateur.md) | Profil public `/users/{username}` ; statistiques **calculées à la lecture**, jamais dénormalisées ; rôle `author` posé à la première publication ; un utilisateur se signale, la décision (`dismissed` / `sanctioned`) ne touche aucun contenu |
 | [ADR-19](memory-bank/decisions/ADR-19-pas-de-statut-archive.md) | **Pas de statut « archivé »** : un chapitre retiré par la modération est masqué, visible des seuls modérateurs et de son auteur ; pas d'archives du roman |
 | [ADR-20](memory-bank/decisions/ADR-20-identite-et-gestion-du-compte.md) | Identifiant fixe `users.slug` (profil `/users/{slug}`, `profile_slug` calculé) ; pseudo modifiable, unique sans la casse ; mentions par `mentioned_user_id` ; supprimer un compte = l'**anonymiser** |
-| [ADR-22](memory-bank/decisions/ADR-22-hebergement-sur-un-vps-unique.md) | **Un seul VPS** pour le front SSR et l'API ; dev sur `dev.ghosty.fr` / `api.dev.ghosty.fr` ; mises à jour par `make deploy_dev` / `make deploy_prod` |
+| [ADR-22](memory-bank/decisions/ADR-22-hebergement-sur-un-vps-unique.md) | **Un seul VPS** pour le front SSR et l'API ; dev sur `dev.ghosty.team` / `api.dev.ghosty.team` (domaine unique `ghosty.team`, ADR-25) ; mises à jour par `make deploy_dev` / `make deploy_prod` |
 | [ADR-23](memory-bank/decisions/ADR-23-conteneurs-docker-sur-le-vps.md) | **Dev et prod en projets Docker Compose** isolés (MySQL, limites mémoire) derrière un Caddy commun ; images construites par GitHub Actions sur GHCR ; Laravel fait confiance aux proxies des plages privées |
 | [ADR-24](memory-bank/decisions/ADR-24-dev-reserve-aux-admins.md) | **Dev réservé aux admins** (`ADMINS_ONLY`) : un admin qui se connecte reçoit un laissez-passer `ghosty_dev_access` (15 min d'inactivité, survit à la déconnexion) ; `DevAccessGateMiddleware` côté API + middleware Express du SSR vers `/portail` sans lui ; mot de passe admin `GHOSTY_SEED_PASSWORD` hors dépôt, `password` pour les autres comptes de démo ; `--reset` sème toute la démo |
 | [ADR-25](memory-bank/decisions/ADR-25-langue-neerlandaise.md) | **Néerlandais** : langue choisie dans le cookie `ghosty_locale` (sinon `Accept-Language`), traduction par requête au SSR (`AsyncLocalStorage`), `SetRequestLocaleMiddleware` côté API, préférence `users.locale` (`HasLocalePreference`) ; toute clé s'écrit dans `lang/fr` **et** `lang/nl` |
@@ -193,6 +193,7 @@ updated_at TIMESTAMP
 ```sql
 id BIGINT PRIMARY KEY
 title VARCHAR
+language VARCHAR(5) DEFAULT 'fr'    -- langue du roman et de ses chapitres, ghosty.locales (ADR-25)
 genre_id BIGINT → genres.id
 author_id BIGINT → users.id
 cover_url VARCHAR NULLABLE          -- repli du jeu de démo seulement (ADR-16)

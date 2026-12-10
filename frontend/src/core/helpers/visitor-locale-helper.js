@@ -1,5 +1,5 @@
-import { locales } from '../../config/locale-config.js'
-import { DEFAULT_LOCALE, LOCALE_COOKIE } from '../../constants/locale-constants.js'
+import { DEFAULT_LOCALE, locales } from '@/config/locale-config.js'
+import { LOCALE_COOKIE } from '@/constants/locale-constants.js'
 
 const fromCookie = cookieHeader => {
   return (cookieHeader ?? '')
@@ -18,7 +18,11 @@ const fromAcceptLanguage = acceptLanguage => {
 }
 
 const resolve = ({ cookie, acceptLanguage } = {}) => {
-  return visitorLocaleHelper.fromCookie(cookie) ?? visitorLocaleHelper.fromAcceptLanguage(acceptLanguage) ?? DEFAULT_LOCALE
+  return (
+    visitorLocaleHelper.fromCookie(cookie)
+    ?? visitorLocaleHelper.fromAcceptLanguage(acceptLanguage)
+    ?? DEFAULT_LOCALE
+  )
 }
 
 export const visitorLocaleHelper = {

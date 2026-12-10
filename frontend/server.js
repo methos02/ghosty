@@ -2,13 +2,10 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import express from 'express'
-import { transformHtmlTemplate } from '@unhead/vue/server'
 import { log } from './src/services/shortcuts/log-shortcut.js'
 import { STATUS } from './src/constants/ajax-constants.js'
-import { stateScript } from './src/ssr/engine/state-script.js'
 import { releaseHelper } from './src/core/helpers/release-helper.js'
 import { accessPassGate } from './src/ssr/engine/access-pass-gate.js'
-import { requestLocale } from './src/ssr/engine/request-locale.js'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
@@ -61,23 +58,16 @@ const sendServerError = (error, req, response, next) => {
   response.status(STATUS.ERROR_SERVER).type('text/plain').send('Internal Server Error')
 }
 
-const buildHtml = (template, rendered) => {
-  return template
-    .replace('<!--app-html-->', () => rendered.html ?? '')
-    .replace('<!--ssr-state-->', () => stateScript.build(rendered.state))
-}
-
-const sendRendered = async (response, rendered) => {
+const sendRendered = (response, rendered) => {
   if (rendered.redirect) {
     response.redirect(rendered.statusCode ?? STATUS.FOUND, rendered.redirect)
     return
   }
 
-  const html = await transformHtmlTemplate(rendered.head, rendered.template)
   response
     .status(rendered.statusCode ?? STATUS.SUCCESS)
     .set({ 'Content-Type': 'text/html', 'Cache-Control': 'private, no-store' })
-    .send(html)
+    .send(rendered.page)
 }
 
 const registerAccessPassGate = app => {
@@ -104,11 +94,15 @@ const createDevelopmentServer = async app => {
       const url = req.originalUrl
       const rawTemplate = fs.readFileSync(path.resolve(__dirname, 'index.html'), 'utf8')
       const template = await vite.transformIndexHtml(url, rawTemplate)
-      const { render } = await vite.ssrLoadModule('/src/ssr/engine/entry-server.js')
+      const { render, requestLocale } = await vite.ssrLoadModule('/src/ssr/engine/entry-server.js')
 
       const locale = requestLocale.negotiate(req, response)
-      const rendered = await render(url, { cookie: req.headers.cookie, locale })
-      await sendRendered(response, { ...rendered, template: buildHtml(template, rendered) })
+      const rendered = await render(url, {
+        cookie: req.headers.cookie,
+        locale,
+        template,
+      })
+      sendRendered(response, rendered)
     } catch (error) {
       vite.ssrFixStacktrace(error)
       next(error)
@@ -119,7 +113,7 @@ const createDevelopmentServer = async app => {
 const createProductionServer = async app => {
   const clientDir = path.resolve(__dirname, 'dist/client')
   const template = fs.readFileSync(path.resolve(clientDir, 'index.html'), 'utf8')
-  const { render } = await import('./dist/server/entry-server.js')
+  const { render, requestLocale } = await import('./dist/server/entry-server.js')
 
   app.use(express.static(clientDir, { index: false }))
   registerAccessPassGate(app)
@@ -127,8 +121,12 @@ const createProductionServer = async app => {
   app.use('*all', async (req, response, next) => {
     try {
       const locale = requestLocale.negotiate(req, response)
-      const rendered = await render(req.originalUrl, { cookie: req.headers.cookie, locale })
-      await sendRendered(response, { ...rendered, template: buildHtml(template, rendered) })
+      const rendered = await render(req.originalUrl, {
+        cookie: req.headers.cookie,
+        locale,
+        template,
+      })
+      sendRendered(response, rendered)
     } catch (error) {
       next(error)
     }

@@ -40,7 +40,7 @@ Sur le VPS, tout vit dans `/opt/ghosty` et appartient à l'utilisateur `ghosty` 
 
 ## 2. DNS
 
-Dans la zone `ghosty.fr` chez OVH, deux enregistrements `A` vers l'IP du VPS : `dev` et `api.dev`. Le site actuel sur `ghosty.fr` n'est pas touché.
+Dans la zone `ghosty.team`, deux enregistrements `A` vers l'IP du VPS : `dev` et `api.dev`. Le site actuel sur `ghosty.fr` n'est pas touché.
 
 ## 3. Installer un environnement sur le VPS
 
@@ -60,7 +60,7 @@ L'email sert à Let's Encrypt pour prévenir d'un certificat qui expire. Le scri
 - démarre le proxy Caddy et y ajoute les domaines de l'environnement ;
 - prépare `/opt/ghosty/dev` et génère les secrets.
 
-Il peut être relancé sans risque ; les secrets existants sont conservés. Pour ajouter la prod plus tard : `sudo bash ~/deploy/provision.sh prod ton-email@exemple.fr`, après avoir fait pointer `ghosty.fr` et `api.ghosty.fr` vers le VPS.
+Il peut être relancé sans risque ; les secrets existants sont conservés. Pour ajouter la prod plus tard : `sudo bash ~/deploy/provision.sh prod ton-email@exemple.fr`, après avoir fait pointer `ghosty.team` et `api.ghosty.team` vers le VPS.
 
 ## 4. Déployer depuis ton PC
 

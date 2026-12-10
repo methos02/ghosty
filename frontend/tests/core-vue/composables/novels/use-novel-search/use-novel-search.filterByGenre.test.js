@@ -44,7 +44,7 @@ describe('use-novel-search', () => {
 
       await composable.novelSearch.filterByGenre(7)
 
-      expect(list).toHaveBeenCalledWith({ page: 1, search: 'virage', genreId: 7 })
+      expect(list).toHaveBeenCalledWith({ page: 1, search: 'virage', genreId: 7, language: 'fr' })
       expect(filterStore.genreId.value).toBe(7)
     })
   })

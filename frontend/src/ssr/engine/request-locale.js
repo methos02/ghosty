@@ -1,6 +1,6 @@
 import { AsyncLocalStorage } from 'node:async_hooks'
-import { visitorLocaleHelper } from '../../core/helpers/visitor-locale-helper.js'
-import { LOCALE_COOKIE, LOCALE_COOKIE_MAX_AGE_SECONDS } from '../../constants/locale-constants.js'
+import { visitorLocaleHelper } from '@/core/helpers/visitor-locale-helper.js'
+import { LOCALE_COOKIE, LOCALE_COOKIE_MAX_AGE_SECONDS } from '@/constants/locale-constants.js'
 
 const MILLISECONDS_PER_SECOND = 1000
 
@@ -8,7 +8,10 @@ const storage = new AsyncLocalStorage()
 
 const negotiate = (req, response) => {
   const cookie = req.headers.cookie
-  const locale = visitorLocaleHelper.resolve({ cookie, acceptLanguage: req.headers['accept-language'] })
+  const locale = visitorLocaleHelper.resolve({
+    cookie,
+    acceptLanguage: req.headers['accept-language'],
+  })
 
   if (visitorLocaleHelper.fromCookie(cookie) === undefined) {
     response.cookie(LOCALE_COOKIE, locale, {

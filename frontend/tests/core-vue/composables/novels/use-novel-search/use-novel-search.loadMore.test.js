@@ -44,7 +44,12 @@ describe('use-novel-search', () => {
 
       await composable.novelSearch.loadMore()
 
-      expect(list).toHaveBeenLastCalledWith({ page: 2, search: '', genreId: undefined })
+      expect(list).toHaveBeenLastCalledWith({
+        page: 2,
+        search: '',
+        genreId: undefined,
+        language: 'fr',
+      })
       expect(novelStore.novels.value).toHaveLength(4)
     })
 

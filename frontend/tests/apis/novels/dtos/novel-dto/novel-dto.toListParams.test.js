@@ -9,5 +9,13 @@ describe('novel-dto', () => {
         search: 'virage',
       })
     })
+
+    it('carries the language the novels are written in', () => {
+      expect(NovelDto.toListParams({ page: 1, search: '', language: 'nl' })).toEqual({
+        page: 1,
+        search: '',
+        language: 'nl',
+      })
+    })
   })
 })

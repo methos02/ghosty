@@ -2,7 +2,7 @@ import { createApp } from '@/ssr/app.js'
 import { authFunctions } from '@/services/auth/src/auth-functions.js'
 import { log } from '@/services/shortcuts/services-shortcut.js'
 import { STATUS } from '@/constants/ajax-constants.js'
-import { DEFAULT_LOCALE } from '@/constants/locale-constants.js'
+import { DEFAULT_LOCALE } from '@/config/locale-config.js'
 
 const restoreSession = async (stores, cookie) => {
   const { status } = await authFunctions.restoreSession(stores.auth, cookie)

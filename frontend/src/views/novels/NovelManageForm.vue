@@ -5,14 +5,18 @@ import PublishButton from '@/views/chapters/parts/PublishButton.vue'
 import InputComponent from '@/services/form/views/inputs/InputComponent.vue'
 import SelectComponent from '@/services/form/views/inputs/SelectComponent.vue'
 import ChapterBodyFields from '@/views/chapters/ChapterBodyFields.vue'
-import { route, router, t } from '@/services/shortcuts/services-shortcut.js'
+import { locale, route, router, t } from '@/services/shortcuts/services-shortcut.js'
 import { GenreController } from '@/apis/genres/controllers/genre-controller.js'
 import { NovelController } from '@/apis/novels/controllers/novel-controller.js'
 import { ChapterController } from '@/apis/chapters/controllers/chapter-controller.js'
 import { validateNovelForm } from '@/apis/novels/formRequest/novel-form-request.js'
 import { ajaxHelper } from '@/core/helpers/ajax-helper.js'
 
-const formDatas = ref({ novel: {}, chapter: {} })
+const newNovelForm = () => ({ novel: { language: locale.current() }, chapter: {} })
+
+const formDatas = ref(newNovelForm())
+const offeredLocales = locale.offered()
+const isMultilingual = locale.isMultilingual()
 const genres = ref([])
 const publishButton = ref()
 const draftButton = ref()
@@ -55,7 +59,7 @@ const openDraft = async id => {
 
 const loadDraft = async () => {
   if (draftId.value === undefined) {
-    formDatas.value = { novel: {}, chapter: {} }
+    formDatas.value = newNovelForm()
     novelSlug.value = undefined
     return
   }
@@ -70,6 +74,7 @@ const loadDraft = async () => {
     novel: {
       genreId: response.chapter.novel.genreId,
       title: response.chapter.novel.title,
+      language: response.chapter.novel.language,
     },
     chapter: {
       title: response.chapter.title,
@@ -189,6 +194,7 @@ onMounted(async () => {
           :label="t('novel_manage.genre')"
           :required="true"
           form="novel"
+          containerClass="novel-manage__genre-select no-flex"
         >
           <option
             v-for="genre in genres"
@@ -196,6 +202,24 @@ onMounted(async () => {
             :value="genre.id"
           >
             {{ genre.label }}
+          </option>
+        </SelectComponent>
+
+        <SelectComponent
+          v-if="isMultilingual"
+          v-model="formDatas.novel.language"
+          name="language"
+          :label="t('novel_manage.language')"
+          :required="true"
+          form="novel"
+          containerClass="novel-manage__language-select no-flex"
+        >
+          <option
+            v-for="(language, code) in offeredLocales"
+            :key="code"
+            :value="code"
+          >
+            {{ language.name }}
           </option>
         </SelectComponent>
 
@@ -246,12 +270,21 @@ onMounted(async () => {
 </template>
 
 <style lang="scss" scoped>
+@use '@/assets/scss/variables';
+
 .novel-manage {
   margin: 0 auto;
   max-width: 1000px;
 
-  &__draft-select {
-    width: 200px;
+  @media (min-width: variables.$md) {
+    &__draft-select,
+    &__genre-select {
+      width: 200px;
+    }
+
+    &__language-select {
+      width: 160px;
+    }
   }
 
   &__form :deep(textarea) {

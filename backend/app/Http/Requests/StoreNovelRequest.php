@@ -5,6 +5,7 @@ namespace App\Http\Requests;
 use App\Models\Novel;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Config;
+use Illuminate\Validation\Rule;
 
 final class StoreNovelRequest extends FormRequest
 {
@@ -14,7 +15,7 @@ final class StoreNovelRequest extends FormRequest
     }
 
     /**
-     * @return array<string, string>
+     * @return array<string, string|array<int, mixed>>
      */
     public function rules(): array
     {
@@ -24,6 +25,7 @@ final class StoreNovelRequest extends FormRequest
         return [
             'novel.title' => "required|string|min:{$titleMin}|max:{$titleMax}",
             'novel.genre_id' => 'required|integer|exists:genres,id',
+            'novel.language' => ['required', 'string', Rule::in(Config::array('ghosty.locales'))],
             'chapter.title' => "required|string|min:{$titleMin}|max:{$titleMax}",
             'chapter.content' => 'required|string|max:'.Config::integer('ghosty.chapters.content_max_length'),
             'chapter.summary' => 'required|string|max:'.Config::integer('ghosty.chapters.summary_max_length'),
@@ -41,6 +43,9 @@ final class StoreNovelRequest extends FormRequest
             'novel.title.min' => __('validation.novel.title.min'),
             'novel.genre_id.required' => __('validation.novel.genre.required'),
             'novel.genre_id.exists' => __('validation.novel.genre.exists'),
+            'novel.language.required' => __('validation.novel.language.in'),
+            'novel.language.string' => __('validation.novel.language.in'),
+            'novel.language.in' => __('validation.novel.language.in'),
             'chapter.title.required' => __('validation.chapter.title.required'),
             'chapter.title.min' => __('validation.chapter.title.min'),
             'chapter.content.required' => __('validation.chapter.content.required'),

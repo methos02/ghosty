@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\Api\V1\NovelController;
 
+use App\Http\Controllers\Api\V1\NovelController;
+use App\Http\Requests\NovelFilterRequest;
 use App\Models\Genre;
 use App\Models\Novel;
 use PHPUnit\Framework\Attributes\Test;
@@ -10,6 +12,12 @@ use Tests\TestCase;
 class NovelControllerIndexTest extends TestCase
 {
     private string $route = '/api/v1/novels';
+
+    #[Test]
+    public function form_request(): void
+    {
+        $this->assertTrue($this->hasFormRequest(NovelController::class, 'index', NovelFilterRequest::class));
+    }
 
     #[Test]
     public function returns_novels_with_their_genre(): void
@@ -46,6 +54,40 @@ class NovelControllerIndexTest extends TestCase
         $response->assertOk()
             ->assertJsonCount(1, 'novels')
             ->assertJsonPath('novels.0.title', 'Nuit virage');
+    }
+
+    #[Test]
+    public function keeps_only_the_novels_written_in_the_requested_language(): void
+    {
+        Genre::factory()->create();
+        Novel::factory()->create(['title' => 'De nachtbocht', 'language' => 'nl']);
+        Novel::factory()->create(['title' => 'Nuit virage', 'language' => 'fr']);
+
+        $this->getJson($this->route.'?language=nl')
+            ->assertOk()
+            ->assertJsonCount(1, 'novels')
+            ->assertJsonPath('novels.0.title', 'De nachtbocht')
+            ->assertJsonPath('novels.0.language', 'nl');
+    }
+
+    #[Test]
+    public function lists_the_french_novels_when_no_language_is_asked(): void
+    {
+        Genre::factory()->create();
+        Novel::factory()->create(['title' => 'De nachtbocht', 'language' => 'nl']);
+        Novel::factory()->create(['title' => 'Nuit virage', 'language' => 'fr']);
+
+        $this->getJson($this->route)
+            ->assertOk()
+            ->assertJsonCount(1, 'novels')
+            ->assertJsonPath('novels.0.title', 'Nuit virage');
+    }
+
+    #[Test]
+    public function refuses_a_language_that_is_not_offered(): void
+    {
+        $this->getJson($this->route.'?language=de')
+            ->assertJsonValidationErrors(['language' => 'Cette langue n\'est pas proposée']);
     }
 
     #[Test]

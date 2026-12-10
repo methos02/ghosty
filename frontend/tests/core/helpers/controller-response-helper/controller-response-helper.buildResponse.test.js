@@ -7,13 +7,17 @@ describe('controller-response-helper', () => {
     it('answers a bare success when there is nothing to map', async () => {
       const response = { status: STATUS.NO_CONTENT, data: {} }
 
-      expect(await controllerResponseHelper.buildResponse(response)).toEqual({ status: STATUS.SUCCESS })
+      expect(await controllerResponseHelper.buildResponse(response)).toEqual({
+        status: STATUS.SUCCESS,
+      })
     })
 
     it('adds the mapped data of the api to the success', async () => {
       const response = { status: STATUS.CREATED, data: { title: 'La nuit du virage' } }
 
-      const result = await controllerResponseHelper.buildResponse(response, data => ({ novelTitle: data.title }))
+      const result = await controllerResponseHelper.buildResponse(response, data => ({
+        novelTitle: data.title,
+      }))
 
       expect(result).toEqual({ novelTitle: 'La nuit du virage', status: STATUS.SUCCESS })
     })
@@ -21,7 +25,9 @@ describe('controller-response-helper', () => {
     it('keeps the success status even if the mapping returns a status of its own', async () => {
       const response = { status: STATUS.SUCCESS, data: {} }
 
-      const result = await controllerResponseHelper.buildResponse(response, () => ({ status: STATUS.CREATED }))
+      const result = await controllerResponseHelper.buildResponse(response, () => ({
+        status: STATUS.CREATED,
+      }))
 
       expect(result.status).toBe(STATUS.SUCCESS)
     })

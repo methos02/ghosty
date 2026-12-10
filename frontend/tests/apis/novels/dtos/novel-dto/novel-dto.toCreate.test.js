@@ -11,6 +11,7 @@ describe('novel-dto', () => {
         novel: {
           title: formData.novel.title,
           genre_id: formData.novel.genreId,
+          language: formData.novel.language,
         },
         chapter: {
           title: formData.chapter.title,

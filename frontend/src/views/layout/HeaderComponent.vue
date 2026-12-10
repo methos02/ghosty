@@ -7,9 +7,8 @@ import RegisterDialog from '@/services/auth/views/RegisterDialog.vue'
 import ChapterSummaryDialog from '@/views/chapters/parts/ChapterSummaryDialog.vue'
 import ReportDialog from '@/views/reports/ReportDialog.vue'
 import LocaleComponent from '@/services/locale/views/LocaleComponent.vue'
-import { ConfigLoader } from '@/config/config-loader.js'
 import { useAuth } from '@/services/auth/src/use-auth.js'
-import { t } from '@/services/shortcuts/services-shortcut.js'
+import { locale, t } from '@/services/shortcuts/services-shortcut.js'
 import { useAuthStore } from '@/services/auth/src/auth-store.js'
 
 defineProps({
@@ -20,7 +19,7 @@ const authDialogs = useAuth()
 const authStore = useAuthStore()
 
 const isMenuOpen = ref(false)
-const hasSeveralLocales = Object.keys(ConfigLoader.find('locales', {})).length > 1
+const hasSeveralLocales = locale.isMultilingual()
 </script>
 
 <template>

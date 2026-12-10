@@ -2,6 +2,7 @@
 
 namespace App\Repositories;
 
+use App\DTO\NovelFilterDTO;
 use App\Models\Chapter;
 use App\Models\Novel;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
@@ -14,12 +15,13 @@ class NovelRepository
     /**
      * @return LengthAwarePaginator<int, Novel>
      */
-    public function paginate(string $search = '', ?int $genreId = null, int $perPage = 15): LengthAwarePaginator
+    public function paginate(NovelFilterDTO $novelFilterDTO, int $perPage = 15): LengthAwarePaginator
     {
         return Novel::with(self::DETAIL_RELATIONS)
             ->published()
-            ->when($search !== '', fn (Builder $query) => $query->whereLike('title', "%{$search}%"))
-            ->when($genreId !== null, fn (Builder $query) => $query->where('genre_id', $genreId))
+            ->when($novelFilterDTO->search !== '', fn (Builder $query) => $query->whereLike('title', "%{$novelFilterDTO->search}%"))
+            ->when($novelFilterDTO->genreId !== null, fn (Builder $query) => $query->where('genre_id', $novelFilterDTO->genreId))
+            ->where('language', $novelFilterDTO->language)
             ->paginate($perPage);
     }
 

@@ -25,6 +25,34 @@ La bascule `.fr` / `.be` (domaines, cookies d'auth par domaine, URL d'API, redir
 
 Les contenus écrits par les auteurs (romans, chapitres, commentaires) ne sont pas traduits.
 
+### Amendement du 2026-12-04 : la langue d'un roman
+
+Un roman est écrit dans une langue, `novels.language` (défaut `fr`), choisie parmi `ghosty.locales` à la création et modifiable tant que le roman est un brouillon (`StoreNovelRequest`, `UpdateNovelRequest`). Ses chapitres sont dans la même langue. `GET /novels?language=` filtre la liste.
+
+Les langues proposées se lisent par `locale.offered()` et `locale.isMultilingual()` (`locale-service.js`), d'après `locale-config.js`.
+
+Le `<head>` (titre, meta) est assemblé dans `entry-server` (`render(url, { template })` rend `page`) pour être traduit dans le contexte de langue de la requête : hors de ce contexte, `t()` retombe sur le français.
+
+| Langues proposées | Création d'un roman | Liste des romans |
+|---|---|---|
+| Plusieurs | Champ « Langue », prérempli avec la langue de l'interface | Romans de la langue de l'interface par défaut, et à nouveau dès que l'interface change de langue ; le filtre « Langue » de la barre d'outils choisit une autre langue ou « Toutes » |
+| Une seule | Pas de champ, le roman prend cette langue | Pas de filtre, la liste ne montre que les romans de cette langue |
+
+### Amendement du 2026-12-10 : un seul domaine, `ghosty.team`
+
+La séparation `ghosty.fr` / `ghosty.be` est abandonnée : Ghosty est servi sur un seul domaine, `ghosty.team` (`dev.ghosty.team` en dev), et propose le français et le néerlandais à tout le monde. Le réglage des langues par domaine, ajouté le 2026-12-04, est retiré. La langue reste négociée par le cookie `ghosty_locale`, puis `Accept-Language`, puis le français.
+
+Conséquence : avec des URLs identiques pour toutes les langues, les moteurs de recherche n'indexent que le français. Les URLs par langue (`/nl/…` avec `hreflang`) redeviennent l'option à prendre si le référencement néerlandophone compte.
+
+### Changer la langue par défaut
+
+La langue par défaut (le français aujourd'hui, l'anglais à terme) se règle à deux endroits, un par couche :
+
+- front : `DEFAULT_LOCALE` dans `frontend/src/config/locale-config.js` ;
+- API : `locale` et `fallback_locale` dans `backend/config/app.php`, écrits en dur (pas de variable d'environnement : la valeur change rarement). Les colonnes `users.locale` et `novels.language` en prennent leur valeur par défaut à la migration.
+
+Une nouvelle langue doit d'abord être ajoutée à `locales` (`locale-config.js`) et `ghosty.locales`, avec ses traductions (`locales/{langue}`, `lang/{langue}`). En local, relancer ensuite `php artisan config:cache`.
+
 ## Alternatives Considered
 
 | Alternative | Pros | Cons |

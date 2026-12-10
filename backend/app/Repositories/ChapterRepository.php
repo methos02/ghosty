@@ -159,18 +159,18 @@ class ChapterRepository
     /**
      * @return Collection<int, Chapter>
      */
-    public function draftsByOwner(int $ownerId, DraftFilterDTO $filters = new DraftFilterDTO): Collection
+    public function draftsByOwner(int $ownerId, DraftFilterDTO $draftFilterDTO): Collection
     {
         return Chapter::query()
             ->with('novel')
             ->drafts()
             ->byAuthor($ownerId)
             ->when(
-                $filters->parentId !== null,
-                fn (Builder $query) => $query->where('parent_id', $filters->parentId)
+                $draftFilterDTO->parentId !== null,
+                fn (Builder $query) => $query->where('parent_id', $draftFilterDTO->parentId)
             )
-            ->when($filters->isRoot === true, fn (Builder $query) => $query->whereNull('parent_id'))
-            ->when($filters->isRoot === false, fn (Builder $query) => $query->whereNotNull('parent_id'))
+            ->when($draftFilterDTO->isRoot === true, fn (Builder $query) => $query->whereNull('parent_id'))
+            ->when($draftFilterDTO->isRoot === false, fn (Builder $query) => $query->whereNotNull('parent_id'))
             ->latest('updated_at')
             ->get();
     }

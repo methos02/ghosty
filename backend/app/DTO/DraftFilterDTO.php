@@ -7,8 +7,8 @@ use Illuminate\Foundation\Http\FormRequest;
 final readonly class DraftFilterDTO
 {
     public function __construct(
-        public ?int $parentId = null,
-        public ?bool $isRoot = null
+        public ?int $parentId,
+        public ?bool $isRoot
     ) {}
 
     public static function fromRequest(FormRequest $request): self

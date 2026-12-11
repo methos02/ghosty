@@ -7,6 +7,7 @@ use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Requests\LoginRequest;
 use App\Models\Sanction;
 use App\Models\User;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Route;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
@@ -46,6 +47,38 @@ class AuthControllerLoginTest extends TestCase
         }
 
         $this->postJson($this->route, $this->getDatas())->assertStatus(429);
+    }
+
+    #[Test]
+    public function lets_a_former_member_log_in_with_the_password_of_the_old_site(): void
+    {
+        $member = User::factory()->create([
+            'email' => 'john@example.com',
+            'legacy_password' => sha1('azancien-secret'),
+        ]);
+
+        $this->postJson($this->route, $this->getDatas(['password' => 'ancien-secret']))
+            ->assertOk()
+            ->assertJsonPath('user.id', $member->id);
+
+        $member->refresh();
+        $this->assertNull($member->legacy_password);
+        $this->assertTrue(Hash::check('ancien-secret', $member->password));
+    }
+
+    #[Test]
+    public function refuses_a_former_member_with_a_wrong_password(): void
+    {
+        $member = User::factory()->create([
+            'email' => 'john@example.com',
+            'legacy_password' => sha1('azancien-secret'),
+        ]);
+
+        $this->postJson($this->route, $this->getDatas(['password' => 'autre-chose']))
+            ->assertStatus(422)
+            ->assertJsonValidationErrors(['identifier']);
+
+        $this->assertSame(sha1('azancien-secret'), $member->refresh()->legacy_password);
     }
 
     #[Test]

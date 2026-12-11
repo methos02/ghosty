@@ -19,6 +19,7 @@ return new class extends Migration
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
+            $table->string('legacy_password')->nullable();
             $table->json('roles');
             $table->string('locale', 5)->default(Config::string('app.fallback_locale'));
             $table->string('avatar')->nullable();

@@ -1,0 +1,3 @@
+__REDIRECT_DOMAINS__ {
+	redir https://__APP_DOMAIN__/ permanent
+}

@@ -47,12 +47,13 @@ const changeMode = async nextMode => {
             {{ t('homepage.welcome_subtitle') }}
           </p>
         </div>
-        <button
+        <RouterLink
           v-if="!authStore.isAuthenticated.value"
-          class="btn btn-neutral-100-alt fs-700 px-50 py-10"
+          :to="{ name: 'how-it-works' }"
+          class="home-page__principle | btn btn-neutral-100-alt fs-700 px-50 py-10"
         >
           {{ t('homepage.principle_button') }}
-        </button>
+        </RouterLink>
       </div>
       <Toolbar
         :mode="mode"

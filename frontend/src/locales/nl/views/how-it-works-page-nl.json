@@ -1,0 +1,48 @@
+{
+  "how_it_works": {
+    "title": "Hoe het werkt",
+    "nav_label": "Onderdelen van de pagina",
+    "description": "Ghosty is een site voor gezamenlijke romans: een auteur begint een verhaal, en alle anderen kunnen het vervolg schrijven.",
+    "promise": "Elk hoofdstuk kan een nieuwe werkelijkheid openen.",
+    "sections": {
+      "principle": {
+        "title": "Hoe het werkt",
+        "p1": "Ghosty is een site voor gezamenlijke romans: een auteur begint een verhaal, en alle anderen kunnen het vervolg schrijven.",
+        "p2": "Hier volgt een verhaal niet één enkel pad. Elk hoofdstuk kan meerdere vervolgen krijgen, geschreven door verschillende auteurs, en elk ervan kan op zijn beurt worden voortgezet. Zo ontwikkelt eenzelfde roman meerdere werkelijkheden naast elkaar: het multiversum.",
+        "p3": "De lezers kiezen de werkelijkheden die ze verkiezen. Hun steun bepaalt het belangrijkste leestraject, zonder dat de andere ooit verdwijnen."
+      },
+      "start": {
+        "title": "Een roman beginnen",
+        "p1": "Alles begint met een eerste hoofdstuk. Je kiest de titel, het genre en de taal van de roman, en schrijft dan de opening en een korte samenvatting.",
+        "p2": "Je kunt het als concept bewaren en later verder werken, zo vaak als nodig. Zolang het niet gepubliceerd is, ziet niemand anders het.",
+        "p3": "Eenmaal gepubliceerd staat je roman open voor iedereen die hem wil voortzetten: je kunt het vervolg zelf schrijven, of de community het verhaal elders naartoe laten brengen."
+      },
+      "continue": {
+        "title": "Een vervolg voorstellen",
+        "p1": "Vanuit elk gepubliceerd hoofdstuk kun je een vervolg voorstellen: je schrijft het volgende hoofdstuk en een samenvatting, die lezers helpt hun weg te kiezen.",
+        "p2": "Er is geen beurt om op te wachten en geen deadline. Een vervolg kan op elk moment worden voorgesteld, ook op een oud hoofdstuk, ook als het verhaal elders al verder is.",
+        "p3": "Je kunt je eigen hoofdstuk voortzetten, er meerdere na elkaar schrijven in dezelfde verhaallijn, of het verhaal van iemand anders laten afbuigen. Eenmaal gepubliceerd wordt een hoofdstuk niet meer herschreven: alleen enkele tikfouten kunnen binnen 48 uur worden verbeterd."
+      },
+      "multiverse": {
+        "title": "Het multiversum",
+        "p1": "Eenzelfde hoofdstuk kan meerdere vervolgen hebben. Het eerste hoofdstuk kan zo naar twee verschillende tweede hoofdstukken leiden, en elk ervan kan op zijn beurt anders verdergaan.",
+        "p2": "Een gepubliceerd vervolg is eerst een voorstel. Het wordt een verhaallijn zodra een ander hoofdstuk het voortzet: het teken dat een werkelijkheid echt tot leven is gekomen.",
+        "p3": "Tijdens het lezen volg je één werkelijkheid van begin tot eind, zoals in een gewone roman. Als een hoofdstuk meerdere vervolgen heeft, kun je de andere verkennen, terugkeren naar een splitsing of het overzicht van het multiversum openen."
+      },
+      "support": {
+        "title": "Steunen",
+        "p1": "Vind je een hoofdstuk goed, steun het dan. Er bestaat geen stem tegen: een steunbetuiging benadeelt niemand, ze zet gewoon in de verf wat je mooi vond.",
+        "p2": "De steun telt op over een hele werkelijkheid. Degene met de meeste steun wordt de hoofdlijn: die volg je standaard wanneer je de roman opent.",
+        "p3": "De andere werkelijkheden worden niet afgewezen of gearchiveerd. Ze blijven leesbaar, kunnen gesteund en voortgezet worden, en ooit de leiding nemen als de lezers dat beslissen."
+      },
+      "covers": {
+        "title": "De illustraties",
+        "p1": "Elke roman kan voorstellen voor een cover krijgen. Iedereen kan er één per roman voorstellen, en die later vervangen door een nieuwe afbeelding.",
+        "p2": "Lezers steunen de cover die ze verkiezen, één per roman. De meest gesteunde wordt de officiële illustratie, die de roman overal op de site vergezelt.",
+        "p3": "De andere voorstellen blijven zichtbaar in de galerij van de roman: een cover die meer steun krijgt dan de officiële, neemt haar plaats in."
+      }
+    },
+    "read_novels": "Romans lezen",
+    "start_novel": "Een roman beginnen"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "how_it_works": {
+    "title": "Le principe",
+    "nav_label": "Sections de la page",
+    "description": "Ghosty est un site de romans participatifs : un auteur lance une histoire, et tous les autres peuvent en écrire la suite.",
+    "promise": "Chaque chapitre peut ouvrir une nouvelle réalité.",
+    "sections": {
+      "principle": {
+        "title": "Le principe",
+        "p1": "Ghosty est un site de romans participatifs : un auteur lance une histoire, et tous les autres peuvent en écrire la suite.",
+        "p2": "Ici, une histoire ne suit pas un seul chemin. Chaque chapitre peut recevoir plusieurs suites, écrites par des auteurs différents, et chacune peut à son tour être poursuivie. Un même roman développe ainsi plusieurs réalités en parallèle : c'est le multivers.",
+        "p3": "Les lecteurs choisissent les réalités qu'ils préfèrent. Leurs soutiens font émerger le parcours de lecture principal, sans jamais faire disparaître les autres."
+      },
+      "start": {
+        "title": "Commencer un roman",
+        "p1": "Tout commence par un premier chapitre. Vous choisissez le titre, le genre et la langue du roman, puis vous écrivez son ouverture et un court résumé.",
+        "p2": "Vous pouvez l'enregistrer comme brouillon et le reprendre plus tard, autant de fois que nécessaire. Tant qu'il n'est pas publié, personne d'autre ne le voit.",
+        "p3": "Une fois publié, votre roman est ouvert à tous ceux qui veulent le poursuivre : vous pouvez en écrire la suite vous-même, ou laisser la communauté l'emmener ailleurs."
+      },
+      "continue": {
+        "title": "Proposer une suite",
+        "p1": "Depuis n'importe quel chapitre publié, vous pouvez proposer une suite : vous écrivez le chapitre suivant et son résumé, qui aide les lecteurs à choisir leur chemin.",
+        "p2": "Il n'y a ni tour à attendre ni date limite. Une suite peut être proposée à tout moment, même sur un chapitre ancien, même si l'histoire a déjà avancé plus loin ailleurs.",
+        "p3": "Vous pouvez poursuivre votre propre chapitre, en écrire plusieurs d'affilée dans une même branche, ou faire bifurquer le récit de quelqu'un d'autre. Une fois publié, un chapitre ne se réécrit plus : seules quelques coquilles peuvent être corrigées dans les 48 heures."
+      },
+      "multiverse": {
+        "title": "Le multivers",
+        "p1": "Un même chapitre peut avoir plusieurs suites. Le premier chapitre peut ainsi mener à deux deuxièmes chapitres différents, et chacun d'eux peut à son tour se poursuivre autrement.",
+        "p2": "Une suite publiée est d'abord une proposition. Elle devient une branche dès qu'un autre chapitre la poursuit : c'est le signe qu'une réalité a vraiment pris vie.",
+        "p3": "En lisant, vous suivez une réalité du début à la fin, comme dans un roman classique. Quand un chapitre a plusieurs suites, vous pouvez explorer les autres, revenir à un embranchement ou ouvrir la vue d'ensemble du multivers."
+      },
+      "support": {
+        "title": "Soutenir",
+        "p1": "Quand un chapitre vous plaît, soutenez-le. Il n'existe pas de vote contre : un soutien ne pénalise personne, il met simplement en avant ce que vous avez aimé.",
+        "p2": "Les soutiens s'additionnent tout au long d'une réalité. Celle qui en cumule le plus devient la branche principale : c'est elle que l'on suit par défaut en ouvrant le roman.",
+        "p3": "Les autres réalités ne sont ni rejetées ni archivées. Elles restent lisibles, peuvent être soutenues et poursuivies, et prendre un jour la tête si les lecteurs le décident."
+      },
+      "covers": {
+        "title": "Les illustrations",
+        "p1": "Chaque roman peut recevoir des propositions de couverture. Tout le monde peut en proposer une par roman, et la remplacer plus tard par une nouvelle image.",
+        "p2": "Les lecteurs soutiennent la couverture qu'ils préfèrent, une seule par roman. La plus soutenue devient l'illustration officielle, celle qui accompagne le roman partout sur le site.",
+        "p3": "Les autres propositions restent visibles dans la galerie du roman : une couverture qui gagne plus de soutiens que l'officielle prend sa place."
+      }
+    },
+    "read_novels": "Lire les romans",
+    "start_novel": "Commencer un roman"
+  }
+}

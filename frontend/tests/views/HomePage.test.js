@@ -152,4 +152,24 @@ describe('HomePage.vue', () => {
     expect(wrapper.find('.top-title').exists()).toBe(false)
     expect(wrapper.find('.user-summary').exists()).toBe(true)
   })
+
+  it('leads a visitor to the page that explains how Ghosty works', async () => {
+    await router.push('/')
+    wrapper = mount(HomePage, {
+      global: {
+        plugins: [router, createHead()],
+        provide: {
+          [NOVEL_STORE_KEY]: createNovelStore(),
+          [NOVEL_FILTER_STORE_KEY]: createNovelFilterStore(),
+          [CHAPTER_STORE_KEY]: createChapterStore(),
+        },
+      },
+    })
+    await flushPromises()
+
+    const principle = wrapper
+      .findAllComponents({ name: 'RouterLink' })
+      .find(link => link.classes().includes('home-page__principle'))
+    expect(principle.props('to')).toEqual({ name: 'how-it-works' })
+  })
 })

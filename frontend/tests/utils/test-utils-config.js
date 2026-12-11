@@ -16,7 +16,18 @@ const ROUTER_LINK_STUB = {
   },
 }
 
+const EMPTY_PAGE_STUB = { name: 'empty-page', render: () => null }
+
+const stubHomeRoute = () => {
+  routerPlugin.getRouter().addRoute({
+    path: '/',
+    name: 'home',
+    component: EMPTY_PAGE_STUB,
+  })
+}
+
 export const configureTestUtils = () => {
+  stubHomeRoute()
   config.global.provide = {
     ...config.global.provide,
     [matchedRouteKey]: shallowRef(routerPlugin.getRouter().resolve('/').matched[0]),

@@ -11,11 +11,11 @@ use App\Http\Resources\UserResource;
 use App\Models\Sanction;
 use App\Models\User;
 use App\Repositories\UserRepository;
+use App\Services\PasswordCheckService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Cookie;
-use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\ValidationException;
 use Symfony\Component\HttpFoundation\Cookie as SymfonyCookie;
 
@@ -25,7 +25,8 @@ use Symfony\Component\HttpFoundation\Cookie as SymfonyCookie;
 class AuthController extends Controller
 {
     public function __construct(
-        private readonly UserRepository $usersR
+        private readonly UserRepository $usersR,
+        private readonly PasswordCheckService $passwordCheckService
     ) {}
 
     public function register(RegisterRequest $request): JsonResponse
@@ -45,7 +46,7 @@ class AuthController extends Controller
 
         $user = $this->usersR->findByEmailOrUsername($identifier);
 
-        if (! $user || ! Hash::check($request->string('password')->toString(), $user->password)) {
+        if (! $user || ! $this->passwordCheckService->matches($user, $request->string('password')->toString())) {
             throw ValidationException::withMessages([
                 'identifier' => [__('auth.failed')],
             ]);

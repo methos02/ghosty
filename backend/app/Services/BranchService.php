@@ -64,7 +64,7 @@ class BranchService
         return $lastChapterOfMostLikedBranch;
     }
 
-    private function recomputeBranchLikeCounts(Novel $novel): int
+    public function recomputeBranchLikeCounts(Novel $novel): int
     {
         $startedAt = now();
 

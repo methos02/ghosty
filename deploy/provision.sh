@@ -125,6 +125,22 @@ render_site() {
     chown "$APP_USER:$APP_USER" "$EDGE_DIR/config/sites/$ENVIRONMENT.caddy"
 }
 
+render_redirects() {
+    local target="$EDGE_DIR/config/sites/$ENVIRONMENT-redirects.caddy"
+
+    if [[ -z "${REDIRECT_DOMAINS:-}" ]]; then
+        rm -f "$target"
+        return
+    fi
+
+    local content
+    content="$(<"$SOURCE_DIR/edge/redirect.caddy")"
+    content="${content//__REDIRECT_DOMAINS__/$REDIRECT_DOMAINS}"
+    content="${content//__APP_DOMAIN__/$APP_DOMAIN}"
+    printf '%s\n' "$content" > "$target"
+    chown "$APP_USER:$APP_USER" "$target"
+}
+
 install_edge() {
     install -d -o "$APP_USER" -g "$APP_USER" "$EDGE_DIR" "$EDGE_DIR/config" "$EDGE_DIR/config/sites"
     install_owned 0644 "$SOURCE_DIR/edge/compose.yml" "$EDGE_DIR/compose.yml"
@@ -132,6 +148,7 @@ install_edge() {
     printf 'ACME_EMAIL=%s\n' "$ACME_EMAIL" > "$EDGE_DIR/.env"
     chown "$APP_USER:$APP_USER" "$EDGE_DIR/.env"
     render_site
+    render_redirects
 
     as_app_user docker compose --project-directory "$EDGE_DIR" up --detach
     as_app_user docker compose --project-directory "$EDGE_DIR" exec -T caddy \

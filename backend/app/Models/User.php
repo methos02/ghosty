@@ -46,6 +46,7 @@ class User extends Authenticatable implements HasLocalePreference, Reportable
 
     protected $hidden = [
         'password',
+        'legacy_password',
         'remember_token',
     ];
 

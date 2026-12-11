@@ -1,7 +1,7 @@
 # ADR-21: Import des données de l'ancien site
 
 **Date**: 2026-11-30
-**Status**: Accepted
+**Status**: Accepted — exécuté en production le 2026-12-11, code d'import retiré ensuite (`git log` du merge `feature/legacy-import`). Reste la vérification de l'ancien mot de passe (`PasswordCheckService`, `users.legacy_password`), tant que des membres importés ne se sont pas reconnectés.
 
 ## Context
 

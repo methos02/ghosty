@@ -100,28 +100,7 @@ En tant que `ghosty` (`ssh ghosty`) :
 | Journaux du proxy | `docker compose --project-directory /opt/ghosty/edge logs -f caddy` |
 | Mémoire par conteneur | `docker stats --no-stream` |
 
-## 6. Importer les données de l'ancien site
-
-Voir [ADR-21](../backend/memory-bank/decisions/ADR-21-import-des-donnees-legacy.md). L'import n'accepte qu'une base sans utilisateur : en prod, juste après le premier déploiement (qui crée les tables et les genres). Les romans à écarter sont listés dans `backend/database/legacy/excluded-novels.json`.
-
-1. copier la sauvegarde OVH décompressée : `scp legacy.sql ghosty:/tmp/legacy.sql`, puis `ssh ghosty` ;
-2. créer la base legacy dans le MySQL de l'environnement et donner la lecture à `ghosty` (le mot de passe root reste dans le conteneur) :
-   ```bash
-   /opt/ghosty/prod/stack.sh exec -T mysql sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" exec mysql -uroot' <<'SQL'
-   CREATE DATABASE IF NOT EXISTS ghosty_legacy CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-   GRANT SELECT ON ghosty_legacy.* TO 'ghosty'@'%';
-   SQL
-   /opt/ghosty/prod/stack.sh exec -T mysql sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" exec mysql -uroot --default-character-set=utf8mb4 ghosty_legacy' < /tmp/legacy.sql
-   ```
-3. lancer l'import (la connexion legacy est déjà configurée dans `compose.yml`) et lire le rapport :
-   ```bash
-   /opt/ghosty/prod/stack.sh exec api php artisan ghosty:import-legacy
-   ```
-4. supprimer la copie : `rm /tmp/legacy.sql`, puis `DROP DATABASE ghosty_legacy;` une fois l'import vérifié.
-
-Les anciens membres se connectent avec leur ancien mot de passe : il est converti en bcrypt à la première connexion.
-
-## 7. Redirection des anciens domaines
+## 6. Redirection des anciens domaines
 
 `REDIRECT_DOMAINS` dans `environments/prod.env` (`ghosty.fr www.ghosty.fr`) : `provision.sh` en fait un site Caddy qui renvoie en 301 vers l'accueil de `APP_DOMAIN`. Faire pointer leurs DNS (`A` de `@` et `www`) vers le VPS, puis relancer `provision.sh prod` ; Caddy obtient leurs certificats.
 

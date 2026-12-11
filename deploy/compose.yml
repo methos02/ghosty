@@ -27,9 +27,6 @@ x-backend: &backend
     DB_DATABASE: ghosty
     DB_USERNAME: ghosty
     DB_PASSWORD: ${DB_PASSWORD}
-    LEGACY_DB_HOST: mysql
-    LEGACY_DB_USERNAME: ghosty
-    LEGACY_DB_PASSWORD: ${DB_PASSWORD}
     SESSION_DRIVER: database
     CACHE_STORE: database
     QUEUE_CONNECTION: sync
